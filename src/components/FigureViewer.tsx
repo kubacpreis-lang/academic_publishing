@@ -1,0 +1,12 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+import { ExternalLink, Maximize2, Minus, Plus, RotateCcw, X } from "lucide-react";
+
+export function FigureViewer({ number, page, caption }: { number: number; page: number; caption: string }) {
+  const [open, setOpen] = useState(false); const [zoom, setZoom] = useState(1); const [offset, setOffset] = useState({x:0,y:0}); const drag = useRef<{x:number;y:number;ox:number;oy:number}|null>(null);
+  const src = `/figures/figure-${number}.png`;
+  useEffect(() => { if (!open) return; const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false); document.addEventListener("keydown", onKey); return () => document.removeEventListener("keydown", onKey); }, [open]);
+  const reset = () => { setZoom(1); setOffset({x:0,y:0}); };
+  return <figure className="science-figure" id={`figure-${number}`}><button className="figure-image" onClick={() => setOpen(true)} aria-label={`Enlarge figure ${number}`}><img src={src} alt={`Figure ${number}. ${caption}`}/><span><Maximize2 size={16}/> Explore figure</span></button><figcaption><b>Figure {number}</b> {caption}<a href={`/original-paper.pdf#page=${page}`} target="_blank">Source page {page} <ExternalLink size={13}/></a></figcaption>
+  {open && <div className="lightbox" role="dialog" aria-modal="true" aria-label={`Figure ${number} viewer`}><div className="lightbox-bar"><strong>Figure {number}</strong><div><button onClick={() => setZoom(z => Math.max(.6,z-.25))} aria-label="Zoom out"><Minus/></button><span>{Math.round(zoom*100)}%</span><button onClick={() => setZoom(z => Math.min(4,z+.25))} aria-label="Zoom in"><Plus/></button><button onClick={reset} aria-label="Reset view"><RotateCcw/></button><a href={`/original-paper.pdf#page=${page}`} target="_blank" aria-label="Open source page"><ExternalLink/></a><button onClick={() => setOpen(false)} aria-label="Close"><X/></button></div></div><div className="lightbox-stage" onWheel={e => {e.preventDefault(); setZoom(z => Math.min(4,Math.max(.6,z+(e.deltaY<0?.15:-.15))))}} onPointerDown={e => {drag.current={x:e.clientX,y:e.clientY,ox:offset.x,oy:offset.y}; e.currentTarget.setPointerCapture(e.pointerId)}} onPointerMove={e => {if(drag.current)setOffset({x:drag.current.ox+e.clientX-drag.current.x,y:drag.current.oy+e.clientY-drag.current.y})}} onPointerUp={() => drag.current=null}><img draggable={false} src={src} alt="" style={{transform:`translate(${offset.x}px, ${offset.y}px) scale(${zoom})`}}/></div><p>{caption}</p></div>}</figure>;
+}
