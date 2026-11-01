@@ -34,7 +34,15 @@ for number, (page, xref) in figure_xrefs.items():
 pages = []
 for index, page in enumerate(doc):
     text = page.get_text("text", sort=True).replace("\u00ad", "")
-    pages.append({"page": index + 1, "text": text.strip()})
+    blocks = []
+    for block in page.get_text("blocks"):
+        x0, y0, x1, y1, block_text = block[:5]
+        blocks.append({
+            "x0": round(x0, 2), "y0": round(y0, 2),
+            "x1": round(x1, 2), "y1": round(y1, 2),
+            "text": block_text.strip(),
+        })
+    pages.append({"page": index + 1, "text": text.strip(), "blocks": blocks})
 
 (DATA / "paper-source.json").write_text(
     json.dumps({"metadata": doc.metadata, "pages": pages}, ensure_ascii=False, indent=2),

@@ -16,6 +16,8 @@ Open <http://localhost:3000>. The featured article is at `/article/joining-incon
 
 Comments persist in `data/comments.db`. Delete that file while the server is stopped to reset the demonstration discussion.
 
+The Researcher edition presents continuous section-based text reconstructed from the source PDF. Its discussions are scoped independently to the article, sections, figures, tables, and equations. Public and Student comments remain article-wide. Demonstration peer reviews are explicitly fictional and are stored separately in `src/content/reviews.ts`.
+
 ## Checks
 
 ```powershell
