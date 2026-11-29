@@ -3,8 +3,8 @@ import "katex/dist/katex.min.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Lumin Research — Scientific publishing, reimagined",
-  description: "A next-generation scientific publishing prototype.",
+  title: "NPI — Scientific publishing for the 21st century",
+  description: "The New Publishing Initiative explores adaptive articles, interactive figures, and open scientific discussion.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

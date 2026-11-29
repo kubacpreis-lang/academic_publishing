@@ -1,5 +1,5 @@
 {
-  "name": "lumin-scientific-publishing-prototype",
+  "name": "npi-scientific-publishing-prototype",
   "version": "1.0.0",
   "private": true,
   "scripts": {
@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test": "node --test tests/content.test.mjs",
+    "test": "node --test --test-isolation=none tests/content.test.mjs",
     "test:e2e": "playwright test"
   },
   "dependencies": {

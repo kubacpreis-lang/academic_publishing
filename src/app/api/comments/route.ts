@@ -3,7 +3,7 @@ import db from "@/lib/db";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const contextTypes = new Set(["article", "section", "figure", "equation", "table"]);
+const contextTypes = new Set(["article", "section", "figure", "equation", "table", "paragraph"]);
 const readingModes = new Set(["public", "student", "researcher"]);
 const clean = (value: unknown, maximum: number) => String(value ?? "").trim().slice(0, maximum);
 
@@ -14,6 +14,24 @@ export async function GET(req: NextRequest) {
   const contextId = clean(req.nextUrl.searchParams.get("contextId") || "main", 100);
   if (!readingModes.has(readingMode) || !contextTypes.has(contextType)) {
     return NextResponse.json({ error: "Invalid discussion context." }, { status: 400 });
+  }
+  if (req.nextUrl.searchParams.get("counts") === "true") {
+    const rows = db.prepare(`
+      SELECT context_id AS contextId, COUNT(*) AS count
+      FROM comments
+      WHERE article_id = ? AND reading_mode = ? AND context_type = ?
+      GROUP BY context_id
+    `).all(articleId, readingMode, contextType);
+    return NextResponse.json(rows, { headers: { "Cache-Control": "no-store, max-age=0" } });
+  }
+  if (req.nextUrl.searchParams.get("all") === "true") {
+    const rows = db.prepare(`
+      SELECT id, parent_id AS parentId, author, body, created_at AS createdAt, context_id AS contextId
+      FROM comments
+      WHERE article_id = ? AND reading_mode = ? AND context_type = ?
+      ORDER BY datetime(created_at), id
+    `).all(articleId, readingMode, contextType);
+    return NextResponse.json(rows, { headers: { "Cache-Control": "no-store, max-age=0" } });
   }
   const rows = db.prepare(`
     SELECT id, parent_id AS parentId, author, body, created_at AS createdAt

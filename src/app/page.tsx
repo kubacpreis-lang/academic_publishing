@@ -1,11 +1,49 @@
 import Link from "next/link";
-import { ArrowRight, BookOpen, MessagesSquare, ScanSearch, ShieldCheck } from "lucide-react";
+import { ArrowRight, BookOpen, MessagesSquare, ScanSearch } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
-import { paper } from "@/content/paper";
+import { FigureViewer } from "@/components/FigureViewer";
+import { figures, paper } from "@/content/paper";
+import { features } from "@/content/features";
+
+const featuredFigure = figures.find(([number]) => number === 3)!;
+
+const featureIcons = [BookOpen, ScanSearch, MessagesSquare];
 
 export default function Home() {
-  return <main><SiteHeader/><section className="hero"><div className="hero-kicker">A new format for the scientific record</div><h1>Scientific publishing,<br/><i>reimagined.</i></h1><p>Research should be rigorous without being impenetrable. Lumin turns a static paper into a layered, visual, and openly discussable reading experience.</p><Link className="button primary" href={`/article/${paper.slug}`}>Read the featured paper <ArrowRight size={17}/></Link></section>
-  <section className="principles" aria-label="Platform principles"><div><BookOpen/><h2>One paper, three depths</h2><p>Move from a plain-language overview to student context and the complete scientific record.</p></div><div><ScanSearch/><h2>Figures worth exploring</h2><p>Open, zoom, and inspect original scientific figures without losing your place.</p></div><div><ShieldCheck/><h2>Review in the open</h2><p>Peer assessment belongs alongside the work it evaluates.</p></div><div><MessagesSquare/><h2>A living discussion</h2><p>Continue serious scientific conversation after publication.</p></div></section>
-  <section className="featured"><div className="featured-label">Featured publication · Materials science</div><div className="featured-grid"><div><div className="journal-lockup"><span>M&D</span><div><strong>{paper.journal}</strong><small>Original publication · independent presentation</small></div></div><h2>{paper.title}</h2><p className="authors">{paper.authors.join(" · ")}</p><p className="abstract-preview">{paper.abstract.slice(0, 330)}…</p><div className="featured-meta"><span>Published {paper.published}</span><span>DOI {paper.doi}</span><span>13 figures</span></div><Link className="text-link" href={`/article/${paper.slug}`}>Explore the article <ArrowRight size={16}/></Link></div><figure className="featured-figure"><img src="/figures/figure-3.png" alt="Ternary phase diagrams from the featured paper"/><figcaption><b>Figure 3</b> · A thermodynamic map used to design a safer path between alloys.</figcaption></figure></div></section>
-  <footer>Independent reader-experience prototype · Journal identity remains with the original publisher.</footer></main>;
+  return <main>
+    <SiteHeader />
+    <section className="hero">
+      <div className="hero-kicker">New Publishing Initiative</div>
+      <h1>Scientific publishing<br /><i>for the 21st century</i></h1>
+      <p>Journal-based scientific communication has been the norm since the mid-20th century and has not substantially changed since then. Most researchers still use a static PDF as the means of conveying new scientific ideas.</p>
+      <p>The New Publishing Initiative (NPI) is an effort to bring the advantages of web-based paper hosting to scientific communication.</p>
+      <Link className="button primary" href={`/article/${paper.slug}`}>Explore the featured paper <ArrowRight size={17} /></Link>
+    </section>
+
+    <section className="key-features" aria-labelledby="key-features-title">
+      <div className="features-heading"><span>What changes</span><h2 id="key-features-title">Key features</h2></div>
+      <div className="features-grid">{features.map(({ slug, title, description }, index) => {
+        const Icon = featureIcons[index];
+        return <article key={slug}><Link className="feature-card" href={`/features/${slug}`} aria-labelledby={`feature-${slug}`}>
+          <div className="feature-card-top"><span>0{index + 1}</span><Icon aria-hidden="true" /></div>
+          <h3 id={`feature-${slug}`}>{title}</h3>
+          <p>{description}</p>
+          <span className="feature-card-action">Explore this feature <ArrowRight size={15} aria-hidden="true" /></span>
+        </Link></article>;
+      })}</div>
+    </section>
+
+    <section className="featured">
+      <div className="featured-label">Featured publication · Materials science</div>
+      <div className="featured-grid"><div>
+        <div className="journal-lockup"><span>M&D</span><div><strong>{paper.journal}</strong><small>Original publication · independent presentation</small></div></div>
+        <h2>{paper.title}</h2>
+        <p className="authors">{paper.authors.join(" · ")}</p>
+        <p className="abstract-preview">{paper.abstract.slice(0, 330)}…</p>
+        <div className="featured-meta"><span>Published {paper.published}</span><span>DOI {paper.doi}</span><span>13 figures</span></div>
+        <Link className="text-link" href={`/article/${paper.slug}`}>Explore the article <ArrowRight size={16} /></Link>
+      </div><div className="featured-interactive-figure"><div className="featured-figure-intro"><span>Interactive evidence</span><p>Explore the thermodynamic map, switch its layers, or open the full viewer.</p></div><FigureViewer number={3} page={featuredFigure[1]} caption={featuredFigure[2]} /></div></div>
+    </section>
+    <footer>New Publishing Initiative · Independent scientific communication prototype</footer>
+  </main>;
 }

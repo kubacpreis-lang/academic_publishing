@@ -1,10 +1,10 @@
 "use client";
 
 import { FormEvent, useCallback, useEffect, useState } from "react";
-import { ChevronDown, CornerDownRight, MessageCircle, MessagesSquare } from "lucide-react";
+import { CornerDownRight, MessageCircle } from "lucide-react";
 import type { Mode } from "./ModeSelector";
 
-export type DiscussionContext = "article" | "section" | "figure" | "equation" | "table";
+export type DiscussionContext = "article" | "section" | "figure" | "equation" | "table" | "paragraph";
 type Comment = { id: number; parentId: number | null; author: string; body: string; createdAt: string };
 type Props = {
   articleId?: string;
@@ -13,8 +13,8 @@ type Props = {
   contextId?: string;
   title?: string;
   description?: string;
-  collapsible?: boolean;
   sectionId?: string;
+  onCountChange?: (count: number) => void;
 };
 
 export function Discussion({
@@ -24,16 +24,16 @@ export function Discussion({
   contextId = "main",
   title = "Scientific discussion",
   description = "Ask for clarification, examine methods, or offer a grounded interpretation.",
-  collapsible = false,
   sectionId,
+  onCountChange,
 }: Props) {
   const [items, setItems] = useState<Comment[]>([]);
   const [reply, setReply] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
-  const [open, setOpen] = useState(!collapsible);
   const query = new URLSearchParams({ articleId, readingMode, contextType, contextId }).toString();
   const load = useCallback(() => fetch(`/api/comments?${query}`, { cache: "no-store" }).then((response) => response.json()).then(setItems), [query]);
   useEffect(() => { void load(); }, [load]);
+  useEffect(() => { onCountChange?.(items.length); }, [items.length, onCountChange]);
 
   async function submit(event: FormEvent<HTMLFormElement>, parentId: number | null) {
     event.preventDefault();
@@ -75,15 +75,6 @@ export function Discussion({
       {children(item.id).map((child) => <Item key={child.id} item={child} depth={depth + 1} />)}
     </article>
   );
-
-  if (collapsible) {
-    return <div className="inline-discussion" data-context={`${contextType}:${contextId}`}>
-      <button className="discussion-toggle" aria-expanded={open} onClick={() => setOpen((value) => !value)}>
-        <MessagesSquare size={16} /><span>Discuss this {contextType}</span><b>{items.length}</b><ChevronDown className={open ? "rotated" : ""} size={15} />
-      </button>
-      {open && <div className="discussion-panel"><p>{description} <span>Display names are unverified.</span></p><Form />{roots.length === 0 ? <div className="compact-empty">No comments in this context yet.</div> : <div className="comments">{roots.map((item) => <Item key={item.id} item={item} />)}</div>}</div>}
-    </div>;
-  }
 
   return <section id={sectionId ?? "discussion"} className="discussion" data-context={`${contextType}:${contextId}`}>
     <div className="section-eyebrow">Post-publication exchange</div><h2>{title}</h2>

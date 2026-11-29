@@ -4,4 +4,6 @@ node_modules/
 .tools/
 data/*.db
 data/*.db-*
+.artifacts/
+test-results/
 *.tsbuildinfo

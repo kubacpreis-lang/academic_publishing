@@ -1,0 +1,7 @@
+beautifulsoup4==4.15.0
+numpy>=2.5,<3
+pandas>=3.1,<4
+Pillow>=12.3,<13
+imageio-ffmpeg>=0.8,<1
+matplotlib>=3.11,<4
+openpyxl==3.1.5

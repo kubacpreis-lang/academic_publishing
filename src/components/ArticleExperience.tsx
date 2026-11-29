@@ -1,36 +1,42 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { BookOpen, ChevronRight, ExternalLink, FileText, Microscope } from "lucide-react";
-import { figures, paper, publicSections, studentSections, transparency } from "@/content/paper";
-import { researcherSections } from "@/content/researcher";
-import { Mode, ModeSelector } from "./ModeSelector";
-import { SummaryGrid } from "./SummaryGrid";
-import { FigureViewer } from "./FigureViewer";
+import { useCallback, useEffect, useState } from "react";
+import { BookOpen, ChevronRight, ExternalLink, FileText, MessageSquareText } from "lucide-react";
+import { researcherSections } from "@/content/article";
+import { paper, transparency } from "@/content/paper";
 import { Discussion } from "./Discussion";
-import { ResearcherArticle } from "./ResearcherArticle";
+import { Mode, ModeSelector } from "./ModeSelector";
 import { PeerReviews } from "./PeerReviews";
+import { PublicEdition } from "./ReaderEditions";
+import { ResearcherArticle, type ParagraphSelection } from "./ResearcherArticle";
+import { ResearcherDiscussion } from "./ResearcherDiscussion";
+import { ResearchInspector, type InspectorSelection } from "./ResearchInspector";
 
+const articleId = "joining-inconel-718-grcop42";
 const researcherToc = [
   ["abstract", "Abstract"],
   ...researcherSections.map((section) => [section.id, `${section.number}. ${section.title}`]),
   ["author-contributions", "Author contributions"],
   ["appendix", "Appendix"],
-  ["references", "References"],
 ] as const;
 const toc = {
-  public: publicSections.map((section) => [section.id, section.title]),
-  student: studentSections.map((section) => [section.id, section.title]),
+  public: [
+    ["overview", "60-second overview"],
+    ["question-problem", "1. The problem"],
+    ["question-relevance", "2. Why it matters"],
+    ["question-methods", "3. What researchers did"],
+    ["question-results", "4. What they found"],
+    ["question-impact", "5. What comes next"],
+  ] as const,
   researcher: researcherToc,
 };
+const closingToc = {
+  public: [["discussion", "Discussion"], ["transparency", "Transparency"]] as const,
+  researcher: [["peer-review", "Peer review"], ["transparency", "Transparency"], ["references", "References"]] as const,
+};
 
-function PdfLink({ compact = false }: { compact?: boolean }) {
-  return <a className={compact ? "pdf-link compact" : "button pdf-link"} href="/original-paper.pdf" target="_blank"><FileText size={17} /> View original PDF <ExternalLink size={13} /></a>;
-}
-
-function ReaderText({ mode }: { mode: "public" | "student" }) {
-  const sections = mode === "public" ? publicSections : studentSections;
-  return <div className="reader-copy"><div className="mode-lead"><span>{mode === "public" ? "Plain-language edition" : "Undergraduate edition"}</span><h2>{mode === "public" ? "A safer bridge between two very different metals" : "Designing a path through composition space"}</h2><p>{mode === "public" ? "A guided explanation of why these alloys are hard to join—and how two intermediate mixtures helped." : "Technical context and reasoning, with the full scientific record always one click away."}</p></div>{sections.map((section, index) => <section id={section.id} key={section.id}><span className="section-number">0{index + 1}</span><h2>{section.title}</h2><p>{section.body}</p>{index === 2 && <FigureViewer number={3} page={5} caption={figures[2][2]} />}{mode === "student" && index === 3 && <div className="concept"><Microscope /><div><b>Methods lens</b><p>CALPHAD predicts thermodynamic phase stability; experiments were still necessary to screen cracking, microstructure, and hardness.</p></div></div>}</section>)}</div>;
+function PdfLink() {
+  return <a className="button pdf-link" href="/original-paper.pdf" target="_blank" rel="noreferrer"><FileText size={16} /> Original PDF <ExternalLink size={12} /></a>;
 }
 
 function ArticleToc({ mode }: { mode: Mode }) {
@@ -40,19 +46,109 @@ function ArticleToc({ mode }: { mode: Mode }) {
     const observer = new IntersectionObserver((entries) => {
       const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
       if (visible) setActive(visible.target.id);
-    }, { rootMargin: "-18% 0px -70% 0px" });
-    toc[mode].forEach(([id]) => { const node = document.getElementById(id); if (node) observer.observe(node); });
+    }, { rootMargin: "-16% 0px -72% 0px" });
+    [...toc[mode], ...closingToc[mode]].forEach(([id]) => { const node = document.getElementById(id); if (node) observer.observe(node); });
     return () => observer.disconnect();
   }, [mode]);
-  return <aside className="toc"><div className="toc-label">In this edition</div>{toc[mode].map(([id, label]) => <a className={active === id ? "active" : ""} key={id} href={`#${id}`}>{label}</a>)}<hr /><a href="#figures">Figure gallery</a><a href="#transparency">Transparency</a><a href="#peer-review">Peer review</a><a href="#discussion">Discussion</a></aside>;
+  return <aside className="toc" aria-label="Article contents">
+    <div className="toc-label">In this edition</div>
+    {toc[mode].map(([id, label]) => <a className={active === id ? "active" : ""} key={id} href={`#${id}`}>{label}</a>)}
+    <hr />
+    {closingToc[mode].map(([id, label]) => <a className={active === id ? "active" : ""} key={id} href={`#${id}`}>{label}</a>)}
+  </aside>;
 }
 
-export function ArticleExperience() {
-  const [mode, setMode] = useState<Mode>("public");
-  return <><div className="article-tools"><ModeSelector mode={mode} onChange={setMode} /><PdfLink /></div><SummaryGrid /><div className={`article-layout mode-${mode}`}><ArticleToc mode={mode} /><article className="article-body" aria-live="polite">{mode === "researcher" ? <ResearcherArticle /> : <ReaderText mode={mode} />}
-    <section id="figures" className="gallery"><div className="section-eyebrow">Visual evidence</div><h2>Figure gallery</h2><div className="gallery-grid">{figures.map((figure) => <a href={`#figure-${figure[0]}`} key={figure[0]}><img src={`/figures/figure-${figure[0]}.png`} alt="" /><span>Figure {figure[0]}</span></a>)}</div></section>
-    <section id="transparency" className="transparency"><div className="section-eyebrow">Research transparency</div><h2>Funding, interests & provenance</h2>{Object.entries(transparency).map(([key, value]) => <details key={key}><summary>{key.replaceAll("_", " ")}<ChevronRight /></summary><p>{value}</p></details>)}</section>
-    <PeerReviews />
-    <Discussion readingMode={mode} contextType="article" contextId="main" sectionId="discussion" title={mode === "researcher" ? "Article-wide researcher discussion" : "Scientific discussion"} description={mode === "researcher" ? "Use this space for questions about the article as a whole; section and figure discussions remain attached to their contexts." : "Ask for clarification, examine methods, or offer a grounded interpretation."} />
-  </article><aside className="context"><div className="context-card"><BookOpen /><span>Current edition</span><b>{mode[0].toUpperCase() + mode.slice(1)}</b><p>{mode === "researcher" ? "Continuous technical record" : mode === "student" ? "Undergraduate context" : "Plain-language guide"}</p></div><div className="context-card"><span>Article identity</span><b>{paper.journal}</b><p>Volume {paper.volume} · {paper.articleNumber}</p><a href={`https://doi.org/${paper.doi}`} target="_blank">Publisher record <ExternalLink /></a></div><PdfLink compact /></aside></div></>;
+function Transparency() {
+  return <section id="transparency" className="transparency">
+    <div className="section-eyebrow">Research transparency</div><h2>Funding, interests & provenance</h2>
+    {Object.entries(transparency).map(([key, value]) => <details key={key}><summary>{key.replaceAll("_", " ")}<ChevronRight /></summary><p>{value}</p></details>)}
+  </section>;
+}
+
+function EditionContext() {
+  return <aside className="context">
+    <div className="context-card"><BookOpen /><span>Current edition</span><b>Public</b><p>Visual, plain-language guide</p></div>
+    <div className="context-card"><span>Article identity</span><b>{paper.journal}</b><p>Volume {paper.volume} · {paper.articleNumber}</p><a href={`https://doi.org/${paper.doi}`} target="_blank" rel="noreferrer">Publisher record <ExternalLink /></a></div>
+  </aside>;
+}
+
+function modeFromLocation(): Mode {
+  const view = new URL(window.location.href).searchParams.get("view");
+  return view === "researcher" ? "researcher" : "public";
+}
+
+export function ArticleExperience({ initialMode = "public" }: { initialMode?: Mode }) {
+  const [mode, setMode] = useState<Mode>(initialMode);
+  const [selection, setSelection] = useState<ParagraphSelection | null>(null);
+  const [inspectorSelection, setInspectorSelection] = useState<InspectorSelection | null>(null);
+  const [commentCounts, setCommentCounts] = useState<Record<string, number>>({});
+  const [commentsOpen, setCommentsOpen] = useState(false);
+  const [leftTab, setLeftTab] = useState<"contents" | "inspector">("contents");
+  const [leftRailOpen, setLeftRailOpen] = useState(false);
+
+  const resetEditionState = useCallback((nextMode: Mode) => {
+    if (nextMode !== "researcher") { setSelection(null); setInspectorSelection(null); setCommentsOpen(false); }
+  }, []);
+  const changeMode = (nextMode: Mode) => {
+    if (nextMode === mode) return;
+    setMode(nextMode);
+    if (nextMode === "researcher") setLeftTab("contents");
+    setLeftRailOpen(false);
+    resetEditionState(nextMode);
+    const url = new URL(window.location.href);
+    url.searchParams.set("view", nextMode);
+    window.history.pushState(null, "", `${url.pathname}${url.search}${url.hash}`);
+  };
+  useEffect(() => {
+    const restoreMode = () => {
+      const restoredMode = modeFromLocation();
+      setMode(restoredMode);
+      if (restoredMode === "researcher") setLeftTab("contents");
+      setLeftRailOpen(false);
+      resetEditionState(restoredMode);
+    };
+    window.addEventListener("popstate", restoreMode);
+    return () => window.removeEventListener("popstate", restoreMode);
+  }, [resetEditionState]);
+  const selectParagraph = (paragraph: ParagraphSelection) => {
+    setSelection(paragraph);
+    setCommentsOpen(true);
+    if (window.matchMedia("(max-width: 780px)").matches) { setInspectorSelection(null); setLeftRailOpen(false); }
+  };
+  const selectInspector = (nextSelection: InspectorSelection) => {
+    setInspectorSelection(nextSelection);
+    setLeftTab("inspector");
+    setLeftRailOpen(true);
+    if (window.matchMedia("(max-width: 780px)").matches) { setSelection(null); setCommentsOpen(false); }
+  };
+  const updateCommentCounts = useCallback((counts: Record<string, number>) => setCommentCounts(counts), []);
+  const closeComments = () => { setCommentsOpen(false); setSelection(null); };
+
+  return <>
+    <div className="article-tools">
+      <ModeSelector mode={mode} onChange={changeMode} />
+      {mode === "researcher" && <PdfLink />}
+      {mode === "researcher" && <button className="button mobile-comments-button" onClick={() => { setCommentsOpen(true); setInspectorSelection(null); setLeftRailOpen(false); }}><MessageSquareText size={16} /> View all comments</button>}
+    </div>
+    <div className={`article-layout mode-${mode}`}>
+      {mode === "researcher" ? <div className={`research-left-rail${leftRailOpen ? " is-open" : ""}`} aria-label="Research reading tools">
+        <div className="research-rail-tabs" role="tablist" aria-label="Research reading tools">
+          <button id="research-tab-contents" type="button" role="tab" aria-selected={leftTab === "contents"} aria-controls="research-panel-contents" tabIndex={leftTab === "contents" ? 0 : -1} onClick={() => setLeftTab("contents")} onKeyDown={(event) => { if (event.key === "ArrowRight" || event.key === "ArrowLeft") { event.preventDefault(); setLeftTab("inspector"); document.getElementById("research-tab-inspector")?.focus(); } }}>Table of contents</button>
+          <button id="research-tab-inspector" type="button" role="tab" aria-selected={leftTab === "inspector"} aria-controls="research-panel-inspector" tabIndex={leftTab === "inspector" ? 0 : -1} onClick={() => setLeftTab("inspector")} onKeyDown={(event) => { if (event.key === "ArrowRight" || event.key === "ArrowLeft") { event.preventDefault(); setLeftTab("contents"); document.getElementById("research-tab-contents")?.focus(); } }}>Reading inspector</button>
+          <button className="research-rail-close" type="button" aria-label="Close reading tools" onClick={() => setLeftRailOpen(false)}>Close</button>
+        </div>
+        <div id="research-panel-contents" className="research-rail-panel" role="tabpanel" aria-labelledby="research-tab-contents" hidden={leftTab !== "contents"}><ArticleToc mode={mode} /></div>
+        <div id="research-panel-inspector" className="research-rail-panel" role="tabpanel" aria-labelledby="research-tab-inspector" hidden={leftTab !== "inspector"}><ResearchInspector selection={inspectorSelection} onClose={() => { setInspectorSelection(null); setLeftTab("contents"); setLeftRailOpen(false); }} /></div>
+      </div> : <ArticleToc mode={mode} />}
+      <article className="article-body" aria-live="polite">
+        {mode === "public" && <PublicEdition />}
+        {mode === "researcher" && <ResearcherArticle selectedParagraphId={selection?.id ?? null} inspectorSelection={inspectorSelection} commentCounts={commentCounts} onSelectParagraph={selectParagraph} onSelectInspector={selectInspector} beforeReferences={<><PeerReviews /><Transparency /></>} />}
+        {mode !== "researcher" && <>
+          <Discussion readingMode={mode} contextType="article" contextId="main" sectionId="discussion" title="Scientific discussion" description="Ask for clarification, examine methods, or offer a grounded interpretation." />
+          <Transparency />
+        </>}
+      </article>
+      {mode === "researcher" ? <ResearcherDiscussion articleId={articleId} selection={selection} open={commentsOpen} onClose={closeComments} onDeselect={() => setSelection(null)} onSelect={selectParagraph} onCountsChange={updateCommentCounts} /> : <EditionContext />}
+    </div>
+  </>;
 }

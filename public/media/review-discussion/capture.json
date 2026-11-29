@@ -1,0 +1,79 @@
+{
+  "duration": 18,
+  "fps": 10,
+  "commentDatabaseUnchanged": true,
+  "anonymizedDisplayNames": true,
+  "existingTestCommentsOnly": true,
+  "changes": [
+    {
+      "size": "desktop",
+      "time": 0,
+      "contexts": "paragraph-introduction-4"
+    },
+    {
+      "size": "desktop",
+      "time": 4.5,
+      "contexts": ""
+    },
+    {
+      "size": "desktop",
+      "time": 4.8,
+      "contexts": "paragraph-introduction-7"
+    },
+    {
+      "size": "desktop",
+      "time": 11.8,
+      "contexts": ""
+    },
+    {
+      "size": "desktop",
+      "time": 12.8,
+      "contexts": "paragraph-methods-2"
+    },
+    {
+      "size": "desktop",
+      "time": 15.2,
+      "contexts": ""
+    },
+    {
+      "size": "desktop",
+      "time": 15.5,
+      "contexts": "paragraph-introduction-7"
+    },
+    {
+      "size": "desktop",
+      "time": 16.8,
+      "contexts": ""
+    },
+    {
+      "size": "desktop",
+      "time": 16.9,
+      "contexts": "paragraph-introduction-4"
+    },
+    {
+      "size": "mobile",
+      "time": 0,
+      "contexts": "paragraph-introduction-4"
+    },
+    {
+      "size": "mobile",
+      "time": 4.4,
+      "contexts": ""
+    },
+    {
+      "size": "mobile",
+      "time": 5.5,
+      "contexts": "paragraph-introduction-7"
+    },
+    {
+      "size": "mobile",
+      "time": 16.3,
+      "contexts": ""
+    },
+    {
+      "size": "mobile",
+      "time": 16.9,
+      "contexts": "paragraph-introduction-4"
+    }
+  ]
+}

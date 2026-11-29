@@ -1,2 +1,0 @@
-import { summary } from "@/content/paper";
-export function SummaryGrid(){return <section id="at-a-glance" className="glance"><div className="section-eyebrow">Research at a glance</div><h2>The study in seven questions</h2><div className="glance-grid">{summary.map((item,i)=><article key={item.label} className={i===1?"accent":""}><span>0{i+1}</span><h3>{item.label}</h3><p>{item.value}</p></article>)}</div></section>}

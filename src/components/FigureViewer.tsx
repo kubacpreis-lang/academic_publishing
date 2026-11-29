@@ -1,27 +1,108 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Download, ExternalLink, Fullscreen, Maximize2, Minus, Plus, RotateCcw, X } from "lucide-react";
-import { figures } from "@/content/paper";
-import { Discussion } from "./Discussion";
+import { Download, ExternalLink, Fullscreen, Maximize2, Minus, Plus, RotateCcw, X } from "lucide-react";
+import { getInteractiveFigure, isInteractiveFigure, normalizeFigurePanel, type FigurePanelId, type FigureViewMode } from "@/content/figure-panels";
+import { defaultFigure3Overlays, type Figure3OverlayState } from "@/content/figure3";
+import { figureImageSource } from "@/content/paper";
+import { FigureModeControl, FigurePanelNavigation } from "./FigurePanelControls";
+import { InteractiveFigure3 } from "./InteractiveFigure3";
+import { InteractiveFigure4 } from "./InteractiveFigure4";
+import { InteractiveFigure5 } from "./InteractiveFigure5";
+import { InteractiveFigure6 } from "./InteractiveFigure6";
+import { InteractiveFigure7 } from "./InteractiveFigure7";
+import { InteractiveFigure12 } from "./InteractiveFigure12";
+import { InteractiveFigure13 } from "./InteractiveFigure13";
 
-export function FigureViewer({ number, page, caption, enableDiscussion = false }: { number: number; page: number; caption: string; enableDiscussion?: boolean }) {
+type OpenFigureDetail = { number?: number; panel?: FigurePanelId; mode?: FigureViewMode; figure3Overlays?: Figure3OverlayState; figure5Gradient?: boolean; trigger?: HTMLButtonElement };
+
+export function FigureViewer({ number, page, caption, showPdfSource = false }: { number: number; page: number; caption: string; showPdfSource?: boolean }) {
+  const interactiveFigure = getInteractiveFigure(number);
+  const interactiveAvailable = isInteractiveFigure(number);
+  const isFigure3 = number === 3;
+  const isFigure4 = number === 4;
+  const isFigure5 = number === 5;
+  const isFigure6 = number === 6;
+  const isFigure7 = number === 7;
+  const isFigure12 = number === 12;
+  const isFigure13 = number === 13;
   const [open, setOpen] = useState(false);
-  const [currentNumber, setCurrentNumber] = useState(number);
+  const [viewMode, setViewMode] = useState<FigureViewMode>(interactiveAvailable ? "interactive" : "original");
+  const [panel, setPanel] = useState<FigurePanelId>("a");
+  const [figure3Overlays, setFigure3Overlays] = useState<Figure3OverlayState>(defaultFigure3Overlays);
+  const [figure5Gradient, setFigure5Gradient] = useState(true);
   const [zoom, setZoom] = useState(1);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const drag = useRef<{ x: number; y: number; ox: number; oy: number } | null>(null);
   const opener = useRef<HTMLButtonElement>(null);
+  const externalOpener = useRef<HTMLButtonElement | null>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
   const modal = useRef<HTMLDivElement>(null);
-  const index = figures.findIndex((figure) => figure[0] === currentNumber);
-  const current = figures[index] ?? [number, page, caption];
-  const src = `/figures/figure-${current[0]}.png`;
+  const panelData = interactiveFigure?.panels.find((item) => item.id === panel);
+  const interactiveMode = viewMode === "interactive" && Boolean(panelData);
+  const figure3InteractiveMode = isFigure3 && viewMode === "interactive";
+  const figure4InteractiveMode = isFigure4 && viewMode === "interactive";
+  const figure5InteractiveMode = isFigure5 && viewMode === "interactive";
+  const figure6InteractiveMode = isFigure6 && viewMode === "interactive";
+  const figure7InteractiveMode = isFigure7 && viewMode === "interactive";
+  const figure12InteractiveMode = isFigure12 && viewMode === "interactive";
+  const figure13InteractiveMode = isFigure13 && viewMode === "interactive";
+  const customInteractiveMode = figure3InteractiveMode || figure4InteractiveMode || figure5InteractiveMode || figure6InteractiveMode || figure7InteractiveMode || figure12InteractiveMode || figure13InteractiveMode;
+  const src = interactiveMode ? panelData!.src : figureImageSource(number);
+  const displayLabel = interactiveMode ? `Figure ${number}(${panel})` : `Figure ${number}`;
+  const displayCaption = interactiveMode ? panelData!.description : caption;
   const reset = useCallback(() => { setZoom(1); setOffset({ x: 0, y: 0 }); }, []);
-  const changeFigure = useCallback((direction: -1 | 1) => {
-    const next = (index + direction + figures.length) % figures.length;
-    setCurrentNumber(figures[next][0]); reset();
-  }, [index, reset]);
+
+  const changePanel = useCallback((direction: -1 | 1) => {
+    if (!interactiveFigure) return;
+    const panelIndex = interactiveFigure.panels.findIndex((item) => item.id === panel);
+    const next = interactiveFigure.panels[panelIndex + direction];
+    if (next) { setPanel(next.id); reset(); }
+  }, [interactiveFigure, panel, reset]);
+
+  const openViewer = useCallback((trigger?: HTMLButtonElement | null, detail?: OpenFigureDetail) => {
+    externalOpener.current = trigger ?? null;
+    setViewMode(interactiveAvailable ? detail?.mode ?? viewMode : "original");
+    setPanel(normalizeFigurePanel(detail?.panel ?? panel));
+    if (isFigure3 && detail?.figure3Overlays) setFigure3Overlays(detail.figure3Overlays);
+    if (isFigure5 && detail?.figure5Gradient !== undefined) setFigure5Gradient(detail.figure5Gradient);
+    reset();
+    setOpen(true);
+  }, [interactiveAvailable, isFigure3, isFigure5, panel, reset, viewMode]);
+
+  useEffect(() => {
+    const focusFigure4 = (event: Event) => {
+      if (number === 4) {
+        const path = (event as CustomEvent<{ path: string }>).detail.path;
+        setViewMode("interactive");
+        window.setTimeout(() => document.querySelector<HTMLElement>(`#figure-4 [data-figure4-path="${path}"]`)?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" }), 0);
+        window.history.replaceState(null, "", `#figure-4-path-${path.toLowerCase()}`);
+      } else if (open) setOpen(false);
+    };
+    window.addEventListener("npi:focus-figure4", focusFigure4);
+    return () => window.removeEventListener("npi:focus-figure4", focusFigure4);
+  }, [number, open]);
+
+  useEffect(() => {
+    const onOpenFigure = (event: Event) => {
+      const detail = (event as CustomEvent<OpenFigureDetail>).detail;
+      if (detail?.number === number) openViewer(detail.trigger, detail);
+    };
+    window.addEventListener("npi:open-figure", onOpenFigure);
+    return () => window.removeEventListener("npi:open-figure", onOpenFigure);
+  }, [number, openViewer]);
+
+  useEffect(() => {
+    const focusFigure6 = () => {
+      if (number === 6) {
+        setViewMode("interactive");
+        window.setTimeout(() => document.getElementById("figure-6")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" }), 0);
+        window.history.replaceState(null, "", "#figure-6");
+      } else if (open) setOpen(false);
+    };
+    window.addEventListener("npi:focus-figure6", focusFigure6);
+    return () => window.removeEventListener("npi:focus-figure6", focusFigure6);
+  }, [number, open]);
 
   useEffect(() => {
     if (!open) return;
@@ -30,38 +111,69 @@ export function FigureViewer({ number, page, caption, enableDiscussion = false }
     closeButton.current?.focus();
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpen(false);
-      if (event.key === "ArrowLeft") changeFigure(-1);
-      if (event.key === "ArrowRight") changeFigure(1);
+      if (interactiveMode && event.key === "ArrowLeft") { event.preventDefault(); changePanel(-1); }
+      if (interactiveMode && event.key === "ArrowRight") { event.preventDefault(); changePanel(1); }
       if (event.key === "+" || event.key === "=") setZoom((value) => Math.min(4, value + 0.25));
       if (event.key === "-") setZoom((value) => Math.max(0.6, value - 0.25));
       if (event.key === "0") reset();
     };
     document.addEventListener("keydown", onKey);
-    return () => { document.body.style.overflow = previousOverflow; document.removeEventListener("keydown", onKey); opener.current?.focus(); };
-  }, [open, changeFigure, reset]);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", onKey);
+      (externalOpener.current ?? opener.current)?.focus({ preventScroll: true });
+      externalOpener.current = null;
+    };
+  }, [open, interactiveMode, changePanel, reset]);
 
-  const openViewer = () => { setCurrentNumber(number); reset(); setOpen(true); };
-  return <figure className="science-figure" id={`figure-${number}`}>
-    <button ref={opener} className="figure-image" onClick={openViewer} aria-label={`Explore figure ${number}`}>
-      <img src={`/figures/figure-${number}.png`} alt={`Figure ${number}. ${caption}`} />
-      <span><Maximize2 size={16} /> Explore figure</span>
-    </button>
-    <figcaption><b>Figure {number}</b> {caption}<span className="figure-links"><a href={`/figures/figure-${number}.png`} target="_blank">Original resolution <Download size={13} /></a><a href={`/original-paper.pdf#page=${page}`} target="_blank">Source page {page} <ExternalLink size={13} /></a></span></figcaption>
-    {enableDiscussion && <Discussion readingMode="researcher" contextType="figure" contextId={`figure-${number}`} collapsible description={`Discuss the evidence, interpretation, or presentation of Figure ${number}.`} />}
-    {open && <div ref={modal} className="lightbox" role="dialog" aria-modal="true" aria-label={`Figure ${current[0]} viewer`}>
-      <div className="lightbox-bar"><strong>Figure {current[0]} <small>{index + 1} of {figures.length}</small></strong><div>
-        <button onClick={() => setZoom((value) => Math.max(0.6, value - 0.25))} aria-label="Zoom out"><Minus /></button><span>{Math.round(zoom * 100)}%</span>
-        <button onClick={() => setZoom((value) => Math.min(4, value + 0.25))} aria-label="Zoom in"><Plus /></button>
-        <button onClick={reset} aria-label="Reset view"><RotateCcw /></button>
-        <button onClick={() => modal.current?.requestFullscreen()} aria-label="Enter fullscreen"><Fullscreen /></button>
-        <a href={src} target="_blank" aria-label="Open original-resolution image"><Download /></a>
-        <a href={`/original-paper.pdf#page=${current[1]}`} target="_blank" aria-label="Open source page"><ExternalLink /></a>
-        <button ref={closeButton} onClick={() => setOpen(false)} aria-label="Close"><X /></button>
-      </div></div>
-      <div className="lightbox-main"><button className="figure-step previous" onClick={() => changeFigure(-1)} aria-label="Previous figure"><ChevronLeft /></button>
-        <div className="lightbox-stage" onWheel={(event) => { event.preventDefault(); setZoom((value) => Math.min(4, Math.max(0.6, value + (event.deltaY < 0 ? 0.15 : -0.15)))); }} onPointerDown={(event) => { drag.current = { x: event.clientX, y: event.clientY, ox: offset.x, oy: offset.y }; event.currentTarget.setPointerCapture(event.pointerId); }} onPointerMove={(event) => { if (drag.current) setOffset({ x: drag.current.ox + event.clientX - drag.current.x, y: drag.current.oy + event.clientY - drag.current.y }); }} onPointerUp={() => { drag.current = null; }}><img draggable={false} src={src} alt={`Figure ${current[0]}. ${current[2]}`} style={{ transform: `translate(${offset.x}px, ${offset.y}px) scale(${zoom})` }} /></div>
-        <button className="figure-step next" onClick={() => changeFigure(1)} aria-label="Next figure"><ChevronRight /></button></div>
-      <div className="lightbox-caption"><p><b>Figure {current[0]}</b> {current[2]}</p><div className="lightbox-thumbs" aria-label="Figure navigator">{figures.map((figure) => <button key={figure[0]} className={figure[0] === current[0] ? "active" : ""} onClick={() => { setCurrentNumber(figure[0]); reset(); }} aria-label={`View figure ${figure[0]}`}><img src={`/figures/figure-${figure[0]}.png`} alt="" /><span>{figure[0]}</span></button>)}</div></div>
+  const chooseMode = (nextMode: FigureViewMode) => { setViewMode(nextMode); reset(); };
+  const choosePanel = (nextPanel: FigurePanelId) => { setPanel(nextPanel); reset(); };
+  const renderInteractive = (variant: "embedded" | "full") => figure3InteractiveMode ? <InteractiveFigure3 overlays={figure3Overlays} onChange={setFigure3Overlays} variant={variant} /> : figure4InteractiveMode ? <InteractiveFigure4 variant={variant} /> : figure5InteractiveMode ? <InteractiveFigure5 gradient={figure5Gradient} onChange={setFigure5Gradient} variant={variant} /> : figure6InteractiveMode ? <InteractiveFigure6 variant={variant} /> : figure7InteractiveMode ? <InteractiveFigure7 variant={variant} /> : figure12InteractiveMode ? <InteractiveFigure12 variant={variant} /> : <InteractiveFigure13 variant={variant} />;
+  const layoutClass = number === 1 ? " compact-flow compact-half compact-figure1"
+    : number === 2 ? " compact-flow compact-figure2"
+      : number === 4 ? " compact-figure4"
+        : number === 8 ? " compact-flow compact-half compact-figure8"
+          : [9, 11].includes(number) ? " compact-flow compact-vertical"
+            : number === 12 ? " compact-flow compact-figure12"
+              : "";
+
+  return <figure className={`science-figure${layoutClass}`} id={`figure-${number}`} data-interactive-figure={interactiveAvailable ? number : undefined}>
+    {interactiveAvailable && <div className="embedded-figure-toolbar">
+      <strong>{displayLabel}</strong>
+      <FigureModeControl figureNumber={number} mode={viewMode} onChange={chooseMode} />
+      {customInteractiveMode && <button ref={opener} className="embedded-open-viewer" onClick={(event) => openViewer(event.currentTarget, { number, mode: viewMode, figure3Overlays, figure5Gradient })} aria-label={`Explore figure ${number}`}><Maximize2 size={16} /> Full viewer</button>}
+    </div>}
+    {customInteractiveMode ? <div className="figure3-embedded-shell">
+      {renderInteractive("embedded")}
+    </div> : <button ref={opener} className="figure-image" onClick={(event) => openViewer(event.currentTarget, { number, panel, mode: viewMode })} aria-label={`Explore figure ${number}`}>
+        <img src={src} alt={`${displayLabel}. ${displayCaption}`} />
+        <span><Maximize2 size={16} /> Explore figure</span>
+      </button>}
+    {interactiveMode && <FigurePanelNavigation figureNumber={number} panel={panel} onChange={choosePanel} />}
+    <figcaption><b>{displayLabel}</b> {displayCaption}<span className="figure-links"><a href={figureImageSource(number)} target="_blank">Original resolution <Download size={13} /></a>{showPdfSource && <a href={`/original-paper.pdf#page=${page}`} target="_blank">Source page {page} <ExternalLink size={13} /></a>}</span></figcaption>
+    {open && <div ref={modal} className="lightbox" role="dialog" aria-modal="true" aria-label={`Figure ${number} viewer`}>
+      <div className="lightbox-bar">
+        <strong>{displayLabel}</strong>
+        {interactiveAvailable && <FigureModeControl figureNumber={number} mode={viewMode} onChange={chooseMode} />}
+        <div className="lightbox-tools">
+          <button onClick={() => setZoom((value) => Math.max(0.6, value - 0.25))} aria-label="Zoom out"><Minus /></button><span>{Math.round(zoom * 100)}%</span>
+          <button onClick={() => setZoom((value) => Math.min(4, value + 0.25))} aria-label="Zoom in"><Plus /></button>
+          <button onClick={reset} aria-label="Reset view"><RotateCcw /></button>
+          <button onClick={() => modal.current?.requestFullscreen()} aria-label="Enter fullscreen"><Fullscreen /></button>
+          <a href={src} target="_blank" aria-label="Open displayed image at original resolution"><Download /></a>
+          {showPdfSource && <a href={`/original-paper.pdf#page=${page}`} target="_blank" aria-label="Open source page"><ExternalLink /></a>}
+          <button ref={closeButton} onClick={() => setOpen(false)} aria-label="Close"><X /></button>
+        </div>
+      </div>
+      <div className="lightbox-main">
+        <div className="lightbox-panel-stage">
+          <div className={`lightbox-stage${customInteractiveMode ? " figure3-lightbox-stage" : ""}`} data-figure-number={number} data-figure-mode={viewMode} data-figure-panel={interactiveMode ? panel : undefined} onWheel={(event) => { event.preventDefault(); setZoom((value) => Math.min(4, Math.max(0.6, value + (event.deltaY < 0 ? 0.15 : -0.15)))); }} onPointerDown={(event) => { if (zoom <= 1) return; drag.current = { x: event.clientX, y: event.clientY, ox: offset.x, oy: offset.y }; event.currentTarget.setPointerCapture(event.pointerId); }} onPointerMove={(event) => { if (drag.current) setOffset({ x: drag.current.ox + event.clientX - drag.current.x, y: drag.current.oy + event.clientY - drag.current.y }); }} onPointerUp={() => { drag.current = null; }}>
+            {customInteractiveMode ? <div className="figure3-lightbox-transform" style={{ transform: `translate(${offset.x}px, ${offset.y}px) scale(${zoom})` }}>{renderInteractive("full")}</div> : <img draggable={false} src={src} alt={`${displayLabel}. ${displayCaption}`} style={{ transform: `translate(${offset.x}px, ${offset.y}px) scale(${zoom})` }} />}
+          </div>
+          {interactiveMode && <FigurePanelNavigation figureNumber={number} panel={panel} onChange={choosePanel} />}
+        </div>
+      </div>
+      <div className="lightbox-caption"><p><b>{displayLabel}</b> {displayCaption}</p></div>
     </div>}
   </figure>;
 }
