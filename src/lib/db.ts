@@ -27,4 +27,9 @@ if (!columns.has("reading_mode")) {
   db.exec("ALTER TABLE comments ADD COLUMN reading_mode TEXT NOT NULL DEFAULT 'public'");
 }
 db.exec("CREATE INDEX IF NOT EXISTS comments_context_idx ON comments(article_id, reading_mode, context_type, context_id, created_at)");
+// Explicit presentation metadata for approved demo comments, never authentication.
+db.exec(`CREATE TABLE IF NOT EXISTS comment_demo_profiles (
+  comment_id INTEGER PRIMARY KEY REFERENCES comments(id) ON DELETE CASCADE,
+  demo_verified INTEGER NOT NULL DEFAULT 0 CHECK (demo_verified IN (0, 1))
+);`);
 export default db;

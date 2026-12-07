@@ -1,0 +1,37 @@
+{
+  "title": "Brief study video overview",
+  "speaker": "Author-provided recordings",
+  "syntheticVoice": false,
+  "transcriptNote": "Locally transcribed, with scientific names and punctuation normalized. Spoken analogies and claims are retained rather than rewritten.",
+  "sections": [
+    {
+      "id": "intro", "label": "Featured research", "file": "00-intro.m4a", "originalFilename": "Intro.m4a",
+      "transcript": "This work is on joining two alloys called GRCop42 and Inconel 718.", "cues": {}
+    },
+    {
+      "id": "problem", "label": "The problem", "file": "01-problem.m4a", "originalFilename": "The problem.m4a",
+      "transcript": "So the problem with joining GRCop42 and Inconel 718 is when they're both melted in the liquid state, they do not mix, almost like oil and water or balsamic vinaigrette and oil. And that causes the joint to crack at the interface.",
+      "cues": { "liquidSeparation": 6, "cracking": 11.22 }
+    },
+    {
+      "id": "relevance", "label": "Why it matters", "file": "02-relevance.m4a", "originalFilename": "Why it is relevant.m4a",
+      "transcript": "So the motivation for joining Inconel 718 and GRCop42 is that GRCop42 has very high thermal conductivity and Inconel 718 has really high temperature strength. So by joining these two alloys you can take advantage of both of these properties in a single component. One example of a component that utilizes both these properties are rocket exhaust nozzles.",
+      "cues": { "thermalConductivity": 4.1, "highTemperatureStrength": 8.8, "combinedProperties": 12.2, "rocketNozzles": 17.76 }
+    },
+    {
+      "id": "approach", "label": "The approach", "file": "03-approach.m4a", "originalFilename": "Approach.m4a",
+      "transcript": "So our approach was to use pure nickel and pure copper as helpers in order to join Inconel 718 and GRCop42. To do this, we mapped out the entire compositional space where we mixed copper and nickel and Inconel 718 and GRCop42. And we found which compositions result in no cracking. We used both thermodynamic modeling and experimental results. And by doing this, we were able to find a path which has no cracking between Inconel 718 and GRCop42.",
+      "cues": { "helpers": 2.3, "compositionMaps": 9.62, "experimentalResults": 16.56, "modelAndExperiments": 20.2, "pathStart": 24.44, "projectionEnd": 26.15, "transitionOne": 26.35, "transitionTwo": 28.05, "pathComplete": 29.9 }
+    },
+    {
+      "id": "results", "label": "The results", "file": "04-results.m4a", "originalFilename": "Results.m4a",
+      "transcript": "To test the path that we created, we first printed one joint where we put GRCop42 directly on Inconel 718, and there we saw evidence that the two alloys didn't mix and that could result in cracking. And then we printed one joint where we used our transition path that we had developed, and here we saw no evidence of cracking and no evidence that the alloys didn't mix.",
+      "cues": { "directJoint": 2.2, "islandZoom": 6.36, "islandOutline": 7.66, "gradedJoint": 12.08, "noCracking": 17.36 }
+    },
+    {
+      "id": "limitations", "label": "Remaining limitations", "file": "05-limitations.m4a", "originalFilename": "Recording.m4a",
+      "transcript": "In the joint that took the gradient path between Inconel 718 and GRCop42, we saw substantial porosity in addition to niobium oxides, so that's something that we intend to fix in the future with parameter optimization.",
+      "cues": { "poreZoom": 4.9, "porosity": 6.84, "oxideEvidence": 9.42, "parameterOptimization": 12.56 }
+    }
+  ]
+}

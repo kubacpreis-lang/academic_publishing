@@ -1,79 +1,113 @@
 {
-  "duration": 18,
+  "duration": 12,
   "fps": 10,
+  "commentPauseSeconds": 0,
+  "continuousScroll": true,
+  "sectionTitle": "2.3. LDED process",
+  "paragraphId": "paragraph-methods-4",
+  "rootCommentId": 476,
+  "commentIds": [
+    476,
+    477
+  ],
   "commentDatabaseUnchanged": true,
-  "anonymizedDisplayNames": true,
-  "existingTestCommentsOnly": true,
+  "commentDatabaseFingerprint": "9f9d20d3e28ce219a46b6c8934ecfe084b9f34b7e9e3874adc7855912bd0b554",
+  "anonymizedDisplayNames": false,
+  "approvedDemonstrationIdentitiesOnly": true,
+  "demonstrationVerificationOnly": true,
+  "existingPostedCommentsOnly": true,
+  "originalThreadTextPreserved": true,
+  "realParagraphVisibility": true,
+  "layouts": {
+    "desktop": {
+      "width": 1086,
+      "height": 900,
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "observedCommentPauseSeconds": 0,
+      "minimumScrollStepPixels": 13
+    },
+    "mobile": {
+      "width": 640,
+      "height": 1700,
+      "viewport": {
+        "width": 1000,
+        "height": 800
+      },
+      "observedCommentPauseSeconds": 0,
+      "minimumScrollStepPixels": 12
+    }
+  },
   "changes": [
     {
       "size": "desktop",
       "time": 0,
-      "contexts": "paragraph-introduction-4"
-    },
-    {
-      "size": "desktop",
-      "time": 4.5,
       "contexts": ""
     },
     {
       "size": "desktop",
-      "time": 4.8,
-      "contexts": "paragraph-introduction-7"
+      "time": 1.3,
+      "contexts": "paragraph-methods-4"
     },
     {
       "size": "desktop",
-      "time": 11.8,
+      "time": 10.4,
       "contexts": ""
-    },
-    {
-      "size": "desktop",
-      "time": 12.8,
-      "contexts": "paragraph-methods-2"
-    },
-    {
-      "size": "desktop",
-      "time": 15.2,
-      "contexts": ""
-    },
-    {
-      "size": "desktop",
-      "time": 15.5,
-      "contexts": "paragraph-introduction-7"
-    },
-    {
-      "size": "desktop",
-      "time": 16.8,
-      "contexts": ""
-    },
-    {
-      "size": "desktop",
-      "time": 16.9,
-      "contexts": "paragraph-introduction-4"
     },
     {
       "size": "mobile",
       "time": 0,
-      "contexts": "paragraph-introduction-4"
-    },
-    {
-      "size": "mobile",
-      "time": 4.4,
       "contexts": ""
     },
     {
       "size": "mobile",
-      "time": 5.5,
-      "contexts": "paragraph-introduction-7"
+      "time": 1.2,
+      "contexts": "paragraph-methods-4"
     },
     {
       "size": "mobile",
-      "time": 16.3,
+      "time": 10.5,
       "contexts": ""
+    }
+  ],
+  "checkpoints": [
+    {
+      "size": "desktop",
+      "time": 0,
+      "state": "before",
+      "visible": false
+    },
+    {
+      "size": "desktop",
+      "time": 6.6,
+      "state": "readable",
+      "visible": true
+    },
+    {
+      "size": "desktop",
+      "time": 11.9,
+      "state": "after",
+      "visible": false
     },
     {
       "size": "mobile",
-      "time": 16.9,
-      "contexts": "paragraph-introduction-4"
+      "time": 0,
+      "state": "before",
+      "visible": false
+    },
+    {
+      "size": "mobile",
+      "time": 5.7,
+      "state": "readable",
+      "visible": true
+    },
+    {
+      "size": "mobile",
+      "time": 11.9,
+      "state": "after",
+      "visible": false
     }
   ]
 }

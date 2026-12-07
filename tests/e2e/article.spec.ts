@@ -1,30 +1,6 @@
 import { expect, test } from "@playwright/test";
-import { DatabaseSync } from "node:sqlite";
-import path from "node:path";
 
 const article = "/article/joining-inconel-718-grcop42";
-const createdMarkers: string[] = [];
-
-test.afterEach(() => {
-  if (!createdMarkers.length) return;
-  const db = new DatabaseSync(path.join(process.cwd(), "data", "comments.db"));
-  db.exec("PRAGMA busy_timeout = 5000");
-  const remove = db.prepare("DELETE FROM comments WHERE body = ?");
-  for (const marker of [...createdMarkers].reverse()) remove.run(marker);
-  db.close();
-  createdMarkers.length = 0;
-});
-
-function seedResearcherComment(body: string, contextId: string, parentId: number | null = null) {
-  const db = new DatabaseSync(path.join(process.cwd(), "data", "comments.db"));
-  db.exec("PRAGMA busy_timeout = 5000");
-  const result = db.prepare(`INSERT INTO comments(parent_id, author, body, article_id, reading_mode, context_type, context_id)
-    VALUES(?, 'Context tester', ?, 'joining-inconel-718-grcop42', 'researcher', 'paragraph', ?)`).run(parentId, body, contextId);
-  db.close();
-  createdMarkers.push(body);
-  return Number(result.lastInsertRowid);
-}
-
 async function openResearcher(page: import("@playwright/test").Page) {
   await page.goto(`${article}?view=researcher`);
   await expect(page.getByRole("radio", { name: /researcher/i })).toHaveAttribute("aria-checked", "true");
@@ -109,13 +85,17 @@ test("researcher edition ends with peer review, transparency, and references", a
 
 test("Public summary video is vertical, narrated, subtitle-free, seekable, and has a transcript", async ({ page }) => {
   await page.goto(article);
-  const video = page.getByLabel("60-second visual summary of the study");
+  const video = page.getByLabel("Brief study video overview", { exact: true }).and(page.locator("video"));
   await expect(video).toHaveAttribute("poster", "/media/npi-study-summary-poster.png");
   await expect(video.locator('source[type="video/mp4"]')).toHaveAttribute("src", "/media/npi-study-summary.mp4");
   await expect(video.locator("track")).toHaveCount(0);
-  await expect(page.getByText("Read the 60-second transcript")).toBeVisible();
-  await expect.poll(() => video.evaluate((node: HTMLVideoElement) => node.duration)).toBeGreaterThanOrEqual(59);
-  await expect.poll(() => video.evaluate((node: HTMLVideoElement) => node.duration)).toBeLessThanOrEqual(61);
+  await expect(page.getByText("Read the video transcript")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Brief study video overview", exact: true })).toBeVisible();
+  await expect.poll(() => video.evaluate((node: HTMLVideoElement) => node.duration)).toBeGreaterThanOrEqual(110);
+  await expect.poll(() => video.evaluate((node: HTMLVideoElement) => node.duration)).toBeLessThanOrEqual(112);
+  await page.getByText("Read the video transcript", { exact: true }).click();
+  await expect(page.locator(".video-transcript")).toContainText("This work is on joining two alloys");
+  await expect(page.locator(".video-transcript")).toContainText("parameter optimization");
   expect(await video.evaluate((node: HTMLVideoElement) => node.videoHeight > node.videoWidth)).toBe(true);
   await video.evaluate(async (node: HTMLVideoElement) => {
     node.muted = false;
@@ -125,6 +105,23 @@ test("Public summary video is vertical, narrated, subtitle-free, seekable, and h
   await video.evaluate((node: HTMLVideoElement) => { node.currentTime = 47; });
   await expect.poll(() => video.evaluate((node: HTMLVideoElement) => node.currentTime)).toBeGreaterThanOrEqual(47);
   await video.evaluate((node: HTMLVideoElement) => node.pause());
+});
+
+test("Public author-recorded overview plays from beginning to natural end", async ({ page }) => {
+  test.setTimeout(150_000);
+  await page.goto(article);
+  const video = page.getByLabel("Brief study video overview", { exact: true }).and(page.locator("video"));
+  await video.scrollIntoViewIfNeeded();
+  await video.evaluate(async (node: HTMLVideoElement) => {
+    node.currentTime = 0;
+    node.muted = false;
+    await node.play();
+  });
+  await expect.poll(() => video.evaluate((node: HTMLVideoElement) => node.ended), { timeout: 135_000, intervals: [1000] }).toBe(true);
+  const timing = await video.evaluate((node: HTMLVideoElement) => ({ time: node.currentTime, duration: node.duration, rate: node.playbackRate }));
+  expect(timing.rate).toBe(1);
+  expect(timing.time).toBeCloseTo(timing.duration, 1);
+  expect(timing.duration).toBeGreaterThan(110);
 });
 
 test("Public Figure 3 locks the accessible solidification-path explanation", async ({ page }) => {
@@ -951,7 +948,7 @@ test("restored Phase analysis and Microhardness profile retain figure, citation,
   const phaseParagraph = page.locator(".commentable-paragraph").filter({ hasText: "Fig. 12 shows the XRD patterns" });
   await expect(phaseParagraph.getByRole("button", { name: /Inspect Fig\. 12/i }).first()).toBeVisible();
   await expect(phaseParagraph.getByRole("button", { name: "Inspect reference 47" }).first()).toBeVisible();
-  await expect(phaseParagraph.getByRole("button", { name: /comment/i })).toBeVisible();
+  await expect(phaseParagraph.getByRole("button", { name: /comment/i })).toHaveCount(0);
   await phaseParagraph.getByRole("button", { name: /Inspect Fig\. 12/i }).first().click();
   await expect(page.getByRole("complementary", { name: "Research figure and citation inspector" }).getByRole("heading", { name: "Figure 12" })).toBeVisible();
 });
@@ -1241,111 +1238,53 @@ test("mobile inspector behaves as a bottom sheet without horizontal overflow", a
 });
 
 
-test("researcher comments follow paragraphs into and out of the reading region", async ({ page }) => {
-  const marker = `Viewport context ${Date.now()}-${Math.random()}`;
-  seedResearcherComment(marker, "paragraph-abstract-1");
-  let articleCommentRequests = 0;
-  page.on("request", (request) => {
-    if (request.url().includes("/api/comments?") && request.url().includes("all=true")) articleCommentRequests += 1;
-  });
+test("published researcher comments follow paragraphs into and out of the reading region", async ({ page, isMobile }) => {
+  let requests = 0;
+  page.on("request", request => { if (request.url().includes("/api/comments")) requests++; });
   await openResearcher(page);
-  const mobile = (page.viewportSize()?.width ?? 1000) <= 780;
   const margin = page.getByRole("complementary", { name: "Researcher article comments" });
-  const group = margin.locator('[data-comment-context="paragraph-abstract-1"]');
-
-  if (mobile) await expect(margin).toBeHidden();
-  await page.locator('[data-comment-anchor="paragraph-abstract-1"]').evaluate((node) => node.scrollIntoView({ block: "center" }));
-  await page.waitForTimeout(150);
-  if (mobile) {
-    await expect(margin).toBeHidden();
-    await page.getByRole("button", { name: "View all comments" }).click();
-  }
-  await expect(group.getByText(marker)).toBeVisible();
-
-  if (mobile) await margin.getByRole("button", { name: "Close article comments" }).click();
-  await page.locator('[data-comment-anchor="paragraph-conclusion-1"]').evaluate((node) => node.scrollIntoView({ block: "center" }));
-  await page.waitForTimeout(150);
-  if (mobile) await page.getByRole("button", { name: "View all comments" }).click();
+  const group = margin.locator('[data-comment-context="paragraph-methods-4"]');
+  await page.locator("#abstract").scrollIntoViewIfNeeded();
   await expect(group).toHaveCount(0);
-  await expect(margin.getByText("No comments on the paragraphs currently in view.")).toBeVisible();
-
-  if (mobile) await margin.getByRole("button", { name: "Close article comments" }).click();
-  await page.locator('[data-comment-anchor="paragraph-abstract-1"]').evaluate((node) => node.scrollIntoView({ block: "center" }));
-  await page.waitForTimeout(150);
-  if (mobile) await page.getByRole("button", { name: "View all comments" }).click();
-  await expect(group.getByText(marker)).toBeVisible();
-  expect(articleCommentRequests).toBe(1);
-});
-
-test("multiple visible paragraph conversations are shown in article order", async ({ page }) => {
-  test.skip((page.viewportSize()?.width ?? 1000) <= 780, "desktop margin behavior");
-  const first = `First visible context ${Date.now()}-${Math.random()}`;
-  const second = `Second visible context ${Date.now()}-${Math.random()}`;
-  seedResearcherComment(first, "paragraph-appendix-1");
-  seedResearcherComment(second, "paragraph-appendix-2");
-  await page.setViewportSize({ width: 1600, height: 1400 });
-  await openResearcher(page);
-  await page.locator('[data-comment-anchor="paragraph-appendix-1"]').evaluate((node) => node.scrollIntoView({ block: "center" }));
-  const margin = page.getByRole("complementary", { name: "Researcher article comments" });
-  await expect(margin.getByText(first)).toBeVisible();
-  await expect(margin.getByText(second)).toBeVisible();
-  const contexts = await margin.locator(".conversation-group").evaluateAll((groups) => groups.map((group) => group.getAttribute("data-comment-context")));
-  expect(contexts.indexOf("paragraph-appendix-1")).toBeLessThan(contexts.indexOf("paragraph-appendix-2"));
-});
-
-test("a focused researcher comment draft remains visible until submitted or cancelled", async ({ page }) => {
-  const existing = `Existing context ${Date.now()}-${Math.random()}`;
-  const posted = `Posted context ${Date.now()}-${Math.random()}`;
-  const reply = `Reply context ${Date.now()}-${Math.random()}`;
-  seedResearcherComment(existing, "paragraph-abstract-1");
-  createdMarkers.push(posted, reply);
-  await openResearcher(page);
-  const mobile = (page.viewportSize()?.width ?? 1000) <= 780;
-  const margin = page.getByRole("complementary", { name: "Researcher article comments" });
-  await page.locator('[data-comment-anchor="paragraph-abstract-1"]').scrollIntoViewIfNeeded();
-  await page.locator('[data-comment-anchor="paragraph-abstract-1"] > button').click();
-  const group = margin.locator('[data-comment-context="paragraph-abstract-1"]');
-  await group.getByLabel(/Display name/).fill("Draft tester");
-  await group.getByLabel("Contribution").fill(posted);
-
-  await page.locator('[data-comment-anchor="paragraph-conclusion-1"]').evaluate((node) => node.scrollIntoView({ block: "center" }));
-  await page.waitForTimeout(150);
-  await expect(group).toBeVisible();
-  await expect(group.getByLabel("Contribution")).toHaveValue(posted);
-  await group.getByRole("button", { name: "Cancel" }).click();
+  await page.locator("#paragraph-methods-4").evaluate(element => element.scrollIntoView({ block: "center" }));
+  if (isMobile) await page.getByRole("button", { name: "View all comments", exact: true }).click();
+  await expect(group.getByText("Jane Doe", { exact: true })).toBeVisible();
+  await expect(group.getByText("Jakub Preis (Author)", { exact: true })).toBeVisible();
+  await expect(group.locator(".comment .comment")).toHaveCount(1);
+  if (isMobile) await margin.getByRole("button", { name: "Close article comments", exact: true }).click();
+  await page.locator("#conclusion").evaluate(element => element.scrollIntoView({ block: "center" }));
   await expect(group).toHaveCount(0);
-
-  if (mobile) await margin.getByRole("button", { name: "Close article comments" }).click();
-  await page.locator('[data-comment-anchor="paragraph-abstract-1"]').scrollIntoViewIfNeeded();
-  await page.locator('[data-comment-anchor="paragraph-abstract-1"] > button').click();
-  await group.getByLabel(/Display name/).fill("Posting tester");
-  await group.getByLabel("Contribution").fill(posted);
-  await group.getByRole("button", { name: "Post comment" }).click();
-  await expect(group.getByText(posted)).toBeVisible();
-  const postedComment = group.locator(".comment").filter({ hasText: posted }).first();
-  await postedComment.getByRole("button", { name: "Reply" }).click();
-  await postedComment.getByLabel(/Display name/).fill("Reply tester");
-  await postedComment.getByLabel("Contribution").fill(reply);
-  await postedComment.getByRole("button", { name: "Post reply" }).click();
-  await expect(postedComment.getByText(reply)).toBeVisible();
+  expect(requests).toBe(0);
 });
 
-test("Public retains one general discussion and Researcher keeps paragraph comments", async ({ page }) => {
-  const marker = `Public context ${Date.now()}`;
-  createdMarkers.push(marker);
+test("researcher comment viewing never exposes a draft or reply form", async ({ page, request }) => {
+  await openResearcher(page);
+  const paragraph = page.locator("#paragraph-methods-4");
+  await paragraph.locator(":scope > button").click();
+  const margin = page.getByRole("complementary", { name: "Researcher article comments" });
+  await expect(margin.getByText("Jane Doe", { exact: true })).toBeVisible();
+  await expect(margin.locator(".comment-form, input, textarea")).toHaveCount(0);
+  await expect(margin.getByRole("button", { name: "Reply", exact: true })).toHaveCount(0);
+  expect((await request.post("/api/comments", { data: { author: "Blocked", body: "Blocked" } })).ok()).toBe(false);
+});
+
+test("Public and Researcher discussions both remain read-only", async ({ page }) => {
   await page.goto(`${article}#discussion`);
   const discussion = page.locator('.discussion[data-context="article:main"]');
-  await discussion.getByLabel(/Display name/).fill("Public tester");
-  await discussion.getByLabel("Contribution").fill(marker);
-  await discussion.getByRole("button", { name: "Join the discussion" }).click();
-  await expect(discussion.getByText(marker)).toBeVisible();
+  await expect(discussion.locator(".discussion-lock")).toContainText("Commenting is currently closed");
+  await expect(discussion.locator("form, input, textarea")).toHaveCount(0);
   await page.getByRole("radio", { name: /researcher/i }).click();
   await expect(page.locator(".discussion")).toHaveCount(0);
+  await expect(page.locator(".researcher-margin .discussion-lock")).toContainText("read-only");
+  await expect(page.getByRole("button", { name: /^Add comment/ })).toHaveCount(0);
 });
 
 test("demonstration reviews remain explicitly labeled", async ({ page }) => {
   await page.goto(`${article}?view=researcher#peer-review`);
   await expect(page.getByText(/Fictional demonstration review/)).toBeVisible();
   await expect(page.getByRole("heading", { name: "Demonstration Reviewer 1" })).toBeVisible();
-  await expect(page.getByText(/Demonstration author response/).first()).toBeVisible();
+  await expect(page.locator("#peer-review .review-card")).toHaveCount(1);
+  await expect(page.getByRole("heading", { name: "Demonstration Reviewer 2" })).toHaveCount(0);
+  await expect(page.locator("#peer-review .author-response")).toHaveCount(2);
+  await expect(page.locator("#peer-review .author-response span").first()).toHaveText("Author response");
 });

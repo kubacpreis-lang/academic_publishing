@@ -4,6 +4,8 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { FigureViewer } from "@/components/FigureViewer";
 import { figures, paper } from "@/content/paper";
 import { features } from "@/content/features";
+import { Card } from "@/components/ui/card";
+import { buttonVariants } from "@/components/ui/button";
 
 const featuredFigure = figures.find(([number]) => number === 3)!;
 
@@ -14,22 +16,22 @@ export default function Home() {
     <SiteHeader />
     <section className="hero">
       <div className="hero-kicker">New Publishing Initiative</div>
-      <h1>Scientific publishing<br /><i>for the 21st century</i></h1>
+      <h1>Scientific publishing<br /><span>for the 21st century</span></h1>
       <p>Journal-based scientific communication has been the norm since the mid-20th century and has not substantially changed since then. Most researchers still use a static PDF as the means of conveying new scientific ideas.</p>
       <p>The New Publishing Initiative (NPI) is an effort to bring the advantages of web-based paper hosting to scientific communication.</p>
-      <Link className="button primary" href={`/article/${paper.slug}`}>Explore the featured paper <ArrowRight size={17} /></Link>
+      <Link className={buttonVariants({ className: "hero-action mt-2", size: "lg" })} href={`/article/${paper.slug}`}>Explore the featured paper <ArrowRight size={17} /></Link>
     </section>
 
     <section className="key-features" aria-labelledby="key-features-title">
       <div className="features-heading"><span>What changes</span><h2 id="key-features-title">Key features</h2></div>
       <div className="features-grid">{features.map(({ slug, title, description }, index) => {
         const Icon = featureIcons[index];
-        return <article key={slug}><Link className="feature-card" href={`/features/${slug}`} aria-labelledby={`feature-${slug}`}>
+        return <article key={slug}><Card className="feature-card-shell h-full gap-0 py-0 shadow-none ring-0"><Link className="feature-card" href={`/features/${slug}`} aria-labelledby={`feature-${slug}`}>
           <div className="feature-card-top"><span>0{index + 1}</span><Icon aria-hidden="true" /></div>
           <h3 id={`feature-${slug}`}>{title}</h3>
           <p>{description}</p>
           <span className="feature-card-action">Explore this feature <ArrowRight size={15} aria-hidden="true" /></span>
-        </Link></article>;
+        </Link></Card></article>;
       })}</div>
     </section>
 

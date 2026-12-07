@@ -1,0 +1,23 @@
+{
+  "sourceVideo": "parameter2_figure.mp4",
+  "sourceImage": "Image_original.png",
+  "sourceVideoSha256": "23eaeb5fc0588f8248b1f88da73692d6da0b8054d3e1b141824007232b7f3eaa",
+  "sourceImageSha256": "157e7f5b81aba9ecfa9262a766c2358aeff05d5c5c2909f490e04dfbe07693d3",
+  "exportSha256": "6ab2836f1535ff823c70f3adb6f713af0b32a67a7ed2ab20e27922b89adadbde",
+  "decodedVideoSha256": "2aceed2f2bbb8da2041095b4f68cc4d57a0cd8921dd677cad58699fcad19e87a",
+  "unchangedDecodedFrames": true,
+  "frameCount": 343,
+  "width": 658,
+  "height": 1080,
+  "fps": 15.0,
+  "duration": 22.866666666666667,
+  "codec": "h264",
+  "pixelFormat": "yuv420p(tv, bt709/unknown/unknown, progressive)",
+  "originalImageSize": [
+    1087,
+    476
+  ],
+  "posterTime": 10,
+  "transformation": "Video-only stream copy with MP4 faststart. Original timing, frames and aspect ratio retained. No burned-in annotations.",
+  "trackingSource": "src/content/shear-band-callout.json"
+}

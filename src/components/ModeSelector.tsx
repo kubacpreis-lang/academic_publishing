@@ -1,5 +1,7 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
+
 export type Mode = "public" | "researcher";
 
 const modes: Mode[] = ["public", "researcher"];
@@ -17,5 +19,5 @@ export function ModeSelector({ mode, onChange }: { mode: Mode; onChange: (mode: 
     event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role="radio"]')[nextIndex]?.focus();
   };
 
-  return <div className="mode-selector" role="radiogroup" aria-label="Reading level">{modes.map((item, index) => <button type="button" key={item} role="radio" aria-checked={mode === item} tabIndex={mode === item ? 0 : -1} onClick={() => onChange(item)} onKeyDown={(event) => handleKeyDown(event, index)} className={mode === item ? "active" : ""}><span>0{index + 1}</span>{item}</button>)}</div>;
+  return <div className="mode-selector" role="radiogroup" aria-label="Reading level">{modes.map((item, index) => <Button type="button" key={item} role="radio" aria-checked={mode === item} tabIndex={mode === item ? 0 : -1} onClick={() => onChange(item)} onKeyDown={(event) => handleKeyDown(event, index)} className={mode === item ? "active" : ""}><span>0{index + 1}</span>{item}</Button>)}</div>;
 }
