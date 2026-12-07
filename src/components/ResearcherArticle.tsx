@@ -76,9 +76,9 @@ function CommentableParagraph({ id, text, selected, inspectorSelection, count = 
   const label = text.length > 115 ? `${text.slice(0, 112)}…` : text;
   return <div id={id} className={`commentable-paragraph${selected ? " selected" : ""}`} data-comment-anchor={id}>
     <RichParagraph text={text} selection={inspectorSelection} onSelect={onSelectInspector} />
-    <button type="button" onClick={() => onSelectParagraph({ id, label })} aria-label={`${count ? `Open ${count} comments on` : "Add comment to"} paragraph: ${label}`}>
-      <MessageSquarePlus /><span>{count || "Add comment"}</span>
-    </button>
+    {count > 0 && <button type="button" onClick={() => onSelectParagraph({ id, label })} aria-label={`Open ${count} comments on paragraph: ${label}`}>
+      <MessageSquarePlus /><span>{count}</span>
+    </button>}
   </div>;
 }
 

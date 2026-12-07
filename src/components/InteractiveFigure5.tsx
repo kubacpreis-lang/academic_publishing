@@ -1,5 +1,9 @@
 "use client";
 
+import { useFigureExampleNavigation } from "./FigureExampleNavigation";
+
+import { Button } from "@/components/ui/button";
+
 import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { createPortal } from "react-dom";
 import rawData from "@/content/figure5-data.json";
@@ -69,16 +73,48 @@ function shorten(start: readonly [number, number], end: readonly [number, number
 }
 
 function MicrohardnessPlot({ dataset, gradient, variant }: { dataset: Dataset; gradient: boolean; variant: "embedded" | "inspector" | "full" }) {
+  const examples = useFigureExampleNavigation();
   const shell = useRef<HTMLDivElement>(null);
   const svg = useRef<SVGSVGElement>(null);
   const bubble = useRef<HTMLDivElement>(null);
   const [tip, setTip] = useState<Tip | null>(null);
   const [tipPosition, setTipPosition] = useState({ left: 0, top: 0 });
   const [keyboardPoint, setKeyboardPoint] = useState<[number, number]>([500, 450]);
+  const [hiddenTicks, setHiddenTicks] = useState<number[]>([]);
   const clipId = useId().replaceAll(":", "");
   const arrowId = `${clipId}-arrow`;
   const diagram = figure5Gradients[dataset.id as keyof typeof figure5Gradients];
   const approximate = dataset.id === "grcop42-in718-ni";
+
+  useLayoutEffect(() => {
+    const plot = svg.current;
+    if (!plot) return;
+    let disposed = false;
+    const update = () => {
+      if (disposed) return;
+      // SVG bounds share the same coordinate system at every viewer zoom.
+      // Hidden text keeps its bounds so resizing can restore a number safely.
+      const names = Array.from(plot.querySelectorAll<SVGTextElement>(".figure5-vertex"), (name) => name.getBBox());
+      const collisions = Array.from(plot.querySelectorAll<SVGTextElement>(".figure5-ticks text")).flatMap((tick, index) => {
+        const box = tick.getBBox();
+        const overlaps = names.some((name) => box.x < name.x + name.width + 6 && box.x + box.width > name.x - 6 && box.y < name.y + name.height + 6 && box.y + box.height > name.y - 6);
+        return overlaps ? [index] : [];
+      });
+      setHiddenTicks((previous) => previous.join(",") === collisions.join(",") ? previous : collisions);
+    };
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(plot);
+    document.fonts.ready.then(update);
+    document.fonts.addEventListener("loadingdone", update);
+    window.addEventListener("resize", update);
+    return () => {
+      disposed = true;
+      observer.disconnect();
+      document.fonts.removeEventListener("loadingdone", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [dataset.id]);
 
   useLayoutEffect(() => {
     if (!tip || !shell.current || !bubble.current) return;
@@ -158,7 +194,8 @@ function MicrohardnessPlot({ dataset, gradient, variant }: { dataset: Dataset; g
   const showOverlayTip = (x: number, y: number, title: string, detail: string, emphasis?: string, actionPanel?: Figure6PanelId) => setTip({ x, y, title, detail, emphasis, actionPanel });
   const openFigure6Panel = (panel: Figure6PanelId) => {
     setTip(null);
-    focusFigure6(panel);
+    if (examples) examples.selectFigure6Panel(panel);
+    else focusFigure6(panel);
   };
   const activateFigure6FromKeyboard = (event: KeyboardEvent<SVGGElement>, panel: Figure6PanelId) => {
     if (event.key !== "Enter" && event.key !== " ") return;
@@ -182,9 +219,11 @@ function MicrohardnessPlot({ dataset, gradient, variant }: { dataset: Dataset; g
         <g clipPath={`url(#${clipId})`}>{dataset.bands.map(([band, polygon], index) => <polygon key={index} className="figure5-band" data-band={band} points={polygon.map(([x, y]) => svgPoint([x, y]).join(",")).join(" ")} fill={figure.palette[band]} stroke={figure.palette[band]} strokeWidth=".7" />)}</g>
         {grid.flatMap((value) => [gridLine([value, 100 - value, 0], [value, 0, 100 - value], `top-${value}`), gridLine([0, value, 100 - value], [100 - value, value, 0], `left-${value}`), gridLine([0, 100 - value, value], [100 - value, 0, value], `right-${value}`)])}
         <polygon points={borderPoints} className="figure5-border" />
-        {grid.map((value) => pointsDown
-          ? <g key={`ticks-${value}`} className="figure5-ticks"><text x={geometry.left + value / 100 * geometry.width} y="55">{value}</text><text x={geometry.left + value / 200 * geometry.width - 50} y={geometry.top + value / 100 * geometry.height + 6}>{value}</text><text x={geometry.right - value / 200 * geometry.width + 50} y={geometry.top + value / 100 * geometry.height + 6}>{value}</text></g>
-          : <g key={`ticks-${value}`} className="figure5-ticks"><text x={geometry.left + value / 100 * geometry.width} y="806">{value}</text><text x={geometry.left + value / 200 * geometry.width - 50} y={geometry.bottom - value / 100 * geometry.height + 6}>{value}</text><text x={geometry.right - value / 200 * geometry.width + 50} y={geometry.bottom - value / 100 * geometry.height + 6}>{value}</text></g>)}
+        {grid.map((value, tickIndex) => {
+          const sideY = (pointsDown ? geometry.top + value / 100 * geometry.height : geometry.bottom - value / 100 * geometry.height) + 6;
+          const positions = [[geometry.left + value / 100 * geometry.width, pointsDown ? 55 : 806], [geometry.left + value / 200 * geometry.width - 50, sideY], [geometry.right - value / 200 * geometry.width + 50, sideY]];
+          return <g key={`ticks-${value}`} className="figure5-ticks">{positions.map(([x, y], axis) => <text key={axis} x={x} y={y} visibility={hiddenTicks.includes(tickIndex * 3 + axis) ? "hidden" : "visible"}>{value}</text>)}</g>;
+        })}
         {pointsDown ? <><text className="figure5-vertex" x="82" y="42" textAnchor="start">{dataset.components[0]}</text><text className="figure5-vertex" x="920" y="42" textAnchor="end">{dataset.components[1]}</text><text className="figure5-vertex" x="500" y="838" textAnchor="middle">{dataset.components[2]}</text></> : <><text className="figure5-vertex" x="500" y="42" textAnchor="middle">{dataset.components[0]}</text><text className="figure5-vertex" x="82" y="838" textAnchor="start">{dataset.components[1]}</text><text className="figure5-vertex" x="920" y="838" textAnchor="end">{dataset.components[2]}</text></>}
         {dataset.measurements.map((measurement, index) => {
           const [x, y] = svgPoint(measurement.xy);
@@ -216,7 +255,7 @@ function MicrohardnessPlot({ dataset, gradient, variant }: { dataset: Dataset; g
         })}
       </svg>
       {tip && (() => {
-        const tooltip = <div ref={bubble} className={`figure5-tooltip${tip.actionPanel ? " actionable" : ""}`} role="status" style={{ left: tipPosition.left, top: tipPosition.top }}><b>{tip.title}</b><span>{tip.detail}</span>{tip.emphasis && (tip.actionPanel ? <button type="button" className="figure5-cross-reference" onPointerDown={(event) => event.stopPropagation()} onClick={() => openFigure6Panel(tip.actionPanel!)}>{tip.emphasis}</button> : <strong>{tip.emphasis}</strong>)}{tip.note && <small>{tip.note}</small>}</div>;
+        const tooltip = <div ref={bubble} className={`figure5-tooltip${tip.actionPanel ? " actionable" : ""}`} role="status" style={{ left: tipPosition.left, top: tipPosition.top }}><b>{tip.title}</b><span>{tip.detail}</span>{tip.emphasis && (tip.actionPanel ? <Button type="button" className="figure5-cross-reference" onPointerDown={(event) => event.stopPropagation()} onClick={() => openFigure6Panel(tip.actionPanel!)}>{tip.emphasis}</Button> : <strong>{tip.emphasis}</strong>)}{tip.note && <small>{tip.note}</small>}</div>;
         const stage = variant === "inspector" ? shell.current?.closest(".inspector-figure-stage") : null;
         return stage ? createPortal(tooltip, stage) : tooltip;
       })()}
@@ -234,7 +273,7 @@ function ColorKey() {
 
 export function InteractiveFigure5({ gradient, onChange, variant = "embedded" }: { gradient: boolean; onChange: (gradient: boolean) => void; variant?: "embedded" | "inspector" | "full" }) {
   return <div className={`figure5-interactive figure5-${variant}`} aria-label="Interactive Figure 5 microhardness">
-    <div className="figure5-controls"><button type="button" aria-pressed={gradient} className={gradient ? "active" : ""} onClick={() => onChange(!gradient)}>Gradient path</button></div>
+    <div className="figure5-controls"><Button type="button" aria-pressed={gradient} className={gradient ? "active" : ""} onClick={() => onChange(!gradient)}>Gradient path</Button></div>
     <div className="figure5-layout"><div className="figure5-plots">{figure.datasets.map((dataset) => <MicrohardnessPlot key={dataset.id} dataset={dataset} gradient={gradient} variant={variant} />)}</div><ColorKey /></div>
     <p className="figure5-description">Hover or tap the color field for an interpolated value. Small points mark measured compositions. Arrow keys inspect the field; focus a point to read its measurement.</p>
   </div>;

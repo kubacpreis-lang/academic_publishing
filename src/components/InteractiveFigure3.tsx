@@ -1,8 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { Button } from "@/components/ui/button";
+
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { figure3Data, type Figure3Diagram, type Figure3OverlayState } from "@/content/figure3";
 import { focusFigure4Path, type Figure4PathId } from "./InteractiveFigure4";
+import { useFigureExampleNavigation } from "./FigureExampleNavigation";
+import { featuredPaperHref } from "@/content/features";
 
 type Point = { x: number; y: number };
 type Tooltip = { x: number; y: number; title: string; detail: string };
@@ -105,6 +109,9 @@ function outwardNormal(edgeStart: Point, edgeEnd: Point, center: Point): Point {
 }
 
 function Diagram({ diagram, overlays, compact, publicMode }: { diagram: Figure3Diagram; overlays: Figure3OverlayState; compact: boolean; publicMode: boolean }) {
+  const examples = useFigureExampleNavigation();
+  const arrowId = `arrow-${diagram.id}-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  const selectFigure4Path = examples?.selectFigure4Path ?? focusFigure4Path;
   const shell = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const tooltipElement = useRef<HTMLDivElement>(null);
@@ -240,7 +247,7 @@ function Diagram({ diagram, overlays, compact, publicMode }: { diagram: Figure3D
     <div ref={shell} className="ternary-plot" role="application" tabIndex={0} aria-label={`Explore ${diagram.title} CALPHAD results. Use the pointer or arrow keys.`} onPointerMove={pointerPhase} onPointerDown={pointerPhase} onPointerLeave={() => setTooltip(null)} onFocus={(event) => { if (event.target !== event.currentTarget) return; const center = position([34, 33, 33], vertices); setProbe(center); showPhaseAt(center); }} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) { setProbe(null); setTooltip(null); } }} onKeyDown={keyboardExplore}>
       <canvas ref={canvas} aria-hidden="true" style={{ clipPath: phaseClipPath }} />
       <svg viewBox="0 0 1000 800" role="group" aria-label={`${diagram.title} data overlays`}>
-        <defs><marker id={`arrow-${diagram.id}`} markerWidth="30" markerHeight="26" viewBox="0 0 7 6" refX="6" refY="3" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#ed6b2d" /></marker></defs>
+        <defs><marker id={arrowId} markerWidth="30" markerHeight="26" viewBox="0 0 7 6" refX="6" refY="3" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#ed6b2d" /></marker></defs>
         {gridValues.flatMap((value) => [0, 1, 2].map((fixed) => {
           const remaining = 100 - value;
           const start = [0, 0, 0]; const end = [0, 0, 0];
@@ -260,7 +267,7 @@ function Diagram({ diagram, overlays, compact, publicMode }: { diagram: Figure3D
           const title = approximate ? "Approximate gradient path" : "Gradient path";
           const detail = `${compositionText(diagram, path[segmentIndex])} → ${compositionText(diagram, point)}`;
           const tooltipPoint = { x: (start.x + end.x) / 2, y: (start.y + end.y) / 2 };
-          return <line key={`${pathIndex}-${segmentIndex}`} role="button" tabIndex={0} aria-label={`${title}. ${detail}`} x1={shortened.start.x} y1={shortened.start.y} x2={shortened.end.x} y2={shortened.end.y} data-end-star={endStar?.id} data-target-x={endStar ? endSvg.x : undefined} data-target-y={endStar ? endSvg.y : undefined} className={`gradient-path${approximate ? " approximate" : ""}`} markerEnd={`url(#arrow-${diagram.id})`} onPointerEnter={() => showItem(tooltipPoint, title, detail)} onFocus={() => showItem(tooltipPoint, title, detail)} onClick={() => showItem(tooltipPoint, title, detail)} />;
+          return <line key={`${pathIndex}-${segmentIndex}`} role="button" tabIndex={0} aria-label={`${title}. ${detail}`} x1={shortened.start.x} y1={shortened.start.y} x2={shortened.end.x} y2={shortened.end.y} data-end-star={endStar?.id} data-target-x={endStar ? endSvg.x : undefined} data-target-y={endStar ? endSvg.y : undefined} className={`gradient-path${approximate ? " approximate" : ""}`} markerEnd={`url(#${arrowId})`} onPointerEnter={() => showItem(tooltipPoint, title, detail)} onFocus={() => showItem(tooltipPoint, title, detail)} onClick={() => showItem(tooltipPoint, title, detail)} />;
         }))}
         {overlays.experimental && diagram.experimental.map((marker, index) => {
           const placed = position(marker.composition, vertices);
@@ -269,12 +276,12 @@ function Diagram({ diagram, overlays, compact, publicMode }: { diagram: Figure3D
         {diagram.id === "grcop42-in718-ni" && figure4Compositions.map((marker) => {
           const placed = position(marker.composition, vertices);
           const title = `Select solidification path ${marker.id}`;
-          const detail = `${marker.detail} · Opens and highlights ${marker.panels}`;
+          const detail = `${marker.detail} · ${examples ? "Selects a link to" : "Opens and highlights"} ${marker.panels}`;
           const publicDetail = marker.id === "A" ? `No Miscibility Gap · ${marker.detail}` : `Avoid due to miscibility gap · ${solidificationDescriptions[marker.id]} · ${marker.detail}`;
           const markerTitle = publicMode ? `Solidification path ${marker.id}` : title;
           const markerDetail = publicMode ? publicDetail : detail;
-          const activate = (event: KeyboardEvent<SVGGElement>) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); event.stopPropagation(); if (publicMode) showItem(placed, markerTitle, markerDetail); else focusFigure4Path(marker.id); } };
-          return <g key={marker.id} role="button" tabIndex={0} className="figure4-composition-marker" transform={`translate(${placed.x * 1000} ${placed.y * 800})`} aria-label={`${markerTitle}. ${markerDetail}`} onPointerEnter={() => showItem(placed, markerTitle, markerDetail)} onFocus={() => showItem(placed, markerTitle, markerDetail)} onClick={() => publicMode ? showItem(placed, markerTitle, markerDetail) : focusFigure4Path(marker.id)} onKeyDown={activate}><rect x="-26" y="-26" width="52" height="52" rx="7" /><text className="figure4-composition-id" y="10">{marker.id}</text>{!publicMode && <text className="figure4-composition-link-glyph" x="16" y="-11" aria-hidden="true">↗</text>}</g>;
+          const activate = (event: KeyboardEvent<SVGGElement>) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); event.stopPropagation(); if (publicMode) showItem(placed, markerTitle, markerDetail); else selectFigure4Path(marker.id); } };
+          return <g key={marker.id} role="button" tabIndex={0} className="figure4-composition-marker" transform={`translate(${placed.x * 1000} ${placed.y * 800})`} aria-label={`${markerTitle}. ${markerDetail}`} onPointerEnter={() => showItem(placed, markerTitle, markerDetail)} onFocus={() => showItem(placed, markerTitle, markerDetail)} onClick={() => publicMode ? showItem(placed, markerTitle, markerDetail) : selectFigure4Path(marker.id)} onKeyDown={activate}><rect x="-26" y="-26" width="52" height="52" rx="7" /><text className="figure4-composition-id" y="10">{marker.id}</text>{!publicMode && <text className="figure4-composition-link-glyph" x="16" y="-11" aria-hidden="true">↗</text>}</g>;
         })}
         {overlays.gradient && diagram.gradient.stars.map((star) => {
           const placed = position(star.composition, vertices);
@@ -297,6 +304,7 @@ function Diagram({ diagram, overlays, compact, publicMode }: { diagram: Figure3D
 }
 
 export function InteractiveFigure3({ overlays, onChange, variant = "embedded", publicMode = false }: { overlays: Figure3OverlayState; onChange: (overlays: Figure3OverlayState) => void; variant?: "embedded" | "inspector" | "full"; publicMode?: boolean }) {
+  const examples = useFigureExampleNavigation();
   const compact = variant === "inspector";
   const selectBase = (base: Figure3OverlayState["base"]) => onChange({ ...overlays, base });
   const changeBaseWithKeyboard = (event: KeyboardEvent<HTMLDivElement>) => {
@@ -309,15 +317,15 @@ export function InteractiveFigure3({ overlays, onChange, variant = "embedded", p
   return <div className={`figure3-interactive figure3-${variant}${publicMode ? " figure3-public" : ""}`} aria-label={publicMode ? "Interactive Figure 3 solidification-path map" : "Interactive Figure 3 CALPHAD phase maps"}>
     {!publicMode && <div className="figure3-controls">
       <div className="figure3-base-controls" role="radiogroup" aria-label="CALPHAD base view" onKeyDown={changeBaseWithKeyboard}>
-        <button type="button" role="radio" aria-checked={overlays.base === "phases"} className={overlays.base === "phases" ? "active" : ""} onClick={() => selectBase("phases")}>CALPHAD phases</button>
-        <button type="button" role="radio" aria-checked={overlays.base === "solidification"} className={overlays.base === "solidification" ? "active" : ""} onClick={() => selectBase("solidification")}>CALPHAD solidification paths</button>
+        <Button type="button" role="radio" aria-checked={overlays.base === "phases"} className={overlays.base === "phases" ? "active" : ""} onClick={() => selectBase("phases")}>CALPHAD phases</Button>
+        <Button type="button" role="radio" aria-checked={overlays.base === "solidification"} className={overlays.base === "solidification" ? "active" : ""} onClick={() => selectBase("solidification")}>CALPHAD solidification paths</Button>
       </div>
       <div className="figure3-overlay-controls" role="group" aria-label="Figure 3 overlays">
-        <button type="button" aria-pressed={overlays.experimental} className={overlays.experimental ? "active" : ""} onClick={() => onChange({ ...overlays, experimental: !overlays.experimental })}>Experimental results</button>
-        <button type="button" aria-pressed={overlays.gradient} className={overlays.gradient ? "active" : ""} onClick={() => onChange({ ...overlays, gradient: !overlays.gradient })}>Gradient path</button>
+        <Button type="button" aria-pressed={overlays.experimental} className={overlays.experimental ? "active" : ""} onClick={() => onChange({ ...overlays, experimental: !overlays.experimental })}>Experimental results</Button>
+        <Button type="button" aria-pressed={overlays.gradient} className={overlays.gradient ? "active" : ""} onClick={() => onChange({ ...overlays, gradient: !overlays.gradient })}>Gradient path</Button>
       </div>
     </div>}
-    {publicMode ? <><p className="figure3-description">The maps group possible routes into three solidification behaviors. Select A, B, or C on the right map to inspect the route.</p><div className="public-path-key" aria-label="Solidification path key"><span className="path-a"><i />A <b>No miscibility gap</b></span><span className="path-b"><i />B <b>Avoid: dendritic miscibility gap</b></span><span className="path-c"><i />C <b>Avoid: island-forming miscibility gap</b></span></div></> : <p className="figure3-description">CALPHAD equilibrium results at the solidus. Switch between detailed phases and grouped solidification paths; add experimental and gradient overlays independently. <strong>Select A, B, or C to view the corresponding phase-fraction plot and micrograph in Figure 4.</strong></p>}
+    {publicMode ? <><p className="figure3-description">The maps group possible routes into three solidification behaviors. Select A, B, or C on the right map to inspect the route.</p><div className="public-path-key" aria-label="Solidification path key"><span className="path-a"><i />A <b>No miscibility gap</b></span><span className="path-b"><i />B <b>Avoid: dendritic miscibility gap</b></span><span className="path-c"><i />C <b>Avoid: island-forming miscibility gap</b></span></div></> : <p className="figure3-description">CALPHAD equilibrium results at the solidus. Switch between detailed phases and grouped solidification paths; add experimental and gradient overlays independently. <strong>{examples ? "Select A, B, or C to choose a link to the corresponding Figure 4 panels in the Researcher article." : "Select A, B, or C to view the corresponding phase-fraction plot and micrograph in Figure 4."}</strong>{examples?.figure4Path && <a className="figure-example-source-link" href={`${featuredPaperHref}?view=researcher#figure-4-path-${examples.figure4Path.toLowerCase()}`}>Open Figure 4, path {examples.figure4Path} in the Researcher article →</a>}</p>}
     <div className="ternary-diagram-grid">{figure3Data.diagrams.map((diagram) => <Diagram key={diagram.id} diagram={diagram} overlays={overlays} compact={compact} publicMode={publicMode} />)}</div>
   </div>;
 }

@@ -15,9 +15,14 @@ test("feature cards open explanation pages with active navigation and working ar
     const card = page.locator(".features-grid").getByRole("link", { name: title, exact: true });
     await card.click();
     await expect(page).toHaveURL(`/features/${slug}`);
-    await expect(page.getByRole("heading", { name: title, exact: true })).toBeVisible();
-    await expect(page.getByRole("navigation").getByRole("link", { name: title, exact: true })).toHaveAttribute("aria-current", "page");
-    await expect(page.locator(".feature-page-sections section")).toHaveCount(slug === "interactive-figures" ? 3 : 2);
+    await expect(page.getByRole("heading", { name: slug === "interactive-figures" ? "Interactive Figures" : title, exact: true })).toBeVisible();
+    const navigation = page.getByRole("navigation", { name: "Main navigation" });
+    const featureMenu = navigation.getByRole("button", { name: "Key features", exact: true });
+    await expect(featureMenu).toHaveAttribute("data-active", "true");
+    await featureMenu.click();
+    await expect(navigation.getByRole("link", { name: title, exact: true })).toHaveAttribute("aria-current", "page");
+    await page.keyboard.press("Escape");
+    await expect(page.locator(".feature-page-sections > section")).toHaveCount(slug === "interactive-figures" ? 5 : 2);
     await expect(page.locator(".feature-try a")).toHaveCount(2);
     for (const example of await page.locator(".feature-try a").all()) {
       const href = await example.getAttribute("href");
@@ -26,11 +31,11 @@ test("feature cards open explanation pages with active navigation and working ar
       await expect(page.getByRole("radiogroup", { name: "Reading level" })).toBeVisible();
       const target = new URL(href!, "http://localhost").hash;
       if (target) await expect(page.locator(target)).toHaveCount(1);
-      await expect(page.getByRole("navigation").getByRole("link", { name: "Featured paper", exact: true })).toHaveAttribute("aria-current", "page");
+      await expect(page.getByRole("navigation").getByRole("link", { name: "Papers", exact: true })).toHaveAttribute("aria-current", "page");
       await page.goBack();
     }
     await page.reload();
-    await expect(page.getByRole("heading", { name: title, exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: slug === "interactive-figures" ? "Interactive Figures" : title, exact: true })).toBeVisible();
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     await page.getByRole("link", { name: /NPI.*home/ }).click();
     await expect(page).toHaveURL("/");
@@ -46,18 +51,29 @@ test("top navigation supports direct URLs, keyboard, and browser history", async
     expect(box!.x).toBeGreaterThanOrEqual(0);
     expect(box!.x + box!.width).toBeLessThanOrEqual(page.viewportSize()!.width);
   }
+  const trigger = nav.getByRole("button", { name: "Key features", exact: true });
+  await trigger.focus();
+  await page.keyboard.press("ArrowDown");
+  await expect(nav.getByRole("link", { name: "Adaptive articles", exact: true })).toBeFocused();
+  await page.keyboard.press("ArrowDown");
   const interactive = nav.getByRole("link", { name: "Interactive figures", exact: true });
-  await interactive.focus();
+  await expect(interactive).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL("/features/interactive-figures");
   await page.goBack();
   await expect(page).toHaveURL("/features/adaptive-articles");
+  await expect(trigger).toHaveAttribute("data-active", "true");
+  await trigger.click();
   await expect(nav.getByRole("link", { name: "Adaptive articles", exact: true })).toHaveAttribute("aria-current", "page");
+  await page.keyboard.press("Escape");
   await page.goForward();
+  await trigger.click();
   await expect(interactive).toHaveAttribute("aria-current", "page");
   await nav.getByRole("link", { name: "Open review and academic discussion", exact: true }).click();
   await expect(page.locator(".feature-page")).toContainText("Fictional demonstration");
-  await nav.getByRole("link", { name: "Featured paper", exact: true }).click();
+  await nav.getByRole("link", { name: "Papers", exact: true }).click();
+  await expect(page).toHaveURL("/papers");
+  await page.getByRole("link", { name: "Read the paper", exact: true }).click();
   await expect(page).toHaveURL(paper);
 });
 

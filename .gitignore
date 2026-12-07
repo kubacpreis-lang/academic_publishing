@@ -1,5 +1,6 @@
 node_modules/
 .next/
+out/
 .venv/
 .tools/
 data/*.db
@@ -7,3 +8,5 @@ data/*.db-*
 .artifacts/
 test-results/
 *.tsbuildinfo
+__pycache__/
+*.py[cod]

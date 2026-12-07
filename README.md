@@ -14,9 +14,31 @@ npm run dev
 
 Open <http://localhost:3000>. The featured article is at `/article/joining-inconel-718-grcop42`.
 
-Comments persist in `data/comments.db`. Delete that file while the server is stopped to reset the demonstration discussion.
+Commenting is locked. Existing published discussions are read-only, loaded from
+`src/content/published-discussions.json`; there are no posting or reply forms and
+no comment-write API. The private `data/comments.db` is preserved locally and is
+never deployed. Updating the public snapshot is an explicit publisher action:
+`npm run snapshot:discussions`. Review the JSON before publishing it.
 
-The Researcher edition presents continuous semantic text extracted from the saved publisher HTML. Its Word-style margin discussions are scoped to stable paragraph anchors. Public and Student comments remain article-wide and isolated by edition. Demonstration peer reviews are explicitly fictional and are stored separately in `src/content/reviews.ts`.
+The Researcher edition presents continuous semantic text extracted from the saved publisher HTML. Its Word-style margin discussions remain scoped to stable paragraph anchors. The Public edition retains one article-wide read-only discussion. Demonstration peer reviews are explicitly fictional and are stored separately in `src/content/reviews.ts`.
+
+## GitHub Pages and newpublishinginitiative.org
+
+```powershell
+npm ci
+npm run build:pages
+npm run preview:pages
+```
+
+This produces an `out/` directory containing the complete static website and
+previews it at <http://localhost:3000>. No Next.js server, database, or paid hosting
+is needed for this read-only edition. Public/Researcher URL selection is restored
+in the browser; unknown paper routes return 404. All media paths assume the custom
+domain's root, rather than a `/academic_publishing/` project subpath.
+
+See [the deployment and Squarespace DNS instructions](docs/github-pages.md).
+The prepared Pages workflow is manual; adding files locally does not publish the
+site or change DNS. The local development commands above remain available.
 
 ## Checks
 
@@ -26,7 +48,68 @@ npm test
 npm run build
 ```
 
+## Experimental Luma redesign
+
+The `design/shadcn-refresh` branch starts from clean `main` at `7eb217c`.
+The original source, configuration, media, and local data were copied to
+`.artifacts/shadcn-baseline-20261128` before implementation. The backup is ignored
+by Git and includes the original lockfile. No commit, merge, or push is part of
+the redesign workflow.
+
+The exact preset is <https://ui.shadcn.com/create?preset=b1VlIttI>, decoded with
+the official CLI: Luma, neutral base/theme/chart palette, Inter with inherited
+headings, Lucide, default radius, subtle menu accent, and default menu color.
+`components.json` selects Base UI's Luma implementation. Inter is installed
+locally through `@fontsource-variable/inter`. NPI green is retained as the primary
+action color. Scientific phase colors and scales remain independent of UI theme
+tokens; custom scientific charts retain their original data/rendering logic.
+
+Before/after screenshots are in `.artifacts/shadcn-comparison`. Regenerate them
+with `node scripts/capture_design_comparison.mjs before` or `after` against a
+running local production build. Refresh the feature-page examples with
+`node scripts/capture_edition_preview.mjs` and
+`node scripts/capture_review_discussion.mjs`. Do not rebuild `.next` while a
+production capture is running; restart after a new build first.
+
+The open-review feature renders the same `PeerReviewContent` component as the
+Researcher article, rather than a screenshot. Its scrolling demonstration uses
+the existing M450 powder-use thread in `2.3. LDED process`. Reproduce that capture
+with `node scripts/capture_review_discussion.mjs --comment-id=476`; without an ID,
+the script selects the newest root comment in that subsection and checks that it
+uses the approved demonstration identities. It reads SQLite without writing,
+includes the selected thread only, preserves Jane Doe and Jakub Preis (Author),
+and checks the comments and demo-profile fingerprint afterward. Desktop captures and mobile
+reframes preserve the live paragraph-visibility behavior. The generated manifest
+records the paragraph link, dimensions and absent/present/absent checkpoints;
+proof frames are saved in `.artifacts/review-discussion-proof`.
+
+The animation scrolls continuously for 12 seconds with no stationary frames.
+The embedded player has no native toolbar; Animation options provides a keyboard
+accessible static alternative, also used by default for reduced motion.
+`scripts/update_demo_participants.mjs` backs up and updates only the two approved
+M450 comment identities. Their statuses are stored in `comment_demo_profiles`
+and are explicitly fictional demonstration badges, not email authentication.
+New comments remain unverified; institutional/professional email verification is
+planned functionality. No account or verification-email service is connected.
+
+To view the original version without disturbing uncommitted redesign work, create
+a separate worktree from `main`, outside this directory, after choosing its location.
+Alternatively, stop the server and copy the saved baseline into a separate empty
+directory, run `npm ci`, and use another port (`npm run dev -- --port 3001`). Keep
+`data/comments.db` private. Do not switch branches expecting uncommitted changes to
+be saved automatically, and do not reset or overwrite the redesign to compare it.
+
 ## Content notes
+
+The `/features/interactive-figures` page uses the article's `FigureViewer`,
+ternary plots, segmentation-based `Figure4Micrograph`, and Figure 6 panels.
+`FigureExamplesProvider` scopes example navigation and selection to that page:
+composition links update its local Figure 6, while Figure 3 offers working links
+to the corresponding Figure 4 article panels. Without the provider, the existing
+article event behavior remains the default. SVG definitions and viewer/panel IDs
+are unique across embedded examples and full viewers. Comparison cells use
+container queries to keep scientific labels readable independently of viewport
+width. Editable copy is in `src/content/features.ts`.
 
 - `src/content/paper.ts` contains editable metadata, summaries, reading-level content, captions, and transparency data.
 - `src/content/article-source.json` contains the clean article hierarchy extracted from the saved publisher HTML.

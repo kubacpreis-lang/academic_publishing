@@ -1,0 +1,189 @@
+{
+  "title": "Brief study video overview",
+  "speaker": "Author-provided recordings",
+  "syntheticVoice": false,
+  "fps": 30,
+  "sections": [
+    {
+      "id": "intro",
+      "label": "Featured research",
+      "file": "00-intro.m4a",
+      "originalFilename": "Intro.m4a",
+      "transcript": "This work is on joining two alloys called GRCop42 and Inconel 718.",
+      "cues": {},
+      "start": 0.0,
+      "duration": 7.133333333333334,
+      "audioDuration": 7.104,
+      "gainDb": 10.82,
+      "inputLufs": -28.82,
+      "inputTruePeakDb": -14.95,
+      "sourceSha256": "f34b87939c09e2f27c79a6f8d159adc115006abd53485dd05ca437d1359538cf"
+    },
+    {
+      "id": "problem",
+      "label": "The problem",
+      "file": "01-problem.m4a",
+      "originalFilename": "The problem.m4a",
+      "transcript": "So the problem with joining GRCop42 and Inconel 718 is when they're both melted in the liquid state, they do not mix, almost like oil and water or balsamic vinaigrette and oil. And that causes the joint to crack at the interface.",
+      "cues": {
+        "liquidSeparation": 6,
+        "cracking": 11.22
+      },
+      "start": 7.133333,
+      "duration": 14.533333333333333,
+      "audioDuration": 14.528,
+      "gainDb": 9.93,
+      "inputLufs": -27.93,
+      "inputTruePeakDb": -14.83,
+      "sourceSha256": "0df8b8f0af5117eb9b3b943b4323f1626a7a820f58f84819a2042545ab1862b5"
+    },
+    {
+      "id": "relevance",
+      "label": "Why it matters",
+      "file": "02-relevance.m4a",
+      "originalFilename": "Why it is relevant.m4a",
+      "transcript": "So the motivation for joining Inconel 718 and GRCop42 is that GRCop42 has very high thermal conductivity and Inconel 718 has really high temperature strength. So by joining these two alloys you can take advantage of both of these properties in a single component. One example of a component that utilizes both these properties are rocket exhaust nozzles.",
+      "cues": {
+        "thermalConductivity": 4.1,
+        "highTemperatureStrength": 8.8,
+        "combinedProperties": 12.2,
+        "rocketNozzles": 17.76
+      },
+      "start": 21.666667,
+      "duration": 22.666666666666668,
+      "audioDuration": 22.656,
+      "gainDb": 9.69,
+      "inputLufs": -27.69,
+      "inputTruePeakDb": -12.08,
+      "sourceSha256": "04076deca9d041e86ba6878a099d57ddd598671a8dd53b343bef3a0e1696cf8a"
+    },
+    {
+      "id": "approach",
+      "label": "The approach",
+      "file": "03-approach.m4a",
+      "originalFilename": "Approach.m4a",
+      "transcript": "So our approach was to use pure nickel and pure copper as helpers in order to join Inconel 718 and GRCop42. To do this, we mapped out the entire compositional space where we mixed copper and nickel and Inconel 718 and GRCop42. And we found which compositions result in no cracking. We used both thermodynamic modeling and experimental results. And by doing this, we were able to find a path which has no cracking between Inconel 718 and GRCop42.",
+      "cues": {
+        "helpers": 2.3,
+        "compositionMaps": 9.62,
+        "experimentalResults": 16.56,
+        "modelAndExperiments": 20.2,
+        "pathStart": 24.44,
+        "projectionEnd": 26.15,
+        "transitionOne": 26.35,
+        "transitionTwo": 28.05,
+        "pathComplete": 29.9
+      },
+      "start": 44.333333,
+      "duration": 30.466666666666665,
+      "audioDuration": 30.464,
+      "gainDb": 9.16,
+      "inputLufs": -27.16,
+      "inputTruePeakDb": -11.94,
+      "sourceSha256": "c076b2f04fa5c7333f5d2af721c64760b0332c05865e58aea30181bc7b5d1457"
+    },
+    {
+      "id": "results",
+      "label": "The results",
+      "file": "04-results.m4a",
+      "originalFilename": "Results.m4a",
+      "transcript": "To test the path that we created, we first printed one joint where we put GRCop42 directly on Inconel 718, and there we saw evidence that the two alloys didn't mix and that could result in cracking. And then we printed one joint where we used our transition path that we had developed, and here we saw no evidence of cracking and no evidence that the alloys didn't mix.",
+      "cues": {
+        "directJoint": 2.2,
+        "islandZoom": 6.36,
+        "islandOutline": 7.66,
+        "gradedJoint": 12.08,
+        "noCracking": 17.36
+      },
+      "start": 74.8,
+      "duration": 21.766666666666666,
+      "audioDuration": 21.759979166666668,
+      "gainDb": 9.49,
+      "inputLufs": -27.49,
+      "inputTruePeakDb": -12.82,
+      "sourceSha256": "18644d25cdb8e3b22d44fc02973328d135de2220481825561b0b0fc9b84b2a54"
+    },
+    {
+      "id": "limitations",
+      "label": "Remaining limitations",
+      "file": "05-limitations.m4a",
+      "originalFilename": "Recording.m4a",
+      "transcript": "In the joint that took the gradient path between Inconel 718 and GRCop42, we saw substantial porosity in addition to niobium oxides, so that's something that we intend to fix in the future with parameter optimization.",
+      "cues": {
+        "poreZoom": 4.9,
+        "porosity": 6.84,
+        "oxideEvidence": 9.42,
+        "parameterOptimization": 12.56
+      },
+      "start": 96.566667,
+      "duration": 14.266666666666667,
+      "audioDuration": 14.250645833333333,
+      "gainDb": 11.33,
+      "inputLufs": -29.33,
+      "inputTruePeakDb": -14.22,
+      "sourceSha256": "340ae5846158f90ad8694a7eae30102aced3662305fc8abb20b874b0bcaf2d44"
+    }
+  ],
+  "duration": 110.833333,
+  "audioProcessing": "Constant per-recording gain toward -18 LUFS, capped at +/-12 dB and source true-peak headroom of -1.5 dB. 48 kHz mono PCM preparation, AAC export. No trimming, synthesized speech, time stretching or overlap.",
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "codec": "h264",
+    "audioCodec": "aac",
+    "subtitleTracks": 0,
+    "visualVersion": 2
+  },
+  "storyboard": {
+    "version": 2,
+    "narrationChanged": false,
+    "chapters": [
+      {
+        "id": "intro",
+        "visual": "Visual question and actual interface evidence"
+      },
+      {
+        "id": "problem",
+        "visual": "Animated liquid-separation analogy followed by actual island evidence"
+      },
+      {
+        "id": "relevance",
+        "visual": "Potential rocket-nozzle schematic with heat flow and structural role"
+      },
+      {
+        "id": "approach",
+        "visual": "Ni/Cu helpers, brief source-map inset, and progressive transition layers"
+      },
+      {
+        "id": "results",
+        "visual": "Side-by-side original joints, explicit island zoom and retained scales"
+      },
+      {
+        "id": "limitations",
+        "visual": "Verified pore zoom, original Nb/O evidence and a concise next step"
+      }
+    ],
+    "schematics": "Nozzle, liquid separation and material layers are explanatory illustrations, not simulations or tested component designs.",
+    "routeCompositionsWtPct": {
+      "transition1": {
+        "GRCop42": 20,
+        "Cu": 40,
+        "Ni": 40
+      },
+      "transition2": {
+        "GRCop42": 60,
+        "Cu": 40
+      }
+    },
+    "scaleCalibration100umSourcePixels": {
+      "direct": 26,
+      "graded": 15
+    },
+    "evidence": [
+      "Figure 3 source modeling data",
+      "Figure 8(a) direct joint",
+      "Figure 9(a) graded joint and verified pores",
+      "Figure 10(c) SEM/Nb/O"
+    ]
+  }
+}

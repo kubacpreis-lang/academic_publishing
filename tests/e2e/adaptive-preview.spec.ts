@@ -11,7 +11,7 @@ test("adaptive copy, funding link, questions, and edition links are correct", as
   await expect(main.getByRole("list").getByRole("listitem")).toHaveText([
     "What problem is being solved?", "Why is this problem relevant?", "What did the researchers do, and how?", "What were the results?", "What are the impacts and next steps?",
   ]);
-  await expect(main).toContainText("60-second video");
+  await expect(main).toContainText("brief narrated video");
   await expect(main).not.toContainText("60-minute");
   const demo = page.locator(".edition-demo");
   expect(await demo.evaluate((element) => Boolean(element.previousElementSibling?.classList.contains("feature-page-heading") && element.nextElementSibling?.classList.contains("feature-page-sections")))).toBe(true);

@@ -1,0 +1,45 @@
+{
+  "coordinateSystem": "Source-video pixels; origin at upper left; 658 x 1080. Times in source-video seconds.",
+  "method": "Manually reviewed piecewise-linear arrow-tip tracking. The old two center lines and upper-right label are removed.",
+  "reference": "The first specimen panel in original.png: white rectangular Shear bands label, thin black border, serif type, and outlined white arrow pointing upward-right from the lower left.",
+  "referenceGeometry": { "specimenPanel": [83, 83, 203, 407], "labelBox": [15, 343, 162, 386], "arrowTail": [104, 344], "arrowTip": [122, 305] },
+  "correspondence": "Callout style and lower-left placement are reproduced relative to the specimen. The supplied still and video have different spatial patterns; identity of the same physical band cannot be established. The arrow indicates a representative visible lower-gauge localized feature, not an asserted registration of the still.",
+  "visibility": { "start": 4, "end": 22 },
+  "visibilityReason": "No callout before localization is distinct or after rupture disrupts its interpretation.",
+  "posterTime": 10,
+  "width": 658,
+  "height": 1080,
+  "label": { "text": "Shear bands", "box": [18, 855, 342, 100], "fontSize": 42 },
+  "arrow": { "tail": [132, 855], "shaftWidth": 16, "headWidth": 40, "headLength": 36 },
+  "dottedGuides": {
+    "provenance": "Short black diagonal dashes traced from the first supplied still and transferred relative to the colored gauge region. Illustrative reference guides, not measured band boundaries or a verified correspondence of physical bands between images.",
+    "referenceGauge": [116, 114, 164, 344],
+    "referenceLines": [
+      [[117, 138], [162, 161]], [[116, 154], [163, 180]],
+      [[116, 173], [163, 198]], [[116, 192], [163, 216]],
+      [[117, 211], [163, 237]], [[117, 230], [163, 256]],
+      [[117, 249], [163, 276]], [[118, 269], [163, 295]],
+      [[118, 287], [163, 313]], [[118, 306], [161, 329]]
+    ],
+    "gaugeKeyframes": [
+      { "time": 4, "bounds": [105, 171, 288, 922] },
+      { "time": 7, "bounds": [113, 171, 281, 924] },
+      { "time": 10, "bounds": [120, 171, 277, 926] },
+      { "time": 15, "bounds": [130, 171, 270, 930] },
+      { "time": 20, "bounds": [138, 171, 263, 934] },
+      { "time": 22, "bounds": [140, 171, 258, 935] }
+    ]
+  },
+  "keyframes": [
+    { "time": 4, "tip": [176, 741] },
+    { "time": 5, "tip": [178, 741] },
+    { "time": 7, "tip": [181, 741] },
+    { "time": 10, "tip": [186, 741] },
+    { "time": 12, "tip": [191, 741] },
+    { "time": 15, "tip": [190, 741] },
+    { "time": 18, "tip": [187, 741] },
+    { "time": 20, "tip": [188, 741] },
+    { "time": 21, "tip": [188, 741] },
+    { "time": 22, "tip": [189, 741] }
+  ]
+}

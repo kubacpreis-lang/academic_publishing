@@ -1,0 +1,26 @@
+[
+  {
+    "id": 476,
+    "parentId": null,
+    "author": "Jane Doe",
+    "body": "What was your experience using the M450 for powder?",
+    "createdAt": "2026-12-01 07:17:30",
+    "articleId": "joining-inconel-718-grcop42",
+    "readingMode": "researcher",
+    "contextType": "paragraph",
+    "contextId": "paragraph-methods-4",
+    "demoVerified": 1
+  },
+  {
+    "id": 477,
+    "parentId": 476,
+    "author": "Jakub Preis (Author)",
+    "body": "The M450 is not optimized, for powder, but we were able to make it work using a custom retrofit which included sealing the chamber.",
+    "createdAt": "2026-12-01 07:18:23",
+    "articleId": "joining-inconel-718-grcop42",
+    "readingMode": "researcher",
+    "contextType": "paragraph",
+    "contextId": "paragraph-methods-4",
+    "demoVerified": 1
+  }
+]
