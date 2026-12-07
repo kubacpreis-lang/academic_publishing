@@ -155,7 +155,7 @@ function maskedRegion(mask: Mask, x: number, y: number) {
   return 0;
 }
 
-function Micrograph({ pathId }: { pathId: string }) {
+export function Figure4Micrograph({ pathId, showPanelLabel = true, showInteractionCue = true }: { pathId: string; showPanelLabel?: boolean; showInteractionCue?: boolean }) {
   const { panel, width, height } = micrographs[pathId];
   const shell = useRef<HTMLDivElement>(null);
   const bubble = useRef<HTMLDivElement>(null);
@@ -204,8 +204,8 @@ function Micrograph({ pathId }: { pathId: string }) {
   };
 
   return <div className="figure4-micrograph-panel">
-    <span className="figure4-panel-label"><b>({panel})</b> Micrograph</span>
-    {mask && <span className="figure4-interaction-cue">Hover or tap a region to identify its phase</span>}
+    {showPanelLabel && <span className="figure4-panel-label"><b>({panel})</b> Micrograph</span>}
+    {mask && showInteractionCue && <span className="figure4-interaction-cue">Hover or tap a region to identify its phase</span>}
     <div className="figure4-micrograph" ref={shell} role={mask ? "application" : undefined} tabIndex={mask ? 0 : undefined} aria-label={mask ? `Panel (${panel}) micrograph. Hover or tap a region to identify it. Use arrow keys to inspect with a keyboard; Home selects bright yellow and End selects reddish.` : undefined} onPointerMove={(event) => { if (event.pointerType !== "touch") inspectPointer(event); }} onPointerDown={inspectPointer} onPointerLeave={(event) => { if (event.pointerType === "mouse") setSelection(null); }} onBlur={() => setSelection(null)} onKeyDown={inspectKeyboard}>
       <img src={`/figures/figure4-micrographs/solidification_path_${pathId}.png`} alt={`Unannotated micrograph for solidification path ${pathId}, panel (${panel})`} width={width} height={height} />
       {selection && (selection.region > 0 || selection.keyboard) && <span className={`figure4-region-marker${selection.region === 0 ? " uncertain" : ""}`} style={{ left: `${selection.x * 100}%`, top: `${selection.y * 100}%` }} aria-hidden="true" />}
@@ -226,7 +226,7 @@ export function InteractiveFigure4({ variant = "embedded" }: { variant?: "embedd
       <h3>Solidification path {path.id}: {path.composition}</h3>
       <div className="figure4-pair">
         <div><span className="figure4-panel-label"><b>({path.panel})</b> Phase fractions</span><PhasePlot path={path} /></div>
-        <Micrograph pathId={path.id} />
+        <Figure4Micrograph pathId={path.id} />
       </div>
     </section>)}
   </div>;

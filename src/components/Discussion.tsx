@@ -1,5 +1,8 @@
 "use client";
 
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import { CornerDownRight, MessageCircle } from "lucide-react";
 import type { Mode } from "./ModeSelector";
@@ -61,8 +64,8 @@ export function Discussion({
   const children = (id: number) => items.filter((item) => item.parentId === id);
   const Form = ({ parentId = null }: { parentId?: number | null }) => (
     <form className="comment-form" onSubmit={(event) => submit(event, parentId)}>
-      <label>Display name <span>Unverified</span><input required name="author" maxLength={60} placeholder="Your name" /></label>
-      <label>Contribution<textarea required name="body" maxLength={2000} rows={3} placeholder={parentId ? "Write a considered reply…" : "Add a question, interpretation, or methodological note…"} /></label>
+      <label>Display name <span>Unverified</span><Input required name="author" maxLength={60} placeholder="Your name" /></label>
+      <label>Contribution<Textarea required name="body" maxLength={2000} rows={3} placeholder={parentId ? "Write a considered reply…" : "Add a question, interpretation, or methodological note…"} /></label>
       <button className="button primary" disabled={busy}>{busy ? "Saving…" : parentId ? "Post reply" : "Join the discussion"}</button>
     </form>
   );

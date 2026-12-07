@@ -1,11 +1,42 @@
 # Public summary video
 
-Rebuild with `python scripts/build_public_summary_video.py` on Windows. Dependencies
-are in `requirements.txt`; narration uses the installed Microsoft Zira Desktop
-voice through `build_public_summary_narration.ps1`. No music is used.
+## Public-focused visual storyboard (version 2)
 
-The six segments last 5, 10, 8, 15, 14, and 8 seconds. Each narration segment is
-padded independently to keep speech aligned with its scene. Output is 1080×1920,
+`public_video_story.py` now renders all six scenes while preserving the six
+recordings, their gain, their order, and their existing timings. The opening asks
+"Can these rocket metals be joined?" and shows actual interface evidence. A
+clearly illustrative liquid-separation animation leads into the direct-joint
+micrograph. An animated potential rocket-nozzle concept explains heat removal
+and structural roles without claiming a tested component design.
+
+The approach introduces Ni/Cu helpers, briefly shows the source CALPHAD maps,
+then progressively traces the four-stage composition route and conceptual
+material layers. Numeric compositions remain the verified ones documented below.
+The results retain both original joints side by side, with explicit zoom and
+focus changes synchronized to the author's speech. The final scene zooms to the
+three verified pores, then shows the original SEM/Nb/O evidence and next step.
+
+All micrograph crops preserve aspect ratio. Original scale bars are retained;
+the pore close-up relocates the graded image's calibrated bar (15 source pixels
+per 100 micrometers), adjusted to the actual crop scale. Direct-image calibration
+is 26 source pixels per 100 micrometers. No microstructure is generated or erased.
+`study-summary-manifest.json` records storyboard provenance and calibration.
+Review frames are exported every three seconds to
+`.artifacts/public-video-story/scene-review/` during rebuilding.
+
+Rebuild with `python scripts/build_public_summary_video.py` on Windows. Dependencies
+are in `requirements.txt`. Narration uses the six project-owned author recordings
+in `assets/study-voiceover/`, with reviewed copy and scene cues in `narration.json`.
+The old speech-synthesis helper is not called and no synthetic voice or music is
+mixed into the output.
+
+The title is **Brief study video overview**. Its natural recording-based duration
+is about 1 minute 51 seconds; exact section starts and lengths are in
+`public/media/study-summary-manifest.json`. Only sub-frame trailing silence is
+added to align each source recording with the 30 fps video grid. No speech is
+trimmed, accelerated or overlapped. `prepare_study_voiceover.py` applies constant,
+peak-limited gain toward -18 LUFS, preserving the voice and natural pace.
+Output is 1080×1920,
 30 fps, H.264/yuv420p with AAC audio, with no subtitle stream or WebVTT track.
 Only headings and short scientific labels are drawn into frames. The separate
 page transcript and reduced-motion poster alternative remain available.
@@ -48,18 +79,23 @@ no islands or peninsulas in the examined microstructure, while irregular ~100 µ
 LOF pores remain in Transition 1. The movie does not claim that every dark spot
 is a pore or that an optical image alone establishes the island's phase identity.
 
-Segment 04 occupies 38–52 seconds. The direct-joint context, zoom, and outline
-occupy its first six seconds; the graded comparison occupies its final eight.
-The two spoken passages are independently checked for duration and padded to
-those exact intervals. The other scenes retain their visuals and timing.
+The six recordings are Intro, The problem, Why it is relevant, Approach, Results,
+and Recording. The last recording explains porosity, niobium oxides and future
+parameter optimization, so its scene is **Remaining limitations**, rather than
+the old generic future-testing list. Pronunciation is the author's recording;
+spoken names and scientific analogies are not replaced or synthesized.
 
-All occurrences of GRCop42 in narration use SSML: individual G/R letters,
-IPA /kɑp/ (Cop, as in copper), then separate four and two. Display text is unchanged.
-The installed Zira engine accepts this markup. An offline Windows dictation check
-of the exported 5–14.5-second audio recognized the alloy as "GR cop for two"
-("for" is the homophone of four), consistent with the intended pronunciation.
-Export checks verify audible AAC and timing; pronunciation is explicitly controlled
-rather than left to acronym guessing. Speech is never silently truncated when rebuilding.
+Scene cues follow local word timings saved in `assets/study-voiceover/word-timings.json`:
+the designed path traces during the end of Approach; the results comparison
+switches to the graded joint at 12.08 seconds within Results. Pore zoom/highlights
+and original Figure 10(c) Nb/O evidence occur in the final recording when those
+features are discussed. Crop provenance: Figure 10(c)'s original bottom row,
+with SEM, Nb and O panels kept together as the oxide evidence.
+
+The spoken oil/water analogy and "didn't mix" wording are retained. The paper's
+claim concerns composition-dependent liquid separation and the examined
+microstructure; the visuals do not assert that every liquid mixture is immiscible
+or that absence of islands proves perfect chemical homogeneity.
 
 ### Earlier composite-image provenance
 

@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
+import capture from "../../public/media/review-discussion/capture.json";
 
 export function DiscussionPreview() {
+  const stageId = useId();
   const [animated, setAnimated] = useState(false);
   const [mobile, setMobile] = useState(false);
   useEffect(() => {
@@ -18,14 +20,14 @@ export function DiscussionPreview() {
     return () => screen.removeEventListener("change", sync);
   }, []);
   const stem = mobile ? "discussion-mobile" : "discussion";
-  return <figure className="discussion-feature-preview">
-    {animated ? <video key={stem} controls autoPlay muted loop playsInline preload="metadata" width={mobile ? 640 : 1086} height={mobile ? 1200 : 700} poster={`/media/review-discussion/${stem}-poster.png`} aria-label="Demonstration of paragraph comments appearing and disappearing as the Researcher article scrolls">
+  const layout = capture.layouts[mobile ? "mobile" : "desktop"];
+  return <figure className="discussion-feature-preview" aria-label="Academic discussion demonstration">
+    <div id={stageId} className="discussion-animation-stage">
+    {animated ? <video key={stem} autoPlay muted loop playsInline disablePictureInPicture disableRemotePlayback controlsList="nodownload nofullscreen noremoteplayback" preload="metadata" width={layout.width} height={layout.height} poster={`/media/review-discussion/${stem}-poster.png`} aria-label="Continuously scrolling demonstration of the LDED-process discussion appearing and disappearing">
       <source src={`/media/review-discussion/${stem}.mp4`} type="video/mp4" />
-      Your browser does not support the preview. Use the description below or explore the featured paper.
-    </video> : <>
-      <img src={`/media/review-discussion/${stem}-poster.png`} alt="A Researcher article paragraph and the margin discussion associated with that paragraph." width={mobile ? 640 : 1087} height={mobile ? 1200 : 700} />
-      <button type="button" className="button primary" onClick={() => setAnimated(true)}>Play scrolling demonstration</button>
-    </>}
-    <figcaption>Demonstration using anonymized, existing test comments. As paragraphs move out of the reading area, their margin discussions disappear; discussions for newly visible paragraphs appear. On small screens, the captured article and margin excerpts are stacked for readability. The recording is silent and does not post comments.</figcaption>
+      Your browser does not support the preview. Use the link below to explore the featured paper.
+    </video> : <img src={`/media/review-discussion/${stem}-poster.png`} alt="Jane Doe’s M450 powder-use question and Jakub Preis’s author reply, with disclosed demonstration verification badges, beside their paragraph in 2.3. LDED process." width={layout.width} height={layout.height} />}
+    </div>
+    <details><summary>Animation options</summary><button type="button" className="button" aria-controls={stageId} onClick={() => setAnimated((value) => !value)}>{animated ? "Use static preview" : "Play animation"}</button></details>
   </figure>;
 }

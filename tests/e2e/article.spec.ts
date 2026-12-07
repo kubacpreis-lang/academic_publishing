@@ -109,13 +109,17 @@ test("researcher edition ends with peer review, transparency, and references", a
 
 test("Public summary video is vertical, narrated, subtitle-free, seekable, and has a transcript", async ({ page }) => {
   await page.goto(article);
-  const video = page.getByLabel("60-second visual summary of the study");
+  const video = page.getByLabel("Brief study video overview", { exact: true }).and(page.locator("video"));
   await expect(video).toHaveAttribute("poster", "/media/npi-study-summary-poster.png");
   await expect(video.locator('source[type="video/mp4"]')).toHaveAttribute("src", "/media/npi-study-summary.mp4");
   await expect(video.locator("track")).toHaveCount(0);
-  await expect(page.getByText("Read the 60-second transcript")).toBeVisible();
-  await expect.poll(() => video.evaluate((node: HTMLVideoElement) => node.duration)).toBeGreaterThanOrEqual(59);
-  await expect.poll(() => video.evaluate((node: HTMLVideoElement) => node.duration)).toBeLessThanOrEqual(61);
+  await expect(page.getByText("Read the video transcript")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Brief study video overview", exact: true })).toBeVisible();
+  await expect.poll(() => video.evaluate((node: HTMLVideoElement) => node.duration)).toBeGreaterThanOrEqual(110);
+  await expect.poll(() => video.evaluate((node: HTMLVideoElement) => node.duration)).toBeLessThanOrEqual(112);
+  await page.getByText("Read the video transcript", { exact: true }).click();
+  await expect(page.locator(".video-transcript")).toContainText("This work is on joining two alloys");
+  await expect(page.locator(".video-transcript")).toContainText("parameter optimization");
   expect(await video.evaluate((node: HTMLVideoElement) => node.videoHeight > node.videoWidth)).toBe(true);
   await video.evaluate(async (node: HTMLVideoElement) => {
     node.muted = false;
@@ -125,6 +129,23 @@ test("Public summary video is vertical, narrated, subtitle-free, seekable, and h
   await video.evaluate((node: HTMLVideoElement) => { node.currentTime = 47; });
   await expect.poll(() => video.evaluate((node: HTMLVideoElement) => node.currentTime)).toBeGreaterThanOrEqual(47);
   await video.evaluate((node: HTMLVideoElement) => node.pause());
+});
+
+test("Public author-recorded overview plays from beginning to natural end", async ({ page }) => {
+  test.setTimeout(150_000);
+  await page.goto(article);
+  const video = page.getByLabel("Brief study video overview", { exact: true }).and(page.locator("video"));
+  await video.scrollIntoViewIfNeeded();
+  await video.evaluate(async (node: HTMLVideoElement) => {
+    node.currentTime = 0;
+    node.muted = false;
+    await node.play();
+  });
+  await expect.poll(() => video.evaluate((node: HTMLVideoElement) => node.ended), { timeout: 135_000, intervals: [1000] }).toBe(true);
+  const timing = await video.evaluate((node: HTMLVideoElement) => ({ time: node.currentTime, duration: node.duration, rate: node.playbackRate }));
+  expect(timing.rate).toBe(1);
+  expect(timing.time).toBeCloseTo(timing.duration, 1);
+  expect(timing.duration).toBeGreaterThan(110);
 });
 
 test("Public Figure 3 locks the accessible solidification-path explanation", async ({ page }) => {
@@ -1347,5 +1368,8 @@ test("demonstration reviews remain explicitly labeled", async ({ page }) => {
   await page.goto(`${article}?view=researcher#peer-review`);
   await expect(page.getByText(/Fictional demonstration review/)).toBeVisible();
   await expect(page.getByRole("heading", { name: "Demonstration Reviewer 1" })).toBeVisible();
-  await expect(page.getByText(/Demonstration author response/).first()).toBeVisible();
+  await expect(page.locator("#peer-review .review-card")).toHaveCount(1);
+  await expect(page.getByRole("heading", { name: "Demonstration Reviewer 2" })).toHaveCount(0);
+  await expect(page.locator("#peer-review .author-response")).toHaveCount(2);
+  await expect(page.locator("#peer-review .author-response span").first()).toHaveText("Author response");
 });

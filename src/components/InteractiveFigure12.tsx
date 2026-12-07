@@ -1,5 +1,7 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
+
 import { useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import raw from "@/content/figure12-data.json";
 
@@ -71,7 +73,7 @@ export function InteractiveFigure12({ variant = "embedded" }: { variant?: "embed
   };
 
   return <div className={`figure12-interactive figure12-${variant}`} aria-label="Interactive Figure 12 XRD patterns">
-    <div className="scientific-figure-controls">{controls.map(([label, enabled, setter]) => <button key={label} type="button" className={enabled ? "active" : ""} aria-pressed={enabled} onClick={() => { setter(!enabled); if (label === "Phase identification" && enabled) setPhaseSelection(null); }}>{label}</button>)}</div>
+    <div className="scientific-figure-controls">{controls.map(([label, enabled, setter]) => <Button key={label} type="button" className={enabled ? "active" : ""} aria-pressed={enabled} onClick={() => { setter(!enabled); if (label === "Phase identification" && enabled) setPhaseSelection(null); }}>{label}</Button>)}</div>
     <div className="interactive-chart-shell" ref={shell}><svg ref={svg} viewBox="0 0 920 680" role="application" tabIndex={0} aria-label="XRD patterns. Hover a trace or use arrow keys to inspect. Focus a phase marker to identify its phase and reflection." onPointerMove={pointer} onPointerDown={pointer} onPointerLeave={(event) => { if (event.pointerType === "mouse") { setSelection(null); setPhaseSelection(null); } }} onFocus={(event) => { if (event.target === event.currentTarget) select(0, "joint", keyboardAngle); }} onKeyDown={keyboard}>
       {data.panels.map((panel, panelIndex) => <g key={panel.label} data-xrd-panel={panel.label}>
         <rect x={plot.left} y={panelTop(panelIndex)} width={plot.right - plot.left} height={plot.height} fill="#fff" stroke="#333" />

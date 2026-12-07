@@ -1,11 +1,15 @@
 "use client";
 
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+
 import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import { CornerDownRight, LocateFixed, MessageCircle, MessageSquareText, X } from "lucide-react";
 import { researcherParagraphs, type ResearcherParagraph } from "@/content/article";
 import type { ParagraphSelection } from "./ResearcherArticle";
+import { demoIdentityDisclosure } from "@/content/discussion-demo";
 
-type Comment = { id: number; parentId: number | null; author: string; body: string; createdAt: string; contextId: string };
+type Comment = { id: number; parentId: number | null; author: string; body: string; createdAt: string; contextId: string; demoVerified?: number };
 type Props = {
   articleId: string;
   selection: ParagraphSelection | null;
@@ -138,13 +142,13 @@ export function ResearcherDiscussion({ articleId, selection, open, onClose, onDe
   const children = (contextId: string, id: number) => items.filter((item) => item.contextId === contextId && item.parentId === id);
 
   const renderForm = (contextId: string, parentId: number | null = null) => <form className="comment-form" onSubmit={(event) => submit(event, contextId, parentId)} onFocusCapture={() => protect(contextId)} onBlurCapture={(event) => releaseAfterBlur(contextId, event.currentTarget)} onInput={(event) => updateProtection(contextId, event.currentTarget)}>
-    <label>Display name <span>Unverified</span><input required name="author" maxLength={60} placeholder="Your name" /></label>
-    <label>Contribution<textarea required name="body" maxLength={2000} rows={3} placeholder={parentId ? "Write a considered reply…" : "Add a question, interpretation, or methodological note…"} /></label>
+    <label>Display name <span>Unverified</span><Input required name="author" maxLength={60} placeholder="Your name" /></label>
+    <label>Contribution<Textarea required name="body" maxLength={2000} rows={3} placeholder={parentId ? "Write a considered reply…" : "Add a question, interpretation, or methodological note…"} /></label>
     <div className="comment-form-actions"><button className="button primary" disabled={busy}>{busy ? "Saving…" : parentId ? "Post reply" : "Post comment"}</button><button type="button" className="cancel-comment" onClick={(event) => cancelForm(event.currentTarget.form!, contextId, parentId)}>Cancel</button></div>
   </form>;
 
   const renderItem = (item: Comment, depth = 0): React.ReactNode => <article className="comment" style={{ marginLeft: `${Math.min(depth, 2) * 18}px` }} key={item.id}>
-    <div className="comment-head"><span className="avatar">{item.author.slice(0, 1).toUpperCase()}</span><div><b>{item.author}</b><small>Unverified participant · <time>{new Date(item.createdAt).toLocaleString()}</time></small></div></div>
+    <div className="comment-head"><span className="avatar">{item.author.slice(0, 1).toUpperCase()}</span><div><b>{item.author}</b><small><span data-demo-verified={Boolean(item.demoVerified)} title={item.demoVerified ? demoIdentityDisclosure : undefined}>{item.demoVerified ? "Verified participant" : "Unverified participant"}</span> · <time>{new Date(item.createdAt).toLocaleString()}</time></small></div></div>
     <p>{item.body}</p>
     {depth < 2 && <button className="reply-button" onClick={() => setReply(reply === item.id ? null : item.id)}><CornerDownRight size={14} /> Reply</button>}
     {reply === item.id && renderForm(item.contextId, item.id)}
@@ -168,6 +172,7 @@ export function ResearcherDiscussion({ articleId, selection, open, onClose, onDe
         const count = counts[paragraph.id] ?? 0;
         return <section id={`comment-group-${paragraph.id}`} className={`conversation-group${active ? " selected" : ""}${centered ? " reading-focus" : ""}`} data-comment-context={paragraph.id} key={paragraph.id}>
           <header><div><span>{paragraph.label.split(":")[0]}</span><h3>{paragraph.label.includes(":") ? paragraph.label.slice(paragraph.label.indexOf(":") + 1).trim() : paragraph.label}</h3><small>{count} {count === 1 ? "comment" : "comments"}</small></div><button onClick={() => jumpToParagraph(paragraph)} aria-label={`Jump to paragraph: ${paragraph.label}`}><LocateFixed /> <span>Paragraph</span></button></header>
+          {items.some((item) => item.contextId === paragraph.id && item.demoVerified) && <p className="demo-identity-disclosure">{demoIdentityDisclosure}</p>}
           {!active && <button className="contribute-button" onClick={() => onSelect({ id: paragraph.id, label: paragraph.label })}>Comment on this paragraph</button>}
           {active && renderForm(paragraph.id)}
           {roots.length > 0 && <div className="comments">{roots.map((item) => renderItem(item))}</div>}

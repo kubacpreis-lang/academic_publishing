@@ -1,5 +1,7 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
+
 import { useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import raw from "@/content/figure7-data.json";
 import { BuildDirectionSymbol } from "./ScientificChartSymbols";
@@ -57,7 +59,7 @@ export function InteractiveFigure7({ variant = "embedded" }: { variant?: "embedd
   };
 
   return <div className={`figure7-interactive figure7-${variant}`} aria-label="Interactive Figure 7 EDS line scans">
-    <div className="scientific-figure-controls"><button type="button" className={feedstock ? "active" : ""} aria-pressed={feedstock} onClick={() => setFeedstock((value) => !value)}>Feedstock composition</button></div>
+    <div className="scientific-figure-controls"><Button type="button" className={feedstock ? "active" : ""} aria-pressed={feedstock} onClick={() => setFeedstock((value) => !value)}>Feedstock composition</Button></div>
     <div className="interactive-chart-shell" ref={shell}>
       <svg ref={svg} viewBox="0 0 970 620" role="application" tabIndex={0} aria-label="Nickel and copper EDS line scans. Distance increases upward with build direction. Hover near a line or use arrow keys to inspect measured values." onPointerMove={pointer} onPointerDown={pointer} onPointerLeave={(event) => { if (event.pointerType === "mouse") setSelection(null); }} onKeyDown={keyboard} onFocus={() => choose(0, yMax / 2)}>
         {data.regions.map(([start, end, label], index) => <g key={label}><rect x="62" y={yAt(end)} width="768" height={yAt(start) - yAt(end)} fill={regionColors[index]} opacity=".72" /><text className="chart-region-label" x="22" y={(yAt(start) + yAt(end)) / 2} transform={`rotate(-90 22 ${(yAt(start) + yAt(end)) / 2})`} textAnchor="middle">{label}</text></g>)}

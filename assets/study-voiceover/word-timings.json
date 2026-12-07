@@ -1,0 +1,2005 @@
+[
+  {
+    "file": "Intro.m4a",
+    "duration": 7.104,
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 6.3,
+        "text": "This work is on joining two alloys called GRCop42 and Inconel 718.",
+        "words": [
+          {
+            "word": "This",
+            "start": 0.0,
+            "end": 0.94,
+            "probability": 0.9181689023971558
+          },
+          {
+            "word": "work",
+            "start": 0.94,
+            "end": 1.16,
+            "probability": 0.9930576086044312
+          },
+          {
+            "word": "is",
+            "start": 1.16,
+            "end": 1.32,
+            "probability": 0.9969263672828674
+          },
+          {
+            "word": "on",
+            "start": 1.32,
+            "end": 1.46,
+            "probability": 0.982201874256134
+          },
+          {
+            "word": "joining",
+            "start": 1.46,
+            "end": 1.74,
+            "probability": 0.9959949254989624
+          },
+          {
+            "word": "two",
+            "start": 1.74,
+            "end": 2.08,
+            "probability": 0.9650909304618835
+          },
+          {
+            "word": "alloys",
+            "start": 2.08,
+            "end": 2.52,
+            "probability": 0.9159086346626282
+          },
+          {
+            "word": "called",
+            "start": 2.52,
+            "end": 3.08,
+            "probability": 0.8968205451965332
+          },
+          {
+            "word": "GRCop42",
+            "start": 3.08,
+            "end": 4.28,
+            "probability": 0.15230600349605083
+          },
+          {
+            "word": "and",
+            "start": 4.28,
+            "end": 5.04,
+            "probability": 0.9443877339363098
+          },
+          {
+            "word": "Inconel",
+            "start": 5.04,
+            "end": 5.66,
+            "probability": 0.6769491036732992
+          },
+          {
+            "word": "718.",
+            "start": 5.66,
+            "end": 6.3,
+            "probability": 0.7618222832679749
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "The problem.m4a",
+    "duration": 14.528,
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 10.66,
+        "text": "So the problem with joining GRCop42 and Inconel 718 is when they're both melted in the liquid state, they do not mix, almost like oil and water or balsamic vinaigrette and oil.",
+        "words": [
+          {
+            "word": "So",
+            "start": 0.0,
+            "end": 0.66,
+            "probability": 0.7954455614089966
+          },
+          {
+            "word": "the",
+            "start": 0.66,
+            "end": 0.8,
+            "probability": 0.7962636947631836
+          },
+          {
+            "word": "problem",
+            "start": 0.8,
+            "end": 1.04,
+            "probability": 0.998364269733429
+          },
+          {
+            "word": "with",
+            "start": 1.04,
+            "end": 1.28,
+            "probability": 0.9188151955604553
+          },
+          {
+            "word": "joining",
+            "start": 1.28,
+            "end": 1.56,
+            "probability": 0.9823412895202637
+          },
+          {
+            "word": "GRCop42",
+            "start": 1.56,
+            "end": 2.48,
+            "probability": 0.12467782164458185
+          },
+          {
+            "word": "and",
+            "start": 2.48,
+            "end": 2.7,
+            "probability": 0.8514439463615417
+          },
+          {
+            "word": "Inconel",
+            "start": 2.7,
+            "end": 3.12,
+            "probability": 0.7814873258272806
+          },
+          {
+            "word": "718",
+            "start": 3.12,
+            "end": 3.6,
+            "probability": 0.8865015506744385
+          },
+          {
+            "word": "is",
+            "start": 3.6,
+            "end": 4.2,
+            "probability": 0.887079119682312
+          },
+          {
+            "word": "when",
+            "start": 4.2,
+            "end": 4.36,
+            "probability": 0.9673129916191101
+          },
+          {
+            "word": "they're",
+            "start": 4.36,
+            "end": 4.48,
+            "probability": 0.9280786216259003
+          },
+          {
+            "word": "both",
+            "start": 4.48,
+            "end": 4.64,
+            "probability": 0.9987555742263794
+          },
+          {
+            "word": "melted",
+            "start": 4.64,
+            "end": 5.04,
+            "probability": 0.9805629253387451
+          },
+          {
+            "word": "in",
+            "start": 5.04,
+            "end": 5.26,
+            "probability": 0.9492669105529785
+          },
+          {
+            "word": "the",
+            "start": 5.26,
+            "end": 5.4,
+            "probability": 0.8862930536270142
+          },
+          {
+            "word": "liquid",
+            "start": 5.4,
+            "end": 5.64,
+            "probability": 0.9974355101585388
+          },
+          {
+            "word": "state,",
+            "start": 5.64,
+            "end": 6.04,
+            "probability": 0.9930998086929321
+          },
+          {
+            "word": "they",
+            "start": 6.04,
+            "end": 6.5,
+            "probability": 0.9965739250183105
+          },
+          {
+            "word": "do",
+            "start": 6.5,
+            "end": 6.6,
+            "probability": 0.9957634210586548
+          },
+          {
+            "word": "not",
+            "start": 6.6,
+            "end": 6.76,
+            "probability": 0.9990221261978149
+          },
+          {
+            "word": "mix,",
+            "start": 6.76,
+            "end": 7.1,
+            "probability": 0.9967185854911804
+          },
+          {
+            "word": "almost",
+            "start": 7.4,
+            "end": 7.64,
+            "probability": 0.9988569021224976
+          },
+          {
+            "word": "like",
+            "start": 7.64,
+            "end": 7.86,
+            "probability": 0.9987602233886719
+          },
+          {
+            "word": "oil",
+            "start": 7.86,
+            "end": 8.1,
+            "probability": 0.9924033880233765
+          },
+          {
+            "word": "and",
+            "start": 8.1,
+            "end": 8.28,
+            "probability": 0.8638922572135925
+          },
+          {
+            "word": "water",
+            "start": 8.28,
+            "end": 8.62,
+            "probability": 0.9996553659439087
+          },
+          {
+            "word": "or",
+            "start": 8.62,
+            "end": 9.2,
+            "probability": 0.6013694405555725
+          },
+          {
+            "word": "balsamic",
+            "start": 9.2,
+            "end": 9.62,
+            "probability": 0.9949770172437032
+          },
+          {
+            "word": "vinaigrette",
+            "start": 9.62,
+            "end": 10.16,
+            "probability": 0.9126908332109451
+          },
+          {
+            "word": "and",
+            "start": 10.16,
+            "end": 10.4,
+            "probability": 0.9503572583198547
+          },
+          {
+            "word": "oil.",
+            "start": 10.4,
+            "end": 10.66,
+            "probability": 0.9972792267799377
+          }
+        ]
+      },
+      {
+        "start": 11.22,
+        "end": 13.98,
+        "text": "And that causes the joint to crack at the interface.",
+        "words": [
+          {
+            "word": "And",
+            "start": 11.22,
+            "end": 11.32,
+            "probability": 0.9204131960868835
+          },
+          {
+            "word": "that",
+            "start": 11.32,
+            "end": 11.48,
+            "probability": 0.9936707019805908
+          },
+          {
+            "word": "causes",
+            "start": 11.48,
+            "end": 11.84,
+            "probability": 0.997434675693512
+          },
+          {
+            "word": "the",
+            "start": 11.84,
+            "end": 12.7,
+            "probability": 0.9780805110931396
+          },
+          {
+            "word": "joint",
+            "start": 12.7,
+            "end": 12.92,
+            "probability": 0.9970467686653137
+          },
+          {
+            "word": "to",
+            "start": 12.92,
+            "end": 13.1,
+            "probability": 0.9983741044998169
+          },
+          {
+            "word": "crack",
+            "start": 13.1,
+            "end": 13.34,
+            "probability": 0.9984696507453918
+          },
+          {
+            "word": "at",
+            "start": 13.34,
+            "end": 13.54,
+            "probability": 0.9969850182533264
+          },
+          {
+            "word": "the",
+            "start": 13.54,
+            "end": 13.66,
+            "probability": 0.9995307922363281
+          },
+          {
+            "word": "interface.",
+            "start": 13.66,
+            "end": 13.98,
+            "probability": 0.9964588284492493
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "Why it is relevant.m4a",
+    "duration": 22.656,
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 6.46,
+        "text": "So the motivation for joining Inconel 718 and GRCop42 is that GRCop42 has very high thermal",
+        "words": [
+          {
+            "word": "So",
+            "start": 0.0,
+            "end": 0.84,
+            "probability": 0.8644396662712097
+          },
+          {
+            "word": "the",
+            "start": 0.84,
+            "end": 0.96,
+            "probability": 0.908206045627594
+          },
+          {
+            "word": "motivation",
+            "start": 0.96,
+            "end": 1.3,
+            "probability": 0.9988638162612915
+          },
+          {
+            "word": "for",
+            "start": 1.3,
+            "end": 1.7,
+            "probability": 0.9966545104980469
+          },
+          {
+            "word": "joining",
+            "start": 1.7,
+            "end": 2.02,
+            "probability": 0.9991803765296936
+          },
+          {
+            "word": "Inconel",
+            "start": 2.02,
+            "end": 2.44,
+            "probability": 0.7034813662370046
+          },
+          {
+            "word": "718",
+            "start": 2.44,
+            "end": 3.0,
+            "probability": 0.9266771674156189
+          },
+          {
+            "word": "and",
+            "start": 3.0,
+            "end": 3.32,
+            "probability": 0.9312499165534973
+          },
+          {
+            "word": "GRCop42",
+            "start": 3.32,
+            "end": 4.02,
+            "probability": 0.10514528698695358
+          },
+          {
+            "word": "is",
+            "start": 4.02,
+            "end": 4.56,
+            "probability": 0.9487070441246033
+          },
+          {
+            "word": "that",
+            "start": 4.56,
+            "end": 4.72,
+            "probability": 0.9724427461624146
+          },
+          {
+            "word": "GRCop42",
+            "start": 4.72,
+            "end": 5.44,
+            "probability": 0.9887825846672058
+          },
+          {
+            "word": "has",
+            "start": 5.44,
+            "end": 5.72,
+            "probability": 0.9835377335548401
+          },
+          {
+            "word": "very",
+            "start": 5.72,
+            "end": 5.94,
+            "probability": 0.9630829095840454
+          },
+          {
+            "word": "high",
+            "start": 5.94,
+            "end": 6.2,
+            "probability": 0.9983242154121399
+          },
+          {
+            "word": "thermal",
+            "start": 6.2,
+            "end": 6.46,
+            "probability": 0.9946297407150269
+          }
+        ]
+      },
+      {
+        "start": 6.46,
+        "end": 12.2,
+        "text": "conductivity and Inconel 718 has really high temperature strength. So by joining these two",
+        "words": [
+          {
+            "word": "conductivity",
+            "start": 6.46,
+            "end": 7.18,
+            "probability": 0.957487165927887
+          },
+          {
+            "word": "and",
+            "start": 7.18,
+            "end": 7.64,
+            "probability": 0.7553635239601135
+          },
+          {
+            "word": "Inconel",
+            "start": 7.64,
+            "end": 7.96,
+            "probability": 0.9905242125193278
+          },
+          {
+            "word": "718",
+            "start": 7.96,
+            "end": 8.5,
+            "probability": 0.9912757277488708
+          },
+          {
+            "word": "has",
+            "start": 8.5,
+            "end": 8.96,
+            "probability": 0.9946550130844116
+          },
+          {
+            "word": "really",
+            "start": 8.96,
+            "end": 9.16,
+            "probability": 0.9892144799232483
+          },
+          {
+            "word": "high",
+            "start": 9.16,
+            "end": 9.42,
+            "probability": 0.9980672001838684
+          },
+          {
+            "word": "temperature",
+            "start": 9.42,
+            "end": 9.68,
+            "probability": 0.9907283782958984
+          },
+          {
+            "word": "strength.",
+            "start": 9.68,
+            "end": 10.28,
+            "probability": 0.9928345680236816
+          },
+          {
+            "word": "So",
+            "start": 11.0,
+            "end": 11.02,
+            "probability": 0.9673760533332825
+          },
+          {
+            "word": "by",
+            "start": 11.02,
+            "end": 11.28,
+            "probability": 0.9593123197555542
+          },
+          {
+            "word": "joining",
+            "start": 11.28,
+            "end": 11.76,
+            "probability": 0.9985452890396118
+          },
+          {
+            "word": "these",
+            "start": 11.76,
+            "end": 12.0,
+            "probability": 0.9979645013809204
+          },
+          {
+            "word": "two",
+            "start": 12.0,
+            "end": 12.2,
+            "probability": 0.9861515164375305
+          }
+        ]
+      },
+      {
+        "start": 12.2,
+        "end": 17.76,
+        "text": "alloys you can take advantage of both of these properties and a single component. One example",
+        "words": [
+          {
+            "word": "alloys",
+            "start": 12.2,
+            "end": 12.56,
+            "probability": 0.9887615740299225
+          },
+          {
+            "word": "you",
+            "start": 12.56,
+            "end": 12.84,
+            "probability": 0.7801011800765991
+          },
+          {
+            "word": "can",
+            "start": 12.84,
+            "end": 13.0,
+            "probability": 0.9984517097473145
+          },
+          {
+            "word": "take",
+            "start": 13.0,
+            "end": 13.14,
+            "probability": 0.9993403553962708
+          },
+          {
+            "word": "advantage",
+            "start": 13.14,
+            "end": 13.42,
+            "probability": 0.9995620846748352
+          },
+          {
+            "word": "of",
+            "start": 13.42,
+            "end": 13.7,
+            "probability": 0.9988229870796204
+          },
+          {
+            "word": "both",
+            "start": 13.7,
+            "end": 13.88,
+            "probability": 0.9974709749221802
+          },
+          {
+            "word": "of",
+            "start": 13.88,
+            "end": 14.06,
+            "probability": 0.3576488494873047
+          },
+          {
+            "word": "these",
+            "start": 14.06,
+            "end": 14.18,
+            "probability": 0.997962474822998
+          },
+          {
+            "word": "properties",
+            "start": 14.18,
+            "end": 14.68,
+            "probability": 0.9993706345558167
+          },
+          {
+            "word": "and",
+            "start": 14.68,
+            "end": 15.7,
+            "probability": 0.7800275087356567
+          },
+          {
+            "word": "a",
+            "start": 15.7,
+            "end": 15.84,
+            "probability": 0.9585800766944885
+          },
+          {
+            "word": "single",
+            "start": 15.84,
+            "end": 16.04,
+            "probability": 0.998904824256897
+          },
+          {
+            "word": "component.",
+            "start": 16.04,
+            "end": 16.5,
+            "probability": 0.9965760111808777
+          },
+          {
+            "word": "One",
+            "start": 17.22,
+            "end": 17.44,
+            "probability": 0.991457998752594
+          },
+          {
+            "word": "example",
+            "start": 17.44,
+            "end": 17.76,
+            "probability": 0.9993007183074951
+          }
+        ]
+      },
+      {
+        "start": 17.76,
+        "end": 22.04,
+        "text": "of a component that utilizes both these properties are rocket exhaust nozzles.",
+        "words": [
+          {
+            "word": "of",
+            "start": 17.76,
+            "end": 18.02,
+            "probability": 0.9981046915054321
+          },
+          {
+            "word": "a",
+            "start": 18.02,
+            "end": 18.12,
+            "probability": 0.9848842620849609
+          },
+          {
+            "word": "component",
+            "start": 18.12,
+            "end": 18.42,
+            "probability": 0.9989429116249084
+          },
+          {
+            "word": "that",
+            "start": 18.42,
+            "end": 18.66,
+            "probability": 0.9891541600227356
+          },
+          {
+            "word": "utilizes",
+            "start": 18.66,
+            "end": 19.14,
+            "probability": 0.9915071725845337
+          },
+          {
+            "word": "both",
+            "start": 19.14,
+            "end": 20.14,
+            "probability": 0.9898853302001953
+          },
+          {
+            "word": "these",
+            "start": 20.14,
+            "end": 20.34,
+            "probability": 0.9629881381988525
+          },
+          {
+            "word": "properties",
+            "start": 20.34,
+            "end": 20.72,
+            "probability": 0.9994764924049377
+          },
+          {
+            "word": "are",
+            "start": 20.72,
+            "end": 20.96,
+            "probability": 0.9496181607246399
+          },
+          {
+            "word": "rocket",
+            "start": 20.96,
+            "end": 21.2,
+            "probability": 0.9923457503318787
+          },
+          {
+            "word": "exhaust",
+            "start": 21.2,
+            "end": 21.58,
+            "probability": 0.9971537590026855
+          },
+          {
+            "word": "nozzles.",
+            "start": 21.58,
+            "end": 22.04,
+            "probability": 0.9940628806749979
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "Approach.m4a",
+    "duration": 30.464,
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 8.44,
+        "text": "So our approach was to use pure nickel and pure copper as helpers in order to join Inconel 718 and G-R-Cop-four-two.",
+        "words": [
+          {
+            "word": "So",
+            "start": 0.0,
+            "end": 0.8,
+            "probability": 0.5976998805999756
+          },
+          {
+            "word": "our",
+            "start": 0.8,
+            "end": 1.0,
+            "probability": 0.778929591178894
+          },
+          {
+            "word": "approach",
+            "start": 1.0,
+            "end": 1.44,
+            "probability": 0.9977307915687561
+          },
+          {
+            "word": "was",
+            "start": 1.44,
+            "end": 1.68,
+            "probability": 0.9950928688049316
+          },
+          {
+            "word": "to",
+            "start": 1.68,
+            "end": 1.9,
+            "probability": 0.9977332353591919
+          },
+          {
+            "word": "use",
+            "start": 1.9,
+            "end": 2.3,
+            "probability": 0.9968652129173279
+          },
+          {
+            "word": "pure",
+            "start": 2.3,
+            "end": 3.0,
+            "probability": 0.9221359491348267
+          },
+          {
+            "word": "nickel",
+            "start": 3.0,
+            "end": 3.28,
+            "probability": 0.9561835527420044
+          },
+          {
+            "word": "and",
+            "start": 3.28,
+            "end": 3.62,
+            "probability": 0.9860106706619263
+          },
+          {
+            "word": "pure",
+            "start": 3.62,
+            "end": 3.82,
+            "probability": 0.974978506565094
+          },
+          {
+            "word": "copper",
+            "start": 3.82,
+            "end": 4.2,
+            "probability": 0.9993754029273987
+          },
+          {
+            "word": "as",
+            "start": 4.2,
+            "end": 4.46,
+            "probability": 0.9953457713127136
+          },
+          {
+            "word": "helpers",
+            "start": 4.46,
+            "end": 4.84,
+            "probability": 0.9982933402061462
+          },
+          {
+            "word": "in",
+            "start": 4.84,
+            "end": 5.62,
+            "probability": 0.8144969940185547
+          },
+          {
+            "word": "order",
+            "start": 5.62,
+            "end": 5.74,
+            "probability": 0.9986631870269775
+          },
+          {
+            "word": "to",
+            "start": 5.74,
+            "end": 6.0,
+            "probability": 0.998903751373291
+          },
+          {
+            "word": "join",
+            "start": 6.0,
+            "end": 6.28,
+            "probability": 0.9963253140449524
+          },
+          {
+            "word": "Inconel",
+            "start": 6.28,
+            "end": 6.84,
+            "probability": 0.6950742701689402
+          },
+          {
+            "word": "718",
+            "start": 6.84,
+            "end": 7.34,
+            "probability": 0.919496476650238
+          },
+          {
+            "word": "and",
+            "start": 7.34,
+            "end": 7.6,
+            "probability": 0.868007242679596
+          },
+          {
+            "word": "G",
+            "start": 7.6,
+            "end": 7.72,
+            "probability": 0.02761649526655674
+          },
+          {
+            "word": "-R",
+            "start": 7.72,
+            "end": 7.82,
+            "probability": 0.10213757306337357
+          },
+          {
+            "word": "-Cop",
+            "start": 7.82,
+            "end": 7.96,
+            "probability": 0.17047403007745743
+          },
+          {
+            "word": "-four",
+            "start": 7.96,
+            "end": 8.22,
+            "probability": 0.005277555414750168
+          },
+          {
+            "word": "-two.",
+            "start": 8.22,
+            "end": 8.44,
+            "probability": 0.10625928081572056
+          }
+        ]
+      },
+      {
+        "start": 8.94,
+        "end": 16.1,
+        "text": "To do this, we mapped out the entire compositional space where we mixed copper and nickel and Inconel 718 and G-R-Cop-four-two.",
+        "words": [
+          {
+            "word": "To",
+            "start": 8.94,
+            "end": 9.16,
+            "probability": 0.9908053874969482
+          },
+          {
+            "word": "do",
+            "start": 9.16,
+            "end": 9.34,
+            "probability": 0.9987300038337708
+          },
+          {
+            "word": "this,",
+            "start": 9.34,
+            "end": 9.6,
+            "probability": 0.9975542426109314
+          },
+          {
+            "word": "we",
+            "start": 9.62,
+            "end": 10.0,
+            "probability": 0.9967361092567444
+          },
+          {
+            "word": "mapped",
+            "start": 10.0,
+            "end": 10.26,
+            "probability": 0.998115062713623
+          },
+          {
+            "word": "out",
+            "start": 10.26,
+            "end": 10.46,
+            "probability": 0.9974104762077332
+          },
+          {
+            "word": "the",
+            "start": 10.46,
+            "end": 10.6,
+            "probability": 0.9988589286804199
+          },
+          {
+            "word": "entire",
+            "start": 10.6,
+            "end": 10.92,
+            "probability": 0.9988077878952026
+          },
+          {
+            "word": "compositional",
+            "start": 10.92,
+            "end": 11.54,
+            "probability": 0.9963231086730957
+          },
+          {
+            "word": "space",
+            "start": 11.54,
+            "end": 11.92,
+            "probability": 0.9987496137619019
+          },
+          {
+            "word": "where",
+            "start": 11.92,
+            "end": 12.16,
+            "probability": 0.9122138023376465
+          },
+          {
+            "word": "we",
+            "start": 12.16,
+            "end": 12.26,
+            "probability": 0.9955156445503235
+          },
+          {
+            "word": "mixed",
+            "start": 12.26,
+            "end": 12.5,
+            "probability": 0.9939913153648376
+          },
+          {
+            "word": "copper",
+            "start": 12.5,
+            "end": 12.96,
+            "probability": 0.997607946395874
+          },
+          {
+            "word": "and",
+            "start": 12.96,
+            "end": 13.52,
+            "probability": 0.8289287686347961
+          },
+          {
+            "word": "nickel",
+            "start": 13.52,
+            "end": 13.88,
+            "probability": 0.9995438456535339
+          },
+          {
+            "word": "and",
+            "start": 13.88,
+            "end": 14.18,
+            "probability": 0.8471193909645081
+          },
+          {
+            "word": "Inconel",
+            "start": 14.18,
+            "end": 14.52,
+            "probability": 0.9866755207379659
+          },
+          {
+            "word": "718",
+            "start": 14.52,
+            "end": 15.04,
+            "probability": 0.9638998210430145
+          },
+          {
+            "word": "and",
+            "start": 15.04,
+            "end": 15.3,
+            "probability": 0.9578426480293274
+          },
+          {
+            "word": "G",
+            "start": 15.3,
+            "end": 15.4,
+            "probability": 0.9895686507225037
+          },
+          {
+            "word": "-R",
+            "start": 15.4,
+            "end": 15.48,
+            "probability": 0.9961720407009125
+          },
+          {
+            "word": "-Cop",
+            "start": 15.48,
+            "end": 15.64,
+            "probability": 0.9689924418926239
+          },
+          {
+            "word": "-four",
+            "start": 15.64,
+            "end": 15.84,
+            "probability": 0.9227717220783234
+          },
+          {
+            "word": "-two.",
+            "start": 15.84,
+            "end": 16.1,
+            "probability": 0.9912045001983643
+          }
+        ]
+      },
+      {
+        "start": 16.56,
+        "end": 19.32,
+        "text": "And we found which compositions result in no cracking.",
+        "words": [
+          {
+            "word": "And",
+            "start": 16.56,
+            "end": 16.68,
+            "probability": 0.9583865404129028
+          },
+          {
+            "word": "we",
+            "start": 16.68,
+            "end": 16.8,
+            "probability": 0.9963351488113403
+          },
+          {
+            "word": "found",
+            "start": 16.8,
+            "end": 17.02,
+            "probability": 0.9983018636703491
+          },
+          {
+            "word": "which",
+            "start": 17.02,
+            "end": 17.28,
+            "probability": 0.987463116645813
+          },
+          {
+            "word": "compositions",
+            "start": 17.28,
+            "end": 17.92,
+            "probability": 0.9947729706764221
+          },
+          {
+            "word": "result",
+            "start": 17.92,
+            "end": 18.52,
+            "probability": 0.9484114050865173
+          },
+          {
+            "word": "in",
+            "start": 18.52,
+            "end": 18.74,
+            "probability": 0.9961949586868286
+          },
+          {
+            "word": "no",
+            "start": 18.74,
+            "end": 18.92,
+            "probability": 0.9925886392593384
+          },
+          {
+            "word": "cracking.",
+            "start": 18.92,
+            "end": 19.32,
+            "probability": 0.9628245830535889
+          }
+        ]
+      },
+      {
+        "start": 20.2,
+        "end": 23.74,
+        "text": "We used both thermodynamic modeling and experimental results.",
+        "words": [
+          {
+            "word": "We",
+            "start": 20.2,
+            "end": 20.72,
+            "probability": 0.9630971550941467
+          },
+          {
+            "word": "used",
+            "start": 20.72,
+            "end": 20.9,
+            "probability": 0.930120587348938
+          },
+          {
+            "word": "both",
+            "start": 20.9,
+            "end": 21.16,
+            "probability": 0.9989894032478333
+          },
+          {
+            "word": "thermodynamic",
+            "start": 21.16,
+            "end": 21.9,
+            "probability": 0.9948534965515137
+          },
+          {
+            "word": "modeling",
+            "start": 21.9,
+            "end": 22.42,
+            "probability": 0.9379953742027283
+          },
+          {
+            "word": "and",
+            "start": 22.42,
+            "end": 22.7,
+            "probability": 0.9961140155792236
+          },
+          {
+            "word": "experimental",
+            "start": 22.7,
+            "end": 23.12,
+            "probability": 0.9987564086914062
+          },
+          {
+            "word": "results.",
+            "start": 23.12,
+            "end": 23.74,
+            "probability": 0.9995998740196228
+          }
+        ]
+      },
+      {
+        "start": 23.74,
+        "end": 30.08,
+        "text": "And by doing this, we were able to find a path which has no cracking between Inconel 718 and G-R-Cop-four-two.",
+        "words": [
+          {
+            "word": "And",
+            "start": 23.74,
+            "end": 24.44,
+            "probability": 0.4306015968322754
+          },
+          {
+            "word": "by",
+            "start": 24.44,
+            "end": 24.68,
+            "probability": 0.940148115158081
+          },
+          {
+            "word": "doing",
+            "start": 24.68,
+            "end": 24.88,
+            "probability": 0.9991151690483093
+          },
+          {
+            "word": "this,",
+            "start": 24.88,
+            "end": 25.08,
+            "probability": 0.9960642457008362
+          },
+          {
+            "word": "we",
+            "start": 25.08,
+            "end": 25.24,
+            "probability": 0.996296226978302
+          },
+          {
+            "word": "were",
+            "start": 25.24,
+            "end": 25.3,
+            "probability": 0.7525537014007568
+          },
+          {
+            "word": "able",
+            "start": 25.3,
+            "end": 25.42,
+            "probability": 0.9990119934082031
+          },
+          {
+            "word": "to",
+            "start": 25.42,
+            "end": 25.52,
+            "probability": 0.99882572889328
+          },
+          {
+            "word": "find",
+            "start": 25.52,
+            "end": 25.66,
+            "probability": 0.9992140531539917
+          },
+          {
+            "word": "a",
+            "start": 25.66,
+            "end": 25.78,
+            "probability": 0.9987925291061401
+          },
+          {
+            "word": "path",
+            "start": 25.78,
+            "end": 26.06,
+            "probability": 0.9974949359893799
+          },
+          {
+            "word": "which",
+            "start": 26.06,
+            "end": 26.58,
+            "probability": 0.9132792949676514
+          },
+          {
+            "word": "has",
+            "start": 26.58,
+            "end": 27.22,
+            "probability": 0.9939029216766357
+          },
+          {
+            "word": "no",
+            "start": 27.22,
+            "end": 27.44,
+            "probability": 0.9977929592132568
+          },
+          {
+            "word": "cracking",
+            "start": 27.44,
+            "end": 27.74,
+            "probability": 0.9363989233970642
+          },
+          {
+            "word": "between",
+            "start": 27.74,
+            "end": 28.16,
+            "probability": 0.9979181885719299
+          },
+          {
+            "word": "Inconel",
+            "start": 28.16,
+            "end": 28.56,
+            "probability": 0.6196131706237793
+          },
+          {
+            "word": "718",
+            "start": 28.56,
+            "end": 29.04,
+            "probability": 0.8595902025699615
+          },
+          {
+            "word": "and",
+            "start": 29.04,
+            "end": 29.34,
+            "probability": 0.9886338710784912
+          },
+          {
+            "word": "G",
+            "start": 29.34,
+            "end": 29.46,
+            "probability": 0.101015605032444
+          },
+          {
+            "word": "-R",
+            "start": 29.46,
+            "end": 29.52,
+            "probability": 0.11650958273094147
+          },
+          {
+            "word": "-Cop",
+            "start": 29.52,
+            "end": 29.68,
+            "probability": 0.21931166388094425
+          },
+          {
+            "word": "-four",
+            "start": 29.68,
+            "end": 29.88,
+            "probability": 0.0026636709096692357
+          },
+          {
+            "word": "-two.",
+            "start": 29.88,
+            "end": 30.08,
+            "probability": 0.0399603433907032
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "Results.m4a",
+    "duration": 21.76,
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 10.88,
+        "text": "To test the path that we created, we first printed one joint where we put GRCop42 directly on Inconel 718 and there we saw evidence that the two alloys didn't mix and that could result in cracking.",
+        "words": [
+          {
+            "word": "To",
+            "start": 0.0,
+            "end": 0.74,
+            "probability": 0.9510418772697449
+          },
+          {
+            "word": "test",
+            "start": 0.74,
+            "end": 0.94,
+            "probability": 0.9986735582351685
+          },
+          {
+            "word": "the",
+            "start": 0.94,
+            "end": 1.12,
+            "probability": 0.9903008937835693
+          },
+          {
+            "word": "path",
+            "start": 1.12,
+            "end": 1.3,
+            "probability": 0.9907938838005066
+          },
+          {
+            "word": "that",
+            "start": 1.3,
+            "end": 1.48,
+            "probability": 0.9135907888412476
+          },
+          {
+            "word": "we",
+            "start": 1.48,
+            "end": 1.62,
+            "probability": 0.9982700347900391
+          },
+          {
+            "word": "created,",
+            "start": 1.62,
+            "end": 1.98,
+            "probability": 0.9976181387901306
+          },
+          {
+            "word": "we",
+            "start": 2.2,
+            "end": 2.26,
+            "probability": 0.9952614903450012
+          },
+          {
+            "word": "first",
+            "start": 2.26,
+            "end": 2.48,
+            "probability": 0.987128734588623
+          },
+          {
+            "word": "printed",
+            "start": 2.48,
+            "end": 2.84,
+            "probability": 0.9964220523834229
+          },
+          {
+            "word": "one",
+            "start": 2.84,
+            "end": 3.08,
+            "probability": 0.9929486513137817
+          },
+          {
+            "word": "joint",
+            "start": 3.08,
+            "end": 3.36,
+            "probability": 0.9930304884910583
+          },
+          {
+            "word": "where",
+            "start": 3.36,
+            "end": 3.56,
+            "probability": 0.9479392170906067
+          },
+          {
+            "word": "we",
+            "start": 3.56,
+            "end": 3.7,
+            "probability": 0.995555579662323
+          },
+          {
+            "word": "put",
+            "start": 3.7,
+            "end": 3.88,
+            "probability": 0.997484564781189
+          },
+          {
+            "word": "GRCop42",
+            "start": 3.88,
+            "end": 4.66,
+            "probability": 0.3760109816212207
+          },
+          {
+            "word": "directly",
+            "start": 4.66,
+            "end": 5.22,
+            "probability": 0.9805934429168701
+          },
+          {
+            "word": "on",
+            "start": 5.22,
+            "end": 5.54,
+            "probability": 0.9862197637557983
+          },
+          {
+            "word": "Inconel",
+            "start": 5.54,
+            "end": 5.86,
+            "probability": 0.7010025084018707
+          },
+          {
+            "word": "718",
+            "start": 5.86,
+            "end": 6.36,
+            "probability": 0.8445917367935181
+          },
+          {
+            "word": "and",
+            "start": 6.36,
+            "end": 7.1,
+            "probability": 0.3548245131969452
+          },
+          {
+            "word": "there",
+            "start": 7.1,
+            "end": 7.24,
+            "probability": 0.9323030114173889
+          },
+          {
+            "word": "we",
+            "start": 7.24,
+            "end": 7.42,
+            "probability": 0.9757781028747559
+          },
+          {
+            "word": "saw",
+            "start": 7.42,
+            "end": 7.66,
+            "probability": 0.9984488487243652
+          },
+          {
+            "word": "evidence",
+            "start": 7.66,
+            "end": 8.0,
+            "probability": 0.995550274848938
+          },
+          {
+            "word": "that",
+            "start": 8.0,
+            "end": 8.38,
+            "probability": 0.9950100183486938
+          },
+          {
+            "word": "the",
+            "start": 8.38,
+            "end": 8.6,
+            "probability": 0.9708922505378723
+          },
+          {
+            "word": "two",
+            "start": 8.6,
+            "end": 8.8,
+            "probability": 0.9847145676612854
+          },
+          {
+            "word": "alloys",
+            "start": 8.8,
+            "end": 9.0,
+            "probability": 0.7650361955165863
+          },
+          {
+            "word": "didn't",
+            "start": 9.0,
+            "end": 9.34,
+            "probability": 0.994359016418457
+          },
+          {
+            "word": "mix",
+            "start": 9.34,
+            "end": 9.6,
+            "probability": 0.9986560344696045
+          },
+          {
+            "word": "and",
+            "start": 9.6,
+            "end": 9.96,
+            "probability": 0.7837508320808411
+          },
+          {
+            "word": "that",
+            "start": 9.96,
+            "end": 10.1,
+            "probability": 0.9938473105430603
+          },
+          {
+            "word": "could",
+            "start": 10.1,
+            "end": 10.22,
+            "probability": 0.9967151880264282
+          },
+          {
+            "word": "result",
+            "start": 10.22,
+            "end": 10.48,
+            "probability": 0.9989951252937317
+          },
+          {
+            "word": "in",
+            "start": 10.48,
+            "end": 10.68,
+            "probability": 0.9988118410110474
+          },
+          {
+            "word": "cracking.",
+            "start": 10.68,
+            "end": 10.88,
+            "probability": 0.9989523887634277
+          }
+        ]
+      },
+      {
+        "start": 12.08,
+        "end": 21.32,
+        "text": "And then we printed one joint where we used our transition path that we had developed and here we saw no evidence of cracking and no evidence that the alloys didn't mix.",
+        "words": [
+          {
+            "word": "And",
+            "start": 12.08,
+            "end": 12.14,
+            "probability": 0.845757782459259
+          },
+          {
+            "word": "then",
+            "start": 12.14,
+            "end": 12.34,
+            "probability": 0.9963586926460266
+          },
+          {
+            "word": "we",
+            "start": 12.34,
+            "end": 12.58,
+            "probability": 0.9440898299217224
+          },
+          {
+            "word": "printed",
+            "start": 12.58,
+            "end": 12.86,
+            "probability": 0.9973581433296204
+          },
+          {
+            "word": "one",
+            "start": 12.86,
+            "end": 13.14,
+            "probability": 0.9981607794761658
+          },
+          {
+            "word": "joint",
+            "start": 13.14,
+            "end": 13.38,
+            "probability": 0.9958498477935791
+          },
+          {
+            "word": "where",
+            "start": 13.38,
+            "end": 13.6,
+            "probability": 0.9947763681411743
+          },
+          {
+            "word": "we",
+            "start": 13.6,
+            "end": 13.74,
+            "probability": 0.9979671835899353
+          },
+          {
+            "word": "used",
+            "start": 13.74,
+            "end": 14.02,
+            "probability": 0.9939479827880859
+          },
+          {
+            "word": "our",
+            "start": 14.02,
+            "end": 14.24,
+            "probability": 0.9924659729003906
+          },
+          {
+            "word": "transition",
+            "start": 14.24,
+            "end": 14.82,
+            "probability": 0.9893571734428406
+          },
+          {
+            "word": "path",
+            "start": 14.82,
+            "end": 15.92,
+            "probability": 0.6152934432029724
+          },
+          {
+            "word": "that",
+            "start": 15.92,
+            "end": 16.16,
+            "probability": 0.9873500466346741
+          },
+          {
+            "word": "we",
+            "start": 16.16,
+            "end": 16.26,
+            "probability": 0.9988969564437866
+          },
+          {
+            "word": "had",
+            "start": 16.26,
+            "end": 16.36,
+            "probability": 0.9837152361869812
+          },
+          {
+            "word": "developed",
+            "start": 16.36,
+            "end": 16.74,
+            "probability": 0.9993177652359009
+          },
+          {
+            "word": "and",
+            "start": 16.74,
+            "end": 17.36,
+            "probability": 0.4365951418876648
+          },
+          {
+            "word": "here",
+            "start": 17.36,
+            "end": 17.56,
+            "probability": 0.9956858158111572
+          },
+          {
+            "word": "we",
+            "start": 17.56,
+            "end": 17.72,
+            "probability": 0.9932199716567993
+          },
+          {
+            "word": "saw",
+            "start": 17.72,
+            "end": 17.94,
+            "probability": 0.9990835189819336
+          },
+          {
+            "word": "no",
+            "start": 17.94,
+            "end": 18.24,
+            "probability": 0.9911220073699951
+          },
+          {
+            "word": "evidence",
+            "start": 18.24,
+            "end": 18.58,
+            "probability": 0.999334990978241
+          },
+          {
+            "word": "of",
+            "start": 18.58,
+            "end": 18.86,
+            "probability": 0.9985619187355042
+          },
+          {
+            "word": "cracking",
+            "start": 18.86,
+            "end": 19.24,
+            "probability": 0.9981088638305664
+          },
+          {
+            "word": "and",
+            "start": 19.24,
+            "end": 19.54,
+            "probability": 0.9799076318740845
+          },
+          {
+            "word": "no",
+            "start": 19.54,
+            "end": 19.7,
+            "probability": 0.9958362579345703
+          },
+          {
+            "word": "evidence",
+            "start": 19.7,
+            "end": 20.02,
+            "probability": 0.9994258880615234
+          },
+          {
+            "word": "that",
+            "start": 20.02,
+            "end": 20.32,
+            "probability": 0.9975455403327942
+          },
+          {
+            "word": "the",
+            "start": 20.32,
+            "end": 20.46,
+            "probability": 0.9628780484199524
+          },
+          {
+            "word": "alloys",
+            "start": 20.46,
+            "end": 20.72,
+            "probability": 0.9880603551864624
+          },
+          {
+            "word": "didn't",
+            "start": 20.72,
+            "end": 21.06,
+            "probability": 0.999001145362854
+          },
+          {
+            "word": "mix.",
+            "start": 21.06,
+            "end": 21.32,
+            "probability": 0.9984508752822876
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "Recording.m4a",
+    "duration": 14.250625,
+    "segments": [
+      {
+        "start": 1.0000000000000004,
+        "end": 7.38,
+        "text": "In the joint that took the gradient path between inconel 718 and GRCop42, we saw substantial",
+        "words": [
+          {
+            "word": "In",
+            "start": 1.0000000000000004,
+            "end": 1.52,
+            "probability": 0.7014177441596985
+          },
+          {
+            "word": "the",
+            "start": 1.52,
+            "end": 1.68,
+            "probability": 0.9925739765167236
+          },
+          {
+            "word": "joint",
+            "start": 1.68,
+            "end": 1.92,
+            "probability": 0.9930914640426636
+          },
+          {
+            "word": "that",
+            "start": 1.92,
+            "end": 2.18,
+            "probability": 0.9932920932769775
+          },
+          {
+            "word": "took",
+            "start": 2.18,
+            "end": 2.66,
+            "probability": 0.6521973609924316
+          },
+          {
+            "word": "the",
+            "start": 2.66,
+            "end": 2.88,
+            "probability": 0.9959344863891602
+          },
+          {
+            "word": "gradient",
+            "start": 2.88,
+            "end": 3.16,
+            "probability": 0.9978444576263428
+          },
+          {
+            "word": "path",
+            "start": 3.16,
+            "end": 3.58,
+            "probability": 0.9653865694999695
+          },
+          {
+            "word": "between",
+            "start": 3.58,
+            "end": 3.96,
+            "probability": 0.9908005595207214
+          },
+          {
+            "word": "inconel",
+            "start": 3.96,
+            "end": 4.4,
+            "probability": 0.22663369309157133
+          },
+          {
+            "word": "718",
+            "start": 4.4,
+            "end": 4.9,
+            "probability": 0.9090867340564728
+          },
+          {
+            "word": "and",
+            "start": 4.9,
+            "end": 5.16,
+            "probability": 0.9800260066986084
+          },
+          {
+            "word": "GRCop42,",
+            "start": 5.16,
+            "end": 5.9,
+            "probability": 0.23506709292996675
+          },
+          {
+            "word": "we",
+            "start": 6.38,
+            "end": 6.62,
+            "probability": 0.9943860769271851
+          },
+          {
+            "word": "saw",
+            "start": 6.62,
+            "end": 6.84,
+            "probability": 0.9989965558052063
+          },
+          {
+            "word": "substantial",
+            "start": 6.84,
+            "end": 7.38,
+            "probability": 0.9235543608665466
+          }
+        ]
+      },
+      {
+        "start": 7.38,
+        "end": 12.36,
+        "text": "porosity in addition to niobium oxides, so that's something that we intend to fix in the",
+        "words": [
+          {
+            "word": "porosity",
+            "start": 7.38,
+            "end": 8.36,
+            "probability": 0.9823114573955536
+          },
+          {
+            "word": "in",
+            "start": 8.36,
+            "end": 8.92,
+            "probability": 0.6547499299049377
+          },
+          {
+            "word": "addition",
+            "start": 8.92,
+            "end": 9.16,
+            "probability": 0.9985639452934265
+          },
+          {
+            "word": "to",
+            "start": 9.16,
+            "end": 9.42,
+            "probability": 0.9964872598648071
+          },
+          {
+            "word": "niobium",
+            "start": 9.42,
+            "end": 9.88,
+            "probability": 0.987517257531484
+          },
+          {
+            "word": "oxides,",
+            "start": 9.88,
+            "end": 10.42,
+            "probability": 0.9796424806118011
+          },
+          {
+            "word": "so",
+            "start": 10.48,
+            "end": 10.76,
+            "probability": 0.9940713047981262
+          },
+          {
+            "word": "that's",
+            "start": 10.76,
+            "end": 11.0,
+            "probability": 0.9862766861915588
+          },
+          {
+            "word": "something",
+            "start": 11.0,
+            "end": 11.18,
+            "probability": 0.998961329460144
+          },
+          {
+            "word": "that",
+            "start": 11.18,
+            "end": 11.36,
+            "probability": 0.9460880756378174
+          },
+          {
+            "word": "we",
+            "start": 11.36,
+            "end": 11.46,
+            "probability": 0.9986936450004578
+          },
+          {
+            "word": "intend",
+            "start": 11.46,
+            "end": 11.72,
+            "probability": 0.9951766729354858
+          },
+          {
+            "word": "to",
+            "start": 11.72,
+            "end": 11.92,
+            "probability": 0.9993433356285095
+          },
+          {
+            "word": "fix",
+            "start": 11.92,
+            "end": 12.1,
+            "probability": 0.9981221556663513
+          },
+          {
+            "word": "in",
+            "start": 12.1,
+            "end": 12.28,
+            "probability": 0.9938382506370544
+          },
+          {
+            "word": "the",
+            "start": 12.28,
+            "end": 12.36,
+            "probability": 0.9976576566696167
+          }
+        ]
+      },
+      {
+        "start": 12.36,
+        "end": 13.68,
+        "text": "future with parameter optimization.",
+        "words": [
+          {
+            "word": "future",
+            "start": 12.36,
+            "end": 12.56,
+            "probability": 0.9997748732566833
+          },
+          {
+            "word": "with",
+            "start": 12.56,
+            "end": 12.8,
+            "probability": 0.794180691242218
+          },
+          {
+            "word": "parameter",
+            "start": 12.8,
+            "end": 13.16,
+            "probability": 0.9948838353157043
+          },
+          {
+            "word": "optimization.",
+            "start": 13.16,
+            "end": 13.68,
+            "probability": 0.9952568411827087
+          }
+        ]
+      }
+    ]
+  }
+]

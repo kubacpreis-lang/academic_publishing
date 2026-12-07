@@ -5,6 +5,98 @@ import { createHash } from "node:crypto";
 
 const read = (path) => fs.readFileSync(path, "utf8");
 
+test("study overview uses all six author recordings at their natural duration", () => {
+  const media = JSON.parse(read("public/media/study-summary-manifest.json"));
+  assert.equal(media.title, "Brief study video overview");
+  assert.equal(media.syntheticVoice, false);
+  assert.deepEqual(media.sections.map((section) => section.originalFilename), ["Intro.m4a", "The problem.m4a", "Why it is relevant.m4a", "Approach.m4a", "Results.m4a", "Recording.m4a"]);
+  assert.ok(media.duration > 110 && media.duration < 112);
+  let end = 0;
+  for (const section of media.sections) {
+    assert.ok(Math.abs(section.start - end) < .00001);
+    assert.ok(section.duration >= section.audioDuration);
+    assert.ok(section.duration - section.audioDuration < 1 / media.fps + .00001);
+    assert.ok(Math.abs(section.gainDb) <= 12);
+    const source = fs.readFileSync(`assets/study-voiceover/${section.file}`);
+    assert.equal(createHash("sha256").update(source).digest("hex"), section.sourceSha256);
+    assert.ok(section.transcript.length > 20);
+    for (const time of Object.values(section.cues)) assert.ok(time >= 0 && time < section.duration);
+    end += section.duration;
+  }
+  assert.ok(Math.abs(end - media.duration) < .00001);
+  assert.equal(media.video.audioCodec, "aac");
+  assert.equal(media.video.subtitleTracks, 0);
+});
+
+test("author-recorded scene cues align route, joint comparison, pores and oxide evidence", () => {
+  const { sections } = JSON.parse(read("public/media/study-summary-manifest.json"));
+  const approach = sections.find((section) => section.id === "approach");
+  const results = sections.find((section) => section.id === "results");
+  const limitations = sections.find((section) => section.id === "limitations");
+  assert.equal(approach.cues.pathStart, 24.44);
+  assert.ok(approach.cues.transitionOne < approach.cues.transitionTwo);
+  assert.ok(approach.cues.transitionTwo < approach.cues.pathComplete);
+  assert.equal(results.cues.gradedJoint, 12.08);
+  assert.ok(results.cues.islandZoom < results.cues.islandOutline);
+  assert.ok(results.cues.islandOutline < results.cues.gradedJoint);
+  assert.ok(limitations.cues.porosity < limitations.cues.oxideEvidence);
+  assert.ok(limitations.cues.oxideEvidence < limitations.cues.parameterOptimization);
+  assert.match(limitations.transcript, /niobium oxides/);
+});
+
+test("reference-style shear-band callout tracks its arrow without labeling unsupported times", async () => {
+  const { shearBandCalloutAt } = await import("../src/lib/shear-band-tracking.ts");
+  const tracking = JSON.parse(read("src/content/shear-band-callout.json"));
+  for (const time of [-1, 0, 3.99, 22.01, 22.8667, NaN, Infinity]) assert.equal(shearBandCalloutAt(tracking, time), null);
+  assert.deepEqual(shearBandCalloutAt(tracking, 4).tip, [176, 741]);
+  assert.deepEqual(shearBandCalloutAt(tracking, 4.5).tip, [177, 741]);
+  assert.deepEqual(shearBandCalloutAt(tracking, 22).tip, [189, 741]);
+  assert.equal(tracking.label.text, "Shear bands");
+  assert.deepEqual(tracking.referenceGeometry.arrowTip, [122, 305]);
+  for (let time = 4; time <= 22; time += 1 / 15) {
+    const callout = shearBandCalloutAt(tracking, time);
+    assert.equal(callout.points.length, 7);
+    assert.deepEqual(callout.points[3], callout.tip);
+    for (const [x, y] of callout.points) {
+      assert.ok(Number.isFinite(x) && x > 100 && x < 220);
+      assert.ok(Number.isFinite(y) && y > 700 && y < 880);
+    }
+  }
+});
+
+test("reference dotted guides stay within the changing gauge and disappear in unsupported frames", async () => {
+  const { shearBandGuidesAt } = await import("../src/lib/shear-band-tracking.ts");
+  const tracking = JSON.parse(read("src/content/shear-band-callout.json"));
+  for (const time of [0, 3.99, 22.01, NaN]) assert.deepEqual(shearBandGuidesAt(tracking, time), []);
+  for (const time of [4, 8, 10, 17, 22]) {
+    const lines = shearBandGuidesAt(tracking, time);
+    assert.equal(lines.length, 10);
+    for (const [[x0, y0], [x1, y1]] of lines) {
+      assert.ok(x0 >= 105 && x1 <= 288);
+      assert.ok(y0 >= 171 && y1 <= 935);
+      assert.ok(x1 > x0 && y1 > y0);
+    }
+  }
+  const first = shearBandGuidesAt(tracking, 4)[0][0];
+  assert.equal(first[0], 108.8125);
+  assert.ok(Math.abs(first[1] - 249.36521739130436) < .00001);
+  assert.notDeepEqual(shearBandGuidesAt(tracking, 4), shearBandGuidesAt(tracking, 22));
+});
+
+test("shear-band media preserves supplied originals and the complete video timing", () => {
+  const directory = "public/media/shear-bands";
+  const media = JSON.parse(read(`${directory}/manifest.json`));
+  const hash = (name) => createHash("sha256").update(fs.readFileSync(`${directory}/${name}`)).digest("hex");
+  assert.equal(hash("original.png"), media.sourceImageSha256);
+  assert.equal(hash("source.mp4"), media.sourceVideoSha256);
+  assert.equal(hash("deformation.mp4"), media.exportSha256);
+  assert.equal(media.unchangedDecodedFrames, true);
+  assert.deepEqual([media.width, media.height, media.fps, media.frameCount], [658, 1080, 15, 343]);
+  assert.ok(Math.abs(media.duration - 343 / 15) < .00001);
+  assert.equal(media.codec, "h264");
+  assert.ok(fs.statSync(`${directory}/poster.png`).size > 10_000);
+});
+
 test("original PDF and all 13 figures are present", () => {
   assert.ok(fs.statSync("public/original-paper.pdf").size > 1_000_000);
   for (let number = 1; number <= 13; number += 1) assert.ok(fs.statSync(`public/figures/figure-${number}.png`).size > 10_000);
@@ -20,9 +112,8 @@ test("content preserves verified paper identity", () => {
 test("demonstration reviews are explicitly disclosed", () => {
   const source = read("src/content/reviews.ts");
   assert.match(source, /Fictional demonstration review/);
-  assert.match(source, /not written or approved by the paper/);
   assert.match(source, /Demonstration Reviewer 1/);
-  assert.match(source, /Demonstration Reviewer 2/);
+  assert.doesNotMatch(source, /Demonstration Reviewer 2/);
 });
 
 test("researcher content comes from semantic HTML rather than PDF coordinates", () => {

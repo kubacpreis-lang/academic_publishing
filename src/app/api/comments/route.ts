@@ -26,16 +26,20 @@ export async function GET(req: NextRequest) {
   }
   if (req.nextUrl.searchParams.get("all") === "true") {
     const rows = db.prepare(`
-      SELECT id, parent_id AS parentId, author, body, created_at AS createdAt, context_id AS contextId
+      SELECT id, parent_id AS parentId, author, body, created_at AS createdAt, context_id AS contextId,
+        COALESCE(comment_demo_profiles.demo_verified, 0) AS demoVerified
       FROM comments
+      LEFT JOIN comment_demo_profiles ON comment_demo_profiles.comment_id = comments.id
       WHERE article_id = ? AND reading_mode = ? AND context_type = ?
       ORDER BY datetime(created_at), id
     `).all(articleId, readingMode, contextType);
     return NextResponse.json(rows, { headers: { "Cache-Control": "no-store, max-age=0" } });
   }
   const rows = db.prepare(`
-    SELECT id, parent_id AS parentId, author, body, created_at AS createdAt
+    SELECT id, parent_id AS parentId, author, body, created_at AS createdAt,
+      COALESCE(comment_demo_profiles.demo_verified, 0) AS demoVerified
     FROM comments
+    LEFT JOIN comment_demo_profiles ON comment_demo_profiles.comment_id = comments.id
     WHERE article_id = ? AND reading_mode = ? AND context_type = ? AND context_id = ?
     ORDER BY datetime(created_at), id
   `).all(articleId, readingMode, contextType, contextId);

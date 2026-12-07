@@ -11,6 +11,7 @@ import { PublicEdition } from "./ReaderEditions";
 import { ResearcherArticle, type ParagraphSelection } from "./ResearcherArticle";
 import { ResearcherDiscussion } from "./ResearcherDiscussion";
 import { ResearchInspector, type InspectorSelection } from "./ResearchInspector";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 
 const articleId = "joining-inconel-718-grcop42";
 const researcherToc = [
@@ -21,7 +22,7 @@ const researcherToc = [
 ] as const;
 const toc = {
   public: [
-    ["overview", "60-second overview"],
+    ["overview", "Brief study video overview"],
     ["question-problem", "1. The problem"],
     ["question-relevance", "2. Why it matters"],
     ["question-methods", "3. What researchers did"],
@@ -131,15 +132,15 @@ export function ArticleExperience({ initialMode = "public" }: { initialMode?: Mo
       {mode === "researcher" && <button className="button mobile-comments-button" onClick={() => { setCommentsOpen(true); setInspectorSelection(null); setLeftRailOpen(false); }}><MessageSquareText size={16} /> View all comments</button>}
     </div>
     <div className={`article-layout mode-${mode}`}>
-      {mode === "researcher" ? <div className={`research-left-rail${leftRailOpen ? " is-open" : ""}`} aria-label="Research reading tools">
-        <div className="research-rail-tabs" role="tablist" aria-label="Research reading tools">
-          <button id="research-tab-contents" type="button" role="tab" aria-selected={leftTab === "contents"} aria-controls="research-panel-contents" tabIndex={leftTab === "contents" ? 0 : -1} onClick={() => setLeftTab("contents")} onKeyDown={(event) => { if (event.key === "ArrowRight" || event.key === "ArrowLeft") { event.preventDefault(); setLeftTab("inspector"); document.getElementById("research-tab-inspector")?.focus(); } }}>Table of contents</button>
-          <button id="research-tab-inspector" type="button" role="tab" aria-selected={leftTab === "inspector"} aria-controls="research-panel-inspector" tabIndex={leftTab === "inspector" ? 0 : -1} onClick={() => setLeftTab("inspector")} onKeyDown={(event) => { if (event.key === "ArrowRight" || event.key === "ArrowLeft") { event.preventDefault(); setLeftTab("contents"); document.getElementById("research-tab-contents")?.focus(); } }}>Reading inspector</button>
+      {mode === "researcher" ? <Tabs value={leftTab} onValueChange={(value) => { if (value === "contents" || value === "inspector") setLeftTab(value); }} className={`research-left-rail${leftRailOpen ? " is-open" : ""}`} aria-label="Research reading tools">
+        <TabsList className="research-rail-tabs" aria-label="Research reading tools">
+          <TabsTrigger id="research-tab-contents" value="contents" aria-controls="research-panel-contents">Table of contents</TabsTrigger>
+          <TabsTrigger id="research-tab-inspector" value="inspector" aria-controls="research-panel-inspector">Reading inspector</TabsTrigger>
           <button className="research-rail-close" type="button" aria-label="Close reading tools" onClick={() => setLeftRailOpen(false)}>Close</button>
-        </div>
-        <div id="research-panel-contents" className="research-rail-panel" role="tabpanel" aria-labelledby="research-tab-contents" hidden={leftTab !== "contents"}><ArticleToc mode={mode} /></div>
-        <div id="research-panel-inspector" className="research-rail-panel" role="tabpanel" aria-labelledby="research-tab-inspector" hidden={leftTab !== "inspector"}><ResearchInspector selection={inspectorSelection} onClose={() => { setInspectorSelection(null); setLeftTab("contents"); setLeftRailOpen(false); }} /></div>
-      </div> : <ArticleToc mode={mode} />}
+        </TabsList>
+        <TabsContent keepMounted value="contents" id="research-panel-contents" className="research-rail-panel" aria-labelledby="research-tab-contents"><ArticleToc mode={mode} /></TabsContent>
+        <TabsContent keepMounted value="inspector" id="research-panel-inspector" className="research-rail-panel" aria-labelledby="research-tab-inspector"><ResearchInspector selection={inspectorSelection} onClose={() => { setInspectorSelection(null); setLeftTab("contents"); setLeftRailOpen(false); }} /></TabsContent>
+      </Tabs> : <ArticleToc mode={mode} />}
       <article className="article-body" aria-live="polite">
         {mode === "public" && <PublicEdition />}
         {mode === "researcher" && <ResearcherArticle selectedParagraphId={selection?.id ?? null} inspectorSelection={inspectorSelection} commentCounts={commentCounts} onSelectParagraph={selectParagraph} onSelectInspector={selectInspector} beforeReferences={<><PeerReviews /><Transparency /></>} />}
