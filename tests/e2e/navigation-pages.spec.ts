@@ -106,7 +106,13 @@ test("About contains the supplied biography, local proportional portrait, launch
   const bounds = (await image.boundingBox())!;
   expect(bounds.width).toBeLessThanOrEqual(240);
   expect(Math.abs((bounds.width - 2) / (bounds.height - 2) - 800 / 1067)).toBeLessThan(.005);
-  await expect(main.locator(".founder-profile figcaption")).toHaveText("Founder: Jakub (Kuba) Preis");
+  const caption = main.locator(".founder-profile figcaption");
+  await expect(caption.locator(":scope > span")).toHaveText("Founder: Jakub (Kuba) Preis");
+  const website = caption.getByRole("link", { name: /jakubpreis\.com/ });
+  await expect(website).toHaveAttribute("href", "https://jakubpreis.com");
+  await expect(website).toHaveAttribute("target", "_blank");
+  await expect(website).toHaveAttribute("rel", "noopener noreferrer");
+  expect((await website.boundingBox())!.y).toBeGreaterThanOrEqual((await caption.locator(":scope > span").boundingBox())!.y + (await caption.locator(":scope > span").boundingBox())!.height);
   await expect(main.locator("time")).toHaveAttribute("datetime", "2026-12");
   await expect(main.getByRole("listitem")).toHaveText("December 2026 — NPI is officially launched!");
   const email = main.getByRole("link", { name: "info_npi@gmail.com", exact: true });

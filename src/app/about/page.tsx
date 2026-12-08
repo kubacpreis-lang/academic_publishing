@@ -21,7 +21,7 @@ export default function AboutPage() {
           <h2 id="team-title">Team</h2>
           <figure className="founder-profile">
             <img src="/team/jakub-preis.jpg" width={800} height={1067} alt="Jakub (Kuba) Preis, founder of the New Publishing Initiative" loading="lazy" decoding="async" />
-            <figcaption>Founder: Jakub (Kuba) Preis</figcaption>
+            <figcaption><span>Founder: Jakub (Kuba) Preis</span><a className="about-contact-link block text-base font-normal" href="https://jakubpreis.com" target="_blank" rel="noopener noreferrer" aria-label="jakubpreis.com — personal website (opens in a new tab)">jakubpreis.com</a></figcaption>
           </figure>
           <p>Kuba Preis is an assistant professor of mechanical engineering at California Polytechnic State University, San Luis Obispo. His primary research focuses on artificial intelligence benchmarking for computer numerically controlled (CNC) manufacturing tasks. He is also passionate about scientific communication. He founded NPI in 2026 to make scientific publications accessible to a wider audience.</p>
         </section>
