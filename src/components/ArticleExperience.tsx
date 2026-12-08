@@ -37,7 +37,7 @@ const closingToc = {
 };
 
 function PdfLink() {
-  return <a className="button pdf-link" href="/original-paper.pdf" target="_blank" rel="noreferrer"><FileText size={16} /> Original PDF <ExternalLink size={12} /></a>;
+  return <a className="button pdf-link" href={paper.pdfUrl} target="_blank" rel="noopener noreferrer" aria-label="Original PDF on ScienceDirect (opens in a new tab)"><FileText size={16} /> Original PDF <ExternalLink size={12} /></a>;
 }
 
 function ArticleToc({ mode }: { mode: Mode }) {

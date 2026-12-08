@@ -17,7 +17,7 @@ test("interactive feature has five sourced examples with responsive comparisons 
   await expect(page.getByText("Annotated video example coming soon.", { exact: true })).toHaveCount(0);
   await expect(page.locator('[data-example="video"] .shear-band-stage > img')).toBeVisible();
   await expect(page.locator(".figure-feature-sections video")).toHaveCount(0);
-  await expect(page.locator('a[href*="original-paper.pdf"]')).toHaveCount(0);
+  await expect(page.locator('a[href*="/pdfft"]')).toHaveCount(0);
   await expect(page.getByRole("navigation").getByRole("button", { name: "Key features", exact: true })).toHaveAttribute("data-active", "true");
   const comparison = page.locator('[data-example="multipart"] .figure-comparison');
   const boxes = await comparison.locator(":scope > .figure-example").evaluateAll((elements) => elements.map((element) => { const r = element.getBoundingClientRect(); return { x: r.x, y: r.y }; }));

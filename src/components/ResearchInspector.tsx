@@ -5,7 +5,7 @@ import { Download, ExternalLink, FileSearch, LocateFixed, Maximize2, Minus, Plus
 import { citationByNumber } from "@/content/citations";
 import { getInteractiveFigure, isInteractiveFigure, normalizeFigurePanel, type FigurePanelId, type FigureViewMode } from "@/content/figure-panels";
 import { defaultFigure3Overlays, type Figure3OverlayState } from "@/content/figure3";
-import { figureImageSource, figures } from "@/content/paper";
+import { figureImageSource, figures, paper } from "@/content/paper";
 import { FigureModeControl, FigurePanelNavigation } from "./FigurePanelControls";
 import { InteractiveFigure3 } from "./InteractiveFigure3";
 import { InteractiveFigure4 } from "./InteractiveFigure4";
@@ -149,7 +149,7 @@ function FigureInspectorContent({ selection }: { selection: Extract<InspectorSel
       </div>
       <div className="inspector-source-links">
         <a href={figureImageSource(selection.number)} target="_blank" rel="noreferrer"><Download /> Original resolution</a>
-        <a href={`/original-paper.pdf#page=${figure[1]}`} target="_blank" rel="noreferrer"><ExternalLink /> Source page {figure[1]}</a>
+        <a href={paper.pdfUrl} target="_blank" rel="noopener noreferrer" aria-label={`Source page ${figure[1]} in publisher PDF (opens in a new tab)`}><ExternalLink /> Source page {figure[1]}</a>
       </div>
     </div>
   </div>;

@@ -114,8 +114,8 @@ width. Editable copy is in `src/content/features.ts`.
 - `src/content/paper.ts` contains editable metadata, summaries, reading-level content, captions, and transparency data.
 - `src/content/article-source.json` contains the clean article hierarchy extracted from the saved publisher HTML.
 - `scripts/extract_html_article.py` regenerates that content from a locally saved ScienceDirect page. Install its dependency with `python -m pip install -r requirements.txt`.
-- `public/original-paper.pdf` is an unmodified copy of the supplied publisher PDF.
-- `public/figures` contains the 13 raster figures embedded in that PDF.
+- Original PDF links use the publisher-hosted URL in `paper.pdfUrl`; the website does not bundle the paper PDF.
+- `public/figures` contains the 13 raster figures extracted from the supplied paper.
 - The publisher HTML and original PDF remain authoritative for complex tables, equations, and typographic details.
 
 ### Interactive Figure 3 data

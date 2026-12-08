@@ -749,8 +749,9 @@ footer { padding: 32px max(24px, calc((100vw - 1160px) / 2)); border-top: 1px so
 .figure5-tooltip span { margin-top: 3px; }
 .figure5-tooltip small { margin-top: 3px; color: var(--muted-foreground); font-size: 10px; }
 .figure5-tooltip strong { margin-top: 5px; color: var(--green-dark); font-size: 11px; font-weight: 800; }
-.figure5-cross-reference { margin: 5px 0 0; padding: 0; display: block; border: 0; border-bottom: 1px solid currentColor; color: var(--green-dark); background: transparent; font: 800 11px/1.35 var(--sans); cursor: pointer; }
-.figure5-cross-reference:hover, .figure5-cross-reference:focus-visible { color: var(--green); outline: 2px solid var(--green); outline-offset: 2px; }
+.figure5-cross-reference { margin: 5px 0 0; padding: 0; display: block; appearance: none; border: 0; border-radius: 0; box-shadow: none; height: auto; min-height: 0; color: var(--green-dark); background: transparent; font: 800 11px/1.35 var(--sans); text-align: left; white-space: normal; cursor: pointer; }
+.figure5-cross-reference:hover { color: var(--green); }
+.figure5-cross-reference:focus-visible { color: var(--green); outline: 2px solid var(--green); outline-offset: 2px; }
 .figure5-key { min-width: 0; padding-top: 23px; display: flex; flex-direction: column; font-variant-numeric: tabular-nums; }
 .figure5-key strong { display: block; margin-bottom: 7px; font: 700 11px/1.2 var(--sans); }
 .figure5-key strong span { display: block; }

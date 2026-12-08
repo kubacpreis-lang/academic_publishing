@@ -76,7 +76,7 @@ test("existing question and author reply still follow their paragraph into and o
   await expect(group).toHaveCount(0);
 });
 
-test("figure panels, overlays, composition links, citations and the original PDF survive static export", async ({ page }) => {
+test("figure panels, overlays, composition links, citations and publisher PDF access survive static export", async ({ page }) => {
   await page.goto(article);
   await page.getByRole("button", { name: "Figure 2(a)", exact: true }).click();
   const figure2 = page.getByRole("dialog", { name: "Figure 2 viewer", exact: true });
@@ -90,7 +90,11 @@ test("figure panels, overlays, composition links, citations and the original PDF
   await expect(page.getByRole("complementary", { name: "Research figure and citation inspector" }).locator(".citation-inspector-content")).toBeVisible();
   const close = page.getByRole("button", { name: "Close reading tools", exact: true });
   if (await close.isVisible()) await close.click();
-  await expect(page.getByRole("link", { name: /Original PDF/ })).toHaveAttribute("href", "/original-paper.pdf");
+  const pdf = page.getByRole("link", { name: /Original PDF/ });
+  await expect(pdf).toHaveAttribute("href", "https://www.sciencedirect.com/science/article/pii/S0264127525001534/pdfft?md5=0ec6a98dc4edde7b699db0a2511e24e0&pid=1-s2.0-S0264127525001534-main.pdf");
+  await expect(pdf).toHaveAttribute("target", "_blank");
+  await expect(pdf).toHaveAttribute("rel", "noopener noreferrer");
+  await expect(pdf).toHaveAccessibleName(/opens in a new tab/);
   await page.locator("#figure-3").getByRole("button", { name: "Experimental results", exact: true }).click();
   await expect(page.locator("#figure-3 .experimental-marker")).toHaveCount(0);
 });

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Download, ExternalLink, Fullscreen, Maximize2, Minus, Plus, RotateCcw, X } from "lucide-react";
 import { getInteractiveFigure, isInteractiveFigure, normalizeFigurePanel, type FigurePanelId, type FigureViewMode } from "@/content/figure-panels";
 import { defaultFigure3Overlays, type Figure3OverlayState } from "@/content/figure3";
-import { figureImageSource } from "@/content/paper";
+import { figureImageSource, paper } from "@/content/paper";
 import { FigureModeControl, FigurePanelNavigation } from "./FigurePanelControls";
 import { InteractiveFigure3 } from "./InteractiveFigure3";
 import { InteractiveFigure4 } from "./InteractiveFigure4";
@@ -174,7 +174,7 @@ export function FigureViewer({ number, page, caption, showPdfSource = false, pan
 
   return <figure className={`science-figure${layoutClass}`} id={`${examples ? `${examples.scope}-` : ""}figure-${number}`} data-interactive-figure={interactiveAvailable ? number : undefined}>
     {examples ? <div className="figure-example-frame">{embeddedFrame}</div> : embeddedFrame}
-    <figcaption>{!examples && <b>{displayLabel}</b>} {displayCaption}{!examples && <span className="figure-links"><a href={figureImageSource(number)} target="_blank">Original resolution <Download size={13} /></a>{showPdfSource && <a href={`/original-paper.pdf#page=${page}`} target="_blank">Source page {page} <ExternalLink size={13} /></a>}</span>}</figcaption>
+    <figcaption>{!examples && <b>{displayLabel}</b>} {displayCaption}{!examples && <span className="figure-links"><a href={figureImageSource(number)} target="_blank">Original resolution <Download size={13} /></a>{showPdfSource && <a href={paper.pdfUrl} target="_blank" rel="noopener noreferrer" aria-label={`Source page ${page} in publisher PDF (opens in a new tab)`}>Source page {page} <ExternalLink size={13} /></a>}</span>}</figcaption>
     {open && <Dialog open={open} onOpenChange={setOpen}><DialogContent ref={modal} showCloseButton={false} initialFocus={closeButton} finalFocus={() => externalOpener.current ?? opener.current} className="lightbox !top-0 !left-0 !max-w-none !translate-x-0 !translate-y-0 !gap-0 !rounded-none !p-0" aria-label={`Figure ${number} viewer`}>
       <DialogTitle className="sr-only">Figure {number} viewer</DialogTitle>
       <DialogDescription className="sr-only">{examples ? "Inspect this interactive figure, zoom, or return to the examples." : "Inspect this figure, switch its display mode, zoom, or return to the article."}</DialogDescription>
@@ -187,7 +187,7 @@ export function FigureViewer({ number, page, caption, showPdfSource = false, pan
           <button onClick={reset} aria-label="Reset view"><RotateCcw /></button>
           <button onClick={() => modal.current?.requestFullscreen()} aria-label="Enter fullscreen"><Fullscreen /></button>
           {!examples && <a href={src} target="_blank" aria-label="Open displayed image at original resolution"><Download /></a>}
-          {showPdfSource && !examples && <a href={`/original-paper.pdf#page=${page}`} target="_blank" aria-label="Open source page"><ExternalLink /></a>}
+          {showPdfSource && !examples && <a href={paper.pdfUrl} target="_blank" rel="noopener noreferrer" aria-label={`Open publisher PDF (source page ${page}; opens in a new tab)`}><ExternalLink /></a>}
           <button ref={closeButton} onClick={() => setOpen(false)} aria-label="Close"><X /></button>
         </div>
       </div>

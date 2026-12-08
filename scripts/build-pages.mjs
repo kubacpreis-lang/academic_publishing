@@ -9,6 +9,7 @@ for (const page of ["index.html", "about/index.html", "papers/index.html", "arti
 }
 const files = (directory) => readdirSync(directory, { withFileTypes: true }).flatMap((entry) => entry.isDirectory() ? files(join(directory, entry.name)) : [join(directory, entry.name)]);
 const published = files("out");
+if (existsSync(join("out", "original-paper.pdf"))) throw new Error("The publisher PDF must remain externally hosted, not included in the export.");
 if (published.some((file) => /\.(?:db|sqlite)(?:-wal|-shm)?$/i.test(file))) throw new Error("A private database must not be published.");
 const bytes = published.reduce((sum, file) => sum + statSync(file).size, 0);
 if (bytes > 1_000_000_000) throw new Error("Export exceeds the GitHub Pages site size limit.");

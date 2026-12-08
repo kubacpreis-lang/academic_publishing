@@ -114,8 +114,10 @@ test("shear-band media preserves supplied originals and the complete video timin
   assert.ok(fs.statSync(`${directory}/poster.png`).size > 10_000);
 });
 
-test("original PDF and all 13 figures are present", () => {
-  assert.ok(fs.statSync("public/original-paper.pdf").size > 1_000_000);
+test("the paper PDF stays on the publisher site while all 13 figures remain available", async () => {
+  const { paper } = await import("../src/content/paper.ts");
+  assert.equal(paper.pdfUrl, "https://www.sciencedirect.com/science/article/pii/S0264127525001534/pdfft?md5=0ec6a98dc4edde7b699db0a2511e24e0&pid=1-s2.0-S0264127525001534-main.pdf");
+  assert.equal(fs.existsSync("public/original-paper.pdf"), false);
   for (let number = 1; number <= 13; number += 1) assert.ok(fs.statSync(`public/figures/figure-${number}.png`).size > 10_000);
 });
 

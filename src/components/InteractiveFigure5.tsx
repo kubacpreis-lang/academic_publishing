@@ -255,7 +255,7 @@ function MicrohardnessPlot({ dataset, gradient, variant }: { dataset: Dataset; g
         })}
       </svg>
       {tip && (() => {
-        const tooltip = <div ref={bubble} className={`figure5-tooltip${tip.actionPanel ? " actionable" : ""}`} role="status" style={{ left: tipPosition.left, top: tipPosition.top }}><b>{tip.title}</b><span>{tip.detail}</span>{tip.emphasis && (tip.actionPanel ? <Button type="button" className="figure5-cross-reference" onPointerDown={(event) => event.stopPropagation()} onClick={() => openFigure6Panel(tip.actionPanel!)}>{tip.emphasis}</Button> : <strong>{tip.emphasis}</strong>)}{tip.note && <small>{tip.note}</small>}</div>;
+        const tooltip = <div ref={bubble} className={`figure5-tooltip${tip.actionPanel ? " actionable" : ""}`} role="status" style={{ left: tipPosition.left, top: tipPosition.top }}><b>{tip.title}</b><span>{tip.detail}</span>{tip.emphasis && (tip.actionPanel ? <button type="button" className="figure5-cross-reference" onPointerDown={(event) => event.stopPropagation()} onClick={() => openFigure6Panel(tip.actionPanel!)}>{tip.emphasis}</button> : <strong>{tip.emphasis}</strong>)}{tip.note && <small>{tip.note}</small>}</div>;
         const stage = variant === "inspector" ? shell.current?.closest(".inspector-figure-stage") : null;
         return stage ? createPortal(tooltip, stage) : tooltip;
       })()}

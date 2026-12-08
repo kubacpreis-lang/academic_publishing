@@ -10,6 +10,7 @@ export const paper = {
     "Advanced Technology and Manufacturing Institute (ATAMI), Corvallis, OR, United States",
   ],
   doi: "10.1016/j.matdes.2025.113733",
+  pdfUrl: "https://www.sciencedirect.com/science/article/pii/S0264127525001534/pdfft?md5=0ec6a98dc4edde7b699db0a2511e24e0&pid=1-s2.0-S0264127525001534-main.pdf",
   published: "17 February 2025",
   received: "29 December 2024",
   accepted: "15 February 2025",
