@@ -115,8 +115,8 @@ test("About contains the supplied biography, local proportional portrait, launch
   expect((await website.boundingBox())!.y).toBeGreaterThanOrEqual((await caption.locator(":scope > span").boundingBox())!.y + (await caption.locator(":scope > span").boundingBox())!.height);
   await expect(main.locator("time")).toHaveAttribute("datetime", "2026-12");
   await expect(main.getByRole("listitem")).toHaveText("December 2026 — NPI is officially launched!");
-  const email = main.getByRole("link", { name: "info_npi@gmail.com", exact: true });
-  await expect(email).toHaveAttribute("href", "mailto:info_npi@gmail.com");
+  const email = main.getByRole("link", { name: "newpublishinginitiative@gmail.com", exact: true });
+  await expect(email).toHaveAttribute("href", "mailto:newpublishinginitiative@gmail.com");
   await expect(email).toHaveCSS("color", "rgb(29, 78, 216)");
   await expect(email).toHaveCSS("text-decoration-line", "underline");
   await page.reload();

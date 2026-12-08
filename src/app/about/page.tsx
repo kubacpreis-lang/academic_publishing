@@ -31,7 +31,7 @@ export default function AboutPage() {
         </section>
         <section aria-labelledby="contact-title">
           <h2 id="contact-title">Contact us</h2>
-          <p>We are always looking for collaborators and new ideas. If you have a comment or question, or would like to join our team, please email <a className="about-contact-link" href="mailto:info_npi@gmail.com">info_npi@gmail.com</a>.</p>
+          <p>We are always looking for collaborators and new ideas. If you have a comment or question, or would like to join our team, please email <a className="about-contact-link" href="mailto:newpublishinginitiative@gmail.com">newpublishinginitiative@gmail.com</a>.</p>
         </section>
       </div>
     </main>
