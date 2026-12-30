@@ -42,10 +42,6 @@ newpublishinginitiative@gmail.com
 
 # Home page
 
-## Announcement
-<!-- The short line in a rounded box above the title. Links work here. -->
-Launched December 2026 · [Read the featured paper](/article/joining-inconel-718-grcop42)
-
 ## Title
 <!-- To split the title over two lines, put the second part on its own line. -->
 Reimagining scientific communication
