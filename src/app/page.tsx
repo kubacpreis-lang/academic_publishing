@@ -1,52 +1,104 @@
 import Link from "next/link";
-import { ArrowRight, BookOpen, MessagesSquare, ScanSearch } from "lucide-react";
+import { ArrowRight, CalendarDays, FlaskConical, Images, Link2, Rocket, Smartphone } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
 import { FigureViewer } from "@/components/FigureViewer";
 import { figures, paper } from "@/content/paper";
-import { features, siteText } from "@/content/features";
-import { RichText } from "@/components/RichText";
-import { Card } from "@/components/ui/card";
-import { buttonVariants } from "@/components/ui/button";
+import { features, featuredPaperHref, siteText } from "@/content/features";
+import { Inline, RichText } from "@/components/RichText";
+import { featureIcons } from "@/components/feature-icons";
+import { Marker, MarkerContent, MarkerIcon } from "@/components/ui/marker";
 
 const featuredFigure = figures.find(([number]) => number === 3)!;
 
-const featureIcons = [BookOpen, ScanSearch, MessagesSquare];
+function HeroPreview() {
+  return <Link href={featuredPaperHref} className="hero-preview" aria-label={`Open the featured paper: ${paper.title}`}>
+    <div className="hero-preview-card">
+      <div className="hero-preview-tabs" aria-hidden="true"><span>Public</span><span>Researcher</span></div>
+      <h3>{paper.title}</h3>
+      <p className="authors-line">{paper.authors.join(" · ")}</p>
+      <div className="hero-preview-lines" aria-hidden="true"><i /><i /><i /></div>
+      <img src="/figures/figure-3.png" alt="" loading="eager" />
+      <span className="figure-chip"><Images size={13} aria-hidden="true" /> {figures.length} figures</span>
+    </div>
+    <div className="hero-preview-phone">
+      <img src="/media/npi-study-summary-poster.png" alt="" />
+      <Marker><MarkerIcon><Smartphone /></MarkerIcon><MarkerContent>Public edition video</MarkerContent></Marker>
+    </div>
+  </Link>;
+}
+
+function FeatureVisual({ slug }: { slug: string }) {
+  if (slug === "adaptive-articles") return <div className="bento-visual visual-editions" aria-hidden="true">
+    <img src="/media/npi-study-summary-poster.png" alt="" />
+    <img src="/figures/figure-2.png" alt="" />
+  </div>;
+  if (slug === "interactive-figures") return <div className="bento-visual visual-figure" aria-hidden="true"><img src="/figures/figure-4.png" alt="" /></div>;
+  return <div className="bento-visual visual-review" aria-hidden="true">
+    <div><Marker><MarkerIcon><FlaskConical /></MarkerIcon><MarkerContent>Reviewer 1 · Methods</MarkerContent></Marker><span className="line" /><span className="line short" /></div>
+    <div><Marker><MarkerIcon><ArrowRight /></MarkerIcon><MarkerContent>Author response</MarkerContent></Marker><span className="line" /><span className="line short" /></div>
+  </div>;
+}
 
 export default function Home() {
   const text = siteText.homePage;
-  return <main>
+  return <>
     <SiteHeader />
-    <section className="hero">
-      <div className="hero-kicker">{text.smallLabelAboveTitle}</div>
-      <h1>{text.title.split("\n").map((line, index) => <span key={index}>{index > 0 && <br />}{line}</span>)}</h1>
-      <RichText text={text.introduction} />
-      <Link className={buttonVariants({ className: "hero-action mt-2", size: "lg" })} href={`/article/${paper.slug}`}>{text.mainButton} <ArrowRight size={17} /></Link>
-    </section>
+    <main>
+      <section className="home-hero">
+        <div className="home-hero-copy">
+          <Marker className="pill-marker"><MarkerIcon><Rocket /></MarkerIcon><MarkerContent><Inline text={text.announcement} /></MarkerContent></Marker>
+          <h1>{text.title.split("\n").map((line, index) => <span key={index}>{index > 0 && <br />}{line}</span>)}</h1>
+          <RichText text={text.introduction} />
+          <div className="home-hero-actions">
+            <Link className="button primary lg" href={featuredPaperHref}>{text.mainButton} <ArrowRight size={16} aria-hidden="true" /></Link>
+            <Link className="button outline lg" href="#key-features-title">{text.secondButton}</Link>
+          </div>
+        </div>
+        <HeroPreview />
+      </section>
 
-    <section className="key-features" aria-labelledby="key-features-title">
-      <div className="features-heading"><h2 id="key-features-title">{text.keyFeaturesHeading}</h2></div>
-      <div className="features-grid">{features.map(({ slug, title, description }, index) => {
-        const Icon = featureIcons[index];
-        return <article key={slug}><Card className="feature-card-shell h-full gap-0 py-0 shadow-none ring-0"><Link className="feature-card" href={`/features/${slug}`} aria-labelledby={`feature-${slug}`}>
-          <div className="feature-card-top"><span>0{index + 1}</span><Icon aria-hidden="true" /></div>
-          <h3 id={`feature-${slug}`}>{title}</h3>
-          <p>{description}</p>
-          <span className="feature-card-action">{text.featureCardLink} <ArrowRight size={15} aria-hidden="true" /></span>
-        </Link></Card></article>;
-      })}</div>
-    </section>
+      <section className="home-section" aria-labelledby="key-features-title">
+        <div className="home-section-head">
+          <h2 className="section-title" id="key-features-title">{text.keyFeaturesHeading}</h2>
+          <p className="section-lead">{text.keyFeaturesIntroduction}</p>
+        </div>
+        <div className="bento">{features.map(({ slug, title, description }, index) => {
+          const Icon = featureIcons[slug];
+          return <Link key={slug} href={`/features/${slug}`} className={`bento-card${index !== 1 ? " wide" : ""}`} aria-labelledby={`feature-${slug}`}>
+            <div style={{ display: "flex", flexDirection: "column", minWidth: 0 }}>
+              <span className="bento-icon" aria-hidden="true"><Icon size={18} /></span>
+              <h3 id={`feature-${slug}`}>{title}</h3>
+              <p>{description}</p>
+              <span className="text-link">{text.featureCardLink} <ArrowRight size={15} aria-hidden="true" /></span>
+            </div>
+            <FeatureVisual slug={slug} />
+          </Link>;
+        })}</div>
+      </section>
 
-    <section className="featured">
-      <div className="featured-label">{text.featuredPaperLabel}</div>
-      <div className="featured-grid"><div>
-        <div className="journal-lockup"><span>M&D</span><div><strong>{paper.journal}</strong><small>Original publication · independent presentation</small></div></div>
-        <h2>{paper.title}</h2>
-        <p className="authors">{paper.authors.join(" · ")}</p>
-        <p className="abstract-preview">{paper.abstract.slice(0, 330)}…</p>
-        <div className="featured-meta"><span>Published {paper.published}</span><span>DOI {paper.doi}</span><span>13 figures</span></div>
-        <Link className="text-link" href={`/article/${paper.slug}`}>{text.featuredPaperLink} <ArrowRight size={16} /></Link>
-      </div><div className="featured-interactive-figure"><div className="featured-figure-intro"><span>Interactive evidence</span><p>{text.featuredFigureNote}</p></div><FigureViewer number={3} page={featuredFigure[1]} caption={featuredFigure[2]} /></div></div>
-    </section>
-    <footer>{siteText.wholeSite.footer}</footer>
-  </main>;
+      <section className="home-section" aria-labelledby="featured-paper-title">
+        <div className="home-section-head"><h2 className="section-title" id="featured-paper-title">{text.featuredPaperHeading}</h2></div>
+        <div className="paper-feature">
+          <div>
+            <div className="journal-line"><strong>{paper.journal}</strong> · {text.featuredPaperLabel}</div>
+            <h3><Link href={featuredPaperHref}>{paper.title}</Link></h3>
+            <p className="authors">{paper.authors.join(" · ")}</p>
+            <p className="abstract-preview">{paper.abstract.slice(0, 300).trimEnd()}…</p>
+            <div className="detail-markers">
+              <Marker variant="border"><MarkerIcon><CalendarDays /></MarkerIcon><MarkerContent><b>Published</b>{paper.published}</MarkerContent></Marker>
+              <Marker variant="border"><MarkerIcon><Link2 /></MarkerIcon><MarkerContent><b>DOI</b><a href={`https://doi.org/${paper.doi}`} target="_blank" rel="noopener noreferrer">{paper.doi}</a></MarkerContent></Marker>
+              <Marker variant="border"><MarkerIcon><Images /></MarkerIcon><MarkerContent><b>Figures</b>{figures.length}</MarkerContent></Marker>
+            </div>
+            <Link className="button primary" href={featuredPaperHref}>{text.featuredPaperLink} <ArrowRight size={16} aria-hidden="true" /></Link>
+          </div>
+          <div className="featured-interactive-figure">
+            <Marker className="featured-figure-intro"><MarkerIcon><Images /></MarkerIcon><MarkerContent>{text.featuredFigureNote}</MarkerContent></Marker>
+            <FigureViewer number={3} page={featuredFigure[1]} caption={featuredFigure[2]} />
+          </div>
+        </div>
+      </section>
+    </main>
+    <SiteFooter />
+  </>;
 }

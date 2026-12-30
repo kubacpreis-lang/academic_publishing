@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import "@fontsource-variable/inter";
+import "@fontsource-variable/source-serif-4";
 import "katex/dist/katex.min.css";
 import "./globals.css";
+import "./site.css";
 
 export const metadata: Metadata = {
   title: "NPI — Reimagining scientific communication",

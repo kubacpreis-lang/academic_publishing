@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { FigureViewerReference } from "./FigureViewer";
+import { Marker, MarkerContent, MarkerIcon } from "./ui/marker";
 import type { FigurePanelId } from "@/content/figure-panels";
 
 // Renders the small markdown subset used in content/site-text.md:
@@ -38,9 +39,15 @@ export function listItems(text: string) {
 }
 
 /** Paragraphs and lists, as separate elements. */
-export function RichText({ text, linkClassName }: { text: string; linkClassName?: string }) {
+export function RichText({ text, linkClassName, markerLists = false }: { text: string; linkClassName?: string; markerLists?: boolean }) {
   return <>{blocks(text).map((block, index) => {
     const lines = block.split("\n");
+    // Lists shown as bordered marker rows, numbered for "1." lists.
+    if (markerLists && (lines.every((line) => bullet.test(line)) || lines.every((line) => numbered.test(line)))) {
+      const ordered = numbered.test(lines[0]);
+      const Tag = ordered ? "ol" : "ul";
+      return <Tag key={index} className="marker-list">{lines.map((line, item) => <li key={item}><Marker variant="border"><MarkerIcon>{ordered ? item + 1 : "•"}</MarkerIcon><MarkerContent><Inline text={line.replace(ordered ? numbered : bullet, "")} linkClassName={linkClassName} /></MarkerContent></Marker></li>)}</Tag>;
+    }
     if (lines.every((line) => bullet.test(line))) return <ul key={index}>{lines.map((line, item) => <li key={item}><Inline text={line.replace(bullet, "")} linkClassName={linkClassName} /></li>)}</ul>;
     if (lines.every((line) => numbered.test(line))) return <ol key={index}>{lines.map((line, item) => <li key={item}><Inline text={line.replace(numbered, "")} linkClassName={linkClassName} /></li>)}</ol>;
     return <p key={index}><Inline text={lines.map((line) => line.trim()).join(" ")} linkClassName={linkClassName} /></p>;

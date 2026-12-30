@@ -1,14 +1,20 @@
 {
   "wholeSite": {
-    "footer": "New Publishing Initiative · Independent scientific communication prototype"
+    "headerButton": "Read the paper",
+    "footerDescription": "Harnessing digital publishing to make new research findings easier and faster to understand.",
+    "footer": "New Publishing Initiative · Independent scientific communication prototype",
+    "contactEmail": "newpublishinginitiative@gmail.com"
   },
   "homePage": {
-    "smallLabelAboveTitle": "New Publishing Initiative",
+    "announcement": "Launched December 2026 · [Read the featured paper](/article/joining-inconel-718-grcop42)",
     "title": "Reimagining scientific communication",
     "introduction": "The current publish-or-perish culture of academic evaluation has incentivized researchers to maximize paper and citation count rather than research results.\n\nResearchers should be evaluated by their research content rather than metrics. At the New Publishing Initiative (NPI), we believe one method of refocusing researcher evaluation toward research content is to harness the capabilities of digital publishing to make new findings easier and faster to understand.",
     "mainButton": "Explore the featured paper",
+    "secondButton": "How it works",
     "keyFeaturesHeading": "Key features",
+    "keyFeaturesIntroduction": "One study, read three new ways.",
     "featureCardLink": "Explore this feature",
+    "featuredPaperHeading": "Featured paper",
     "featuredPaperLabel": "Featured publication · Materials science",
     "featuredPaperLink": "Explore the article",
     "featuredFigureNote": "Explore the thermodynamic map, switch its layers, or open the full viewer."
@@ -28,6 +34,7 @@
     "updatesHeading": "Updates",
     "updates": "- December 2026 — NPI is officially launched!",
     "contactHeading": "Contact us",
+    "contactButton": "Email us",
     "contactText": "We are always looking for collaborators and new ideas. If you have a comment or question, or would like to join our team, please email [newpublishinginitiative@gmail.com](mailto:newpublishinginitiative@gmail.com)."
   },
   "featurePagesShared": {

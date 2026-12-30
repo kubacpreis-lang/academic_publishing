@@ -27,14 +27,24 @@
 
 # Whole site
 
+## Header button
+Read the paper
+
+## Footer description
+Harnessing digital publishing to make new research findings easier and faster to understand.
+
 ## Footer
 New Publishing Initiative · Independent scientific communication prototype
+
+## Contact email
+newpublishinginitiative@gmail.com
 
 
 # Home page
 
-## Small label above title
-New Publishing Initiative
+## Announcement
+<!-- The short line in a rounded box above the title. Links work here. -->
+Launched December 2026 · [Read the featured paper](/article/joining-inconel-718-grcop42)
 
 ## Title
 <!-- To split the title over two lines, put the second part on its own line. -->
@@ -48,11 +58,20 @@ Researchers should be evaluated by their research content rather than metrics. A
 ## Main button
 Explore the featured paper
 
+## Second button
+How it works
+
 ## Key features heading
 Key features
 
+## Key features introduction
+One study, read three new ways.
+
 ## Feature card link
 Explore this feature
+
+## Featured paper heading
+Featured paper
 
 ## Featured paper label
 Featured publication · Materials science
@@ -105,6 +124,9 @@ Updates
 
 ## Contact heading
 Contact us
+
+## Contact button
+Email us
 
 ## Contact text
 We are always looking for collaborators and new ideas. If you have a comment or question, or would like to join our team, please email [newpublishinginitiative@gmail.com](mailto:newpublishinginitiative@gmail.com).
