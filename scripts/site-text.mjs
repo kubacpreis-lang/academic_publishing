@@ -78,7 +78,7 @@ export function writeSiteText({ quiet = false } = {}) {
     throw new Error(message);
   }
   const output = `${JSON.stringify(pages, null, 2)}\n`;
-  if (!existsSync(jsonPath) || readFileSync(jsonPath, "utf8") !== output) writeFileSync(jsonPath, output);
+  if (!existsSync(jsonPath) || readFileSync(jsonPath, "utf8").replace(/\r\n/g, "\n") !== output) writeFileSync(jsonPath, output);
   return true;
 }
 
