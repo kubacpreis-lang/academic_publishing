@@ -172,8 +172,6 @@ The Public edition also answers five questions to help readers quickly understan
 4. What were the results?
 5. What are the impacts and next steps?
 
-The goal is to make the science understandable without overstating what the study demonstrates.
-
 ## Researcher edition heading
 The Researcher Edition
 
