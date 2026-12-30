@@ -167,14 +167,17 @@ test("Figure 6 uses the three supplied composition panels", () => {
 });
 
 test("NPI exposes a visual five-question Public edition and full Researcher edition", () => {
-  const home = read("src/app/page.tsx");
+  const text = JSON.parse(read("src/content/site-text.json"));
   const publicEdition = read("src/components/ReaderEditions.tsx");
   const selector = read("src/components/ModeSelector.tsx");
-  assert.match(home, /Scientific publishing.*for the 21st century/s);
-  assert.match(read("src/content/features.ts"), /title: "Adaptive articles"/);
+  assert.equal(text.homePage.title, "Reimagining scientific communication");
+  assert.equal(text.featureAdaptiveArticles.menuAndCardTitle, "Adaptive articles");
   assert.match(selector, /\["public", "researcher"\]/);
   assert.doesNotMatch(selector, /"student"/);
-  for (const question of ["What problem is being solved?", "Why is this problem relevant?", "What did the researchers do, and how?", "What were the results?", "What are the impacts and next steps?"]) assert.ok(publicEdition.includes(question));
+  for (const number of [1, 2, 3, 4, 5]) {
+    assert.ok(text.publicEditionOfThePaper[`question${number}`].endsWith("?"));
+    assert.ok(publicEdition.includes(`{text.question${number}}`) && publicEdition.includes(`text={text.answer${number}}`));
+  }
   assert.match(publicEdition, /FigureViewer number=\{2\}/);
   assert.match(publicEdition, /FigureViewer number=\{8\}/);
   assert.match(publicEdition, /FigureViewer number=\{9\}/);
@@ -331,4 +334,11 @@ test("Figures 7, 12 and 13 preserve their verified scientific source data", () =
   assert.deepEqual(figure13.panels[1].axis.distanceTicks, [0, .5, 1, 1.5, 2]);
   assert.match(figure13.panels[1].source, /microhardess_bimetal\.xlsx$/);
   assert.equal(figure13.panels[0].samples[0][1], 249.966667);
+});
+
+test("editable site text in content/site-text.md is valid and matches what the pages read", async () => {
+  const { parseSiteText } = await import("../scripts/site-text.mjs");
+  const { pages, problems } = parseSiteText(read("content/site-text.md"));
+  assert.deepEqual(problems, []);
+  assert.deepEqual(pages, JSON.parse(read("src/content/site-text.json")));
 });

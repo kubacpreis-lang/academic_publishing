@@ -1,0 +1,106 @@
+{
+  "wholeSite": {
+    "footer": "New Publishing Initiative · Independent scientific communication prototype"
+  },
+  "homePage": {
+    "smallLabelAboveTitle": "New Publishing Initiative",
+    "title": "Reimagining scientific communication",
+    "introduction": "The current publish-or-perish culture of academic evaluation has incentivized researchers to maximize paper and citation count rather than research results.\n\nResearchers should be evaluated by their research content rather than metrics. At the New Publishing Initiative (NPI), we believe one method of refocusing researcher evaluation toward research content is to harness the capabilities of digital publishing to make new findings easier and faster to understand.",
+    "mainButton": "Explore the featured paper",
+    "keyFeaturesHeading": "Key features",
+    "featureCardLink": "Explore this feature",
+    "featuredPaperLabel": "Featured publication · Materials science",
+    "featuredPaperLink": "Explore the article",
+    "featuredFigureNote": "Explore the thermodynamic map, switch its layers, or open the full viewer."
+  },
+  "papersPage": {
+    "heading": "Papers",
+    "featuredPaperLabel": "Featured paper",
+    "button": "Read the paper",
+    "noteBelowTheList": "More papers coming soon."
+  },
+  "aboutPage": {
+    "heading": "About",
+    "introduction": "The New Publishing Initiative was founded in 2026 in response to current challenges in scientific communication. We aim to provide a format for academic publishing that makes journal publications more accessible to all audiences and supports more efficient sharing of scientific information. Our ultimate goal is for academic journals to adopt our format and best practices.",
+    "teamHeading": "Team",
+    "founderName": "Founder: Jakub (Kuba) Preis",
+    "founderBio": "Kuba Preis is an assistant professor of mechanical engineering at California Polytechnic State University, San Luis Obispo. His primary research focuses on artificial intelligence benchmarking for computer numerically controlled (CNC) manufacturing tasks. He is also passionate about scientific communication. He founded NPI in 2026 to make scientific publications accessible to a wider audience.",
+    "updatesHeading": "Updates",
+    "updates": "- December 2026 — NPI is officially launched!",
+    "contactHeading": "Contact us",
+    "contactText": "We are always looking for collaborators and new ideas. If you have a comment or question, or would like to join our team, please email [newpublishinginitiative@gmail.com](mailto:newpublishinginitiative@gmail.com)."
+  },
+  "featurePagesShared": {
+    "smallLabelAboveHeading": "The NPI approach",
+    "backLink": "All key features",
+    "tryItText": "Explore the Inconel 718–GRCop42 joining study."
+  },
+  "featureAdaptiveArticles": {
+    "menuAndCardTitle": "Adaptive articles",
+    "cardDescription": "One study, different starting points: a visual Public edition and the complete Researcher edition.",
+    "pageHeading": "Adaptive articles",
+    "introduction": "Scientific research is, to a large extent, publicly funded. We believe one response to [cuts to scientific funding](https://www.nytimes.com/interactive/2026/11/09/science/trump-funding-cuts-young-scientists-phd-research.html) is to make the research supported by taxpayers accessible and understandable to the public.\n\nUnderstanding the contributions of a new publication should not require a PhD or years of experience deciphering specialized terminology. As researchers, we have a responsibility to meet the public where they are and explain our findings clearly, while preserving the evidence, uncertainty, and limitations.\n\nTo support this, we propose two editions of every paper: a **Public edition** and a **Researcher edition**.",
+    "publicEditionHeading": "The Public Edition",
+    "publicEditionText": "The Public edition includes a brief narrated video summarizing the research question, approach, results, and remaining limitations. This short format can be shared on platforms such as TikTok and Instagram Reels to help research reach a wider audience.\n\nThe Public edition also answers five questions to help readers quickly understand the publication’s relevance, findings, and potential impact. Figure-based explanations are encouraged:\n\n1. What problem is being solved?\n2. Why is this problem relevant?\n3. What did the researchers do, and how?\n4. What were the results?\n5. What are the impacts and next steps?\n\nThe goal is to make the science understandable without overstating what the study demonstrates.",
+    "researcherEditionHeading": "The Researcher Edition",
+    "researcherEditionText": "The Researcher edition contains the sections and scientific content found in a standard research paper, including the detailed methods, results, discussion, and references. It provides the depth researchers need to examine the evidence and evaluate the authors’ conclusions.",
+    "tryItHeading": "Check out the Public and Researcher editions of the featured paper!",
+    "button1": "Explore the Public edition",
+    "button2": "Read the Researcher edition"
+  },
+  "featureInteractiveFigures": {
+    "menuAndCardTitle": "Interactive figures",
+    "cardDescription": "Inspect values, compare layers, and follow composition paths while keeping the original evidence close at hand.",
+    "pageHeading": "Interactive Figures",
+    "introduction": "Researchers commonly read journal publications on digital devices such as computers and tablets. Yet many articles are still presented as PDFs with static figures. At NPI, we believe scientific publications should take advantage of the devices readers already use. NPI retains access to the original PDF while using the HTML article to offer interactive figures that help readers explore and understand the evidence.\n\nWe are still developing guidelines for interactive figures, but several approaches appear particularly useful for visual scientific communication. The appropriate interaction depends on the original figure and the information it communicates. We present these approaches below.",
+    "section1Heading": "Visual data that changes over time — annotated videos",
+    "section1Text": "Time-dependent observations are often presented as a series of still images taken at selected timestamps. Integrating the original video into the publication allows readers to follow changes continuously and understand how the process unfolds. Carefully placed annotations can identify important events without obscuring the underlying evidence.",
+    "section2Heading": "Multipart figures — individual panels",
+    "section2Text": "Multipart figures often combine several photographs, diagrams, or plots into panels labeled (a), (b), and (c). Presenting these panels individually allows readers to examine each one at a useful size and move between them using arrows. Selecting a reference such as Figure 1(b) should open panel (b) directly rather than requiring readers to search through the complete figure.",
+    "section3Heading": "Numerical data — selecting and inspecting information",
+    "section3Text": "Figures containing several datasets or overlays can let readers choose which information to display, reducing visual overlap. Hovering, focusing, or tapping a data point or region can reveal its identity, supported values, and relevant context. This can reduce unnecessary legend clutter while keeping the information needed to interpret the figure available.",
+    "section4Heading": "Images — identifying regions through interaction",
+    "section4Text": "Images containing distinct features or regions can provide additional information when readers point at a feature, focus an inspection control, or tap the image. This helps readers connect the visible microstructure to its interpretation while keeping the original image unobscured.",
+    "section5Heading": "Related figures — interconnected evidence",
+    "section5Text": "Information in one figure often corresponds to a feature or measurement in another. Connecting these figures allows readers to move directly from a composition or data point to the corresponding evidence, helping them understand the relationship between the results.",
+    "tryItHeading": "Try it in the featured paper",
+    "button1": "Explore Figure 3",
+    "button2": "Inspect Figure 4"
+  },
+  "featureOpenReview": {
+    "menuAndCardTitle": "Open review and academic discussion",
+    "cardDescription": "Follow reviews, author responses, and discussions linked to the passages they concern.",
+    "pageHeading": "Open review and academic discussion",
+    "peerReviewHeading": "Open peer review",
+    "peerReviewText": "Peer review is a critical part of scientific communication, helping assess the quality and reliability of published information. Traditionally, review exchanges have often been kept separate from the published article. Publishing these exchanges alongside the research allows readers to see how the discussion surrounding a manuscript evolved. At NPI, we believe open peer review gives readers further insight into the research and encourages high-quality reviews.\n\nWe are not alone: journals such as [Nature Communications](https://www.nature.com/ncomms/editorial-policies/peer-review) already publish peer-review material. However, these exchanges may be presented in a supplementary file, requiring readers to leave the main article to consult them. NPI integrates the review exchange directly into the article, near its end, making it easier to discover and read.",
+    "peerReviewLink": "Explore the in-article peer-review demonstration →",
+    "discussionHeading": "Academic discussion",
+    "discussionText": "At NPI, we believe a publication should be a living document that supports conversation between researchers. Follow-up questions are often handled through private emails to authors. While these exchanges can be valuable, they leave other readers outside the conversation.\n\nNPI provides a shared comment section in both the public and researcher view where readers can ask clarifying questions and readers can follow the discussion. This brings questions and responses into a public academic conversation rather than leaving them in separate email threads. For the researcher article version, the comments appear on the right hand side. For the public view, the comments appear at the bottom of the article.\n\nOur intended model requires a verified institutional or professional email address to contribute, encouraging accountability while keeping discussions accessible to readers.",
+    "discussionLink": "Explore paragraph discussions in the featured paper →",
+    "tryItHeading": "Try it in the featured paper",
+    "button1": "Read the demonstration review exchange",
+    "button2": "Explore paragraph discussions"
+  },
+  "publicEditionOfThePaper": {
+    "videoLabel": "Visual summary",
+    "videoDescription": "A narrated, figure-led explanation of the joining problem, the design strategy, and the result.",
+    "questionsLabel": "Public edition",
+    "questionsHeading": "The study in five questions",
+    "questionsIntroduction": "Follow the figures to see what was tested, why the chosen route matters, and what the evidence does—and does not—show.",
+    "question1": "What problem is being solved?",
+    "answer1": "Inconel 718 and GRCop42 are two alloys whose molten mixtures can separate at certain compositions, somewhat like oil and water. When these alloys are joined directly, as illustrated in [Figure 2(a)](figure:2a), this separation can lead to regions that form brittle phases during solidification and increase the risk of cracking near the interface.",
+    "figure2PanelGuide": "- **(a)** Direct deposition puts the two alloys against one another.\n- **(b)** Intermediate compositions make the change gradual.\n- **(c)** The printed graded joint contains both transitions.",
+    "question2": "Why is this problem relevant?",
+    "answer2": "Inconel 718 provides strength at high temperatures, while GRCop42 conducts heat efficiently. Joining these alloys could combine both advantages in a single part. A related application is [NASA’s development of bimetallic rocket-engine combustion chambers](https://ntrs.nasa.gov/citations/20210018594), which combine copper-based alloys with heat-resistant superalloys.",
+    "question3": "What did the researchers do, and how?",
+    "answer3": "The researchers used pure nickel and copper as intermediate materials to help join Inconel 718 and GRCop42. They combined computer modeling with experiments to identify suitable compositions and design a gradual compositional path between the alloys. The figure below shows this approach: red regions identify compositions to avoid because of liquid separation and the associated risk of brittle phases or cracking.",
+    "question4": "What were the results?",
+    "answer4": "The researchers printed two joints: one with GRCop42 deposited directly onto Inconel 718, and another connected through the designed compositional path. The direct joint contained island features associated with separation in the liquid state and the risk of brittle-phase formation and cracking. These island features were absent from the examined graded joint, and the researchers reported that the transition compositions avoided the associated cracking and brittle-phase mechanism. However, pores remained in Transition 1, and niobium oxide was also detected.",
+    "directJointHeading": "Direct joint",
+    "directJointCaption": "The distinct island and peninsula features reveal strong local separation at the direct interface.",
+    "gradedJointHeading": "Graded joint",
+    "gradedJointCaption": "The examined microstructure shows no islands or peninsulas, while pores remain in Transition 1. Separate phase analysis identified niobium oxide.",
+    "question5": "What are the impacts and next steps?",
+    "answer5": "This work shows that a designed compositional path can overcome the liquid-separation-related joining problem between Inconel 718 and GRCop42. The next step is to optimize processing conditions to eliminate pores and oxides, followed by testing the joint’s performance for its intended applications."
+  }
+}

@@ -22,6 +22,26 @@ never deployed. Updating the public snapshot is an explicit publisher action:
 
 The Researcher edition presents continuous semantic text extracted from the saved publisher HTML. Its Word-style margin discussions remain scoped to stable paragraph anchors. The Public edition retains one article-wide read-only discussion. Demonstration peer reviews are explicitly fictional and are stored separately in `src/content/reviews.ts`.
 
+## Editing the website text
+
+All the wording on the home, Papers, About and Key features pages, and the
+Public edition's five questions, lives in one file:
+[`content/site-text.md`](content/site-text.md). Change the text under each heading;
+leave the heading lines (`#` and `##`) as they are. The notes at the top of that
+file explain links, bold text, lists and figure references.
+
+1. **Preview (optional):** start the site (see *Run locally*; if PowerShell refuses
+   `npm`, type `npm.cmd` instead) and open <http://localhost:3000>. Each time
+   you save the file, refresh the browser to see the change.
+2. **Save to GitHub:** commit `content/site-text.md` (and the
+   `src/content/site-text.json` it updates) and push to `main`. You can also edit
+   the file directly on github.com with the pencil icon.
+3. **Publish:** on GitHub, open Actions → *Publish NPI to GitHub Pages* → *Run workflow*.
+
+If a heading was changed by mistake, the site prints a message naming the
+heading to put back. The paper itself (title, authors, abstract and the
+Researcher edition) comes from the published article and is not edited there.
+
 ## GitHub Pages and newpublishinginitiative.org
 
 ```powershell

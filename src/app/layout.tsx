@@ -4,7 +4,7 @@ import "katex/dist/katex.min.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "NPI — Scientific publishing for the 21st century",
+  title: "NPI — Reimagining scientific communication",
   description: "The New Publishing Initiative explores adaptive articles, interactive figures, and open scientific discussion.",
 };
 
